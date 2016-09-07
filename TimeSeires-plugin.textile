@@ -5,3 +5,14 @@ The TimeSeries plugin can fetch data related to 1) meteorological observations a
 
 It is good to realize that the TimeSeries plugin queries meteorological data according to the data locations and the timestamps, but not according to the actual data values. For example, you can request data (=observations or forecasts) from a location X in the time interval T1 to T2. However, you cannot request records with data field X values in a specific range V1 to V2.
 
+## Request and Response 
+A typical TimeSeries request contains the following parameters:
+* Data sources
+* Requested geographical location, area or path
+* Requested data(?) time range (start time, end time)
+* Response (output) format (ASCII, XML, HTML, etc.)
+* Output fields and formats
+
+The parameters are delivered to the TimeSeries plugin using the URL of the HTTP request. For example, the following request fetches the temperature forecasted for the city of Turku:
+
+<pre><code><http://smartmet.fmi.fi/timeseries?format=debug&place=Turku&param=name,time,temperature><pre><code></code></pre>
