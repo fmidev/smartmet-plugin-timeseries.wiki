@@ -6,7 +6,7 @@ The TimeSeries plugin offers a convenient way to fetch the meteorological time s
 The TimeSeries plugin can fetch data related to 1) meteorological observations as well as 2) meteorological forecasts. It fetches the observation data via the ObsEngine module and the forecast data is fetched via the QEngine module. So, these modules should be in place when using the TimeSeries plugin.
 
 
-It is good to realize that the TimeSeries plugin queries meteorological data according to the data locations and the timestamps, but not according to the actual data values. For example, you can request data (=observations or forecasts) from a location X in the time interval T1 to T2. However, you cannot request records with data field X values in a specific range V1 to V2.
+It is good to realize that the TimeSeries plugin queries meteorological data according to the data locations and the timestamps, but not according to the actual data values. For example, you can request data (observations or forecasts) from a location X in the time interval T1 to T2. However, you cannot request records with data field X values in a specific range V1 to V2.
 
  Request and Response 
 
@@ -14,13 +14,13 @@ A typical TimeSeries request contains the following parameters:
 
 * Data source or service location
 * Requested geographical location, area or path
-* Requested data(?) time range (start time, end time)
+* Requested time range (start time, end time)
 * Response (output) format (ASCII, XML, HTML, etc.)
 * Output fields and formats
 
 The URL of the HTTP request contains the  parameters that are to be delivered to the TimeSeries plugin. For example, the following request fetches the temperature forecasted for the city of Turku:
 
-<pre><code>http://smartmet.fmi.fi/timeseries?format=debug&place=Turku&param=name,time,temperature</code></pre>
+<pre><code>http://data.fmi.fi/timeseries?format=debug&place=Turku&param=name,time,temperature</code></pre>
 
 The request query starts with a "service location?", and is followed by one or more parameters given as name-value pairs separated by the ampersand (&) character. The format of the parameters is similar to that of  HTTP GET request. 
 
@@ -31,3 +31,5 @@ The request query starts with a "service location?", and is followed by one or m
 | Turku | 20160907T130000 |20 |
 
 The TimeSeries plugin uses these parameters to call the QEngine or ObsEngine that provides the actual query interface needed to access the meteorological time series data.
+
+Please note that in the above example you have to provide your fmi_apikey to get the data requested.
