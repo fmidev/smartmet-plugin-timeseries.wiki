@@ -30,6 +30,6 @@ The request query starts with a "service location?", and is followed by one or m
 | Turku | 20160907T120000 |20 |
 | Turku | 20160907T130000 |20 |
 
-The TimeSeries plugin uses these parameters to call the QEngine or ObsEngine that provides the actual query interface needed to access the meteorological time series data.
+The TimeSeries plugin uses these parameters to call the QEngine or ObsEngine that provides the actual query interface needed to access the meteorological time series data.  Please note that if the 'servicelocation'  is data.fmi.fi, then you have to provide your 'fmi_apikey' to get the data requested.
 
- Please note that if the 'servicelocation'  is data.fmi.fi, then you have to provide your 'fmi_apikey' to get the data requested.
+The TimeSeries plugin returns a "HTTP error messsage":https://www.w3.org/Protocols/HTTP/HTRESP.html   if the request process fails
