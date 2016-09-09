@@ -1,1 +1,0 @@
- If the 'servicelocation'  is data.fmi.fi, then you have to provide your fmi_apikey to get the data requested.
