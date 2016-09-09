@@ -20,7 +20,7 @@ A typical TimeSeries request contains the following parameters:
 
 The URL of the HTTP request contains the  parameters that are to be delivered to the TimeSeries plugin. For example, the following request fetches the temperature forecasted for the city of Turku:
 
-<pre><code>http://data.fmi.fi/timeseries?format=debug&place=Turku&param=name,time,temperature<sup>[1]</sup></code></pre>
+<pre><code>http://data.fmi.fi/timeseries?format=debug&place=Turku&param=name,time,temperature</code></pre>
 
 The request query starts with a "service location?", and is followed by one or more parameters given as name-value pairs separated by the ampersand (&) character. The format of the parameters is similar to that of  HTTP GET request. 
 
@@ -32,4 +32,4 @@ The request query starts with a "service location?", and is followed by one or m
 
 The TimeSeries plugin uses these parameters to call the QEngine or ObsEngine that provides the actual query interface needed to access the meteorological time series data.
 
- If the 'servicelocation'  is data.fmi.fi, then you have to provide your fmi_apikey to get the data requested.
+ Please note that if the 'servicelocation'  is data.fmi.fi, then you have to provide your 'fmi_apikey' to get the data requested.
