@@ -83,11 +83,11 @@ Direct coordinates can be used in the request only when the requested area is re
 
 When querying data for a geographical area, we may get the  fields as a value-array instead of a single value and these values correspond to the values at the actual lattice/grid points. If we want to get just one value per field, we have to use aggregate functions such as min. max. mean, etc. to calculate the value we want. The usage of these functions are described latter in the Appendix/Reference
 
-/*** TO ADD A TABLE ***/
-<pre><code>   </code></pre>
-<h3> </h3>
+|name | time | temperature|
+|Turku |20160901T000000 | [16 16] |
+|Turku | 20160901T001000 |[16 16] |
+|Turku | 20160901T002000 |[16 16] |
 
-<pre><code>   </code></pre>
 
 The following parameters can be used to define the geographical area(s) when requesting data using the TimeSeries plugin.
 
@@ -96,6 +96,8 @@ The following parameters can be used to define the geographical area(s) when req
 |areas | The list of the requested geographical areas expressed by the area names (e.g."Helsinki,Turku, Tampere,Rovaniemi") |
 |bbox| The requested geographical are expressed as the bounding box coordinates|
 
+<h4> Example 1 , Example 2 and example 3</h4>
+<pre><code></code></pre>
 
 
 
