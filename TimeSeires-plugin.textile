@@ -104,4 +104,10 @@ TOEO
 <h2> Path </h2>
 Sometimes meteorological information is needed along a certain  geographical path such as roads, ferry routes, flight paths, etc. Providing the list of coordinates is a technically viable method but the list can be quite long. So the TimeSeries rather uses predefined path names. In other words, it fetches actual path coordinates from the PostGIS database according to the path name before it queries information from the ObsEngine or QEngine modules.
 
+The following parameters can be used in order to define geographical path(s) when requesting data using the TimeSeries plugin: 
+
+|parameter | Description |
+|path | The requested geographical path expressed by the location name or by the coordinate list |
+|paths | The list of the requested geographical paths expressed by the location names |
+|step | This parameter can be used to indicate the interval between the forecast points in the path. The default unit of the step is 1 kilometer|
 
