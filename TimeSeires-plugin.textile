@@ -109,5 +109,22 @@ The following parameters can be used in order to define geographical path(s) whe
 |parameter | Description |
 |path | The requested geographical path expressed by the location name or by the coordinate list |
 |paths | The list of the requested geographical paths expressed by the location names |
-|step | This parameter can be used to indicate the interval between the forecast points in the path. The default unit of the step is 1 kilometer|
+|step | This parameter can be used to indicate the interval between the forecast points in the path. The default unit of the step size is 1 kilometer|
+
+EXAMPLES 1,2,3,4
+
+
+<h2> Time Period </h2>
+Meteorological data whether it is observations or forecasts made over a certain time period. So meteorological data is requested over a certain time period or by specifying the exact time.
+
+The TimeSeries plugin needs exact time period for querying data from the QEngine / ObsEngine module. Usually this time period is given in the HTTP request when the data is requested. If not, the TimeSeries plugin uses default values.
+The simplest way to define the time period is by using "starttime" and "endtime" parameters. These parameters support the following time formats:
+* YYYYMMDDTHHMISS ('T' is date/time separator)
+• YYYYMMDDHHMI
+• YYYY-MM-DD HH:MI:SS
+• YYYY-MM-DDTHH:MI:SS ('T' is date/time separator)
+• +-NNNNx (Time increase/decrease. 'x' is unit (m=minutes, h=hours, d =days))
+
+Another way to define the time period is to use the "starttime", "timestep", and  "timesteps" parameters. Here, the "timestep" parameter defines the time interval between the requested records and the "timesteps" parameter defines  how many records  are requested. The actual end time can be easily calculated from this information  as endtime = startime + timesteps x timestep.
+
 
