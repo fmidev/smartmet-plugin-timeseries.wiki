@@ -125,6 +125,33 @@ The simplest way to define the time period is by using "starttime" and "endtime"
 • YYYY-MM-DDTHH:MI:SS ('T' is date/time separator)
 • +-NNNNx (Time increase/decrease. 'x' is unit (m=minutes, h=hours, d =days))
 
-Another way to define the time period is to use the "starttime", "timestep", and  "timesteps" parameters. Here, the "timestep" parameter defines the time interval between the requested records and the "timesteps" parameter defines  how many records  are requested. The actual end time can be easily calculated from this information  as endtime = startime + timesteps x timestep.
+Another way to define the time period is to use the "starttime", "timestep", and  "timesteps" parameters. Here, the "timestep" parameter defines the time interval between the requested records and the "timesteps" parameter defines  how many data records  are requested. The actual end time can be easily calculated from this information  as endtime = startime + timesteps x timestep.
 
+The following parameters can be used in order to define the time period and possible time intervals for the requested data:
+
+| Parameter | Description |
+| origintime| This parameter can be used when requesting forecast information. The parameter is used to select a model run based on its origin time. The requested query should be executed against the data set for which the creation time is closest to the origin time. If the parameter is missing the query is executed against the latest data set. The point is that there might be several meteorological forecasts in place and with this parameter we can define which one to use|
+| starttime| The start time of the requested time period. If this parameter is missing then the query uses the default value, which is the next full hour counted from the current time|
+| endtime| The end time of the requested time period. If this parameter is missing then the end time is start time plus 24 hours|
+|timestep | The time interval between the requested data (observations/forecasts). The default value is 60 minutes |
+|timesteps| The number of data records are  requested (observations/forecasts). This is an alternative way to define the end time. Here  the end time can be calculated as start time + time steps x time step interval|
+|startstep| |
+|hour | The requested times are  expressed as a list of hours (e.g. "12,13,18,19") |
+|time| The requested times are expressed as a  list of hours and minutes (e.g. “1200,1230,1315”)|
+|tz| The time zone used in the request and the response times |
+
+EXAMPLE 1 2 3 4
+
+<h2>Data </h2>
+As mentioned earlier, the actual data fields that can be requested  from the TimeSeriers plugin depends on the available data producers. In this document we assume that the user already know the available producers and the data fields that they are supporting.
+
+The simplest way to fetch the data fields is just to list their names in the value of the "param" parameter. For e
+example:
+	
+<pre><code> http://data.fmi.fi/timeseries?producer=fmi&place=Turku&param=time,temperature,pressure </pre></code> 
+
+<h2> Additional fields </h2>
+It is possible to  request data fields  TimeSeries plugin automatically generates based on the timestamp, the selected location etc. 
+
+|level | The level value of the requested
 
