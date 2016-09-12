@@ -214,7 +214,7 @@ CHECK Roope's comments
 | WindCompass16 | The wind direction expressed in 16 main wind directions |
 | WindCompass32 | The wind direction expressed in 32 main wind directions |
 | Cloudiness8th | The cloud cover expressed by value range 0 - 8 (0 = no clouds, 8 = fully covered) |
-| ApparentTemperature | The "feel like" temperature calculated from the temperature, relative humidity and wind speed values <
+| ApparentTemperature | The "feel like" temperature calculated from the temperature, relative humidity and wind speed values |
 | FeelsLike | Same as "ApparentTemperature" |
 | WindChill | The wind chill degrees (in Celcius) |
 | SummerSimmerIndex | Effect of heat on how temperature feels like |
