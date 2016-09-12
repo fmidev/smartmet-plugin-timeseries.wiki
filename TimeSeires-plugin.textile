@@ -170,7 +170,7 @@ CHECK Roope's comments
 | elevation | The elevation of the geographical location expressed in meters |
 | sunelevation | The angle of the sun elevation |
 | sundeclination |The angle of the sun declination |
-| sunazimuth | The angle of the sun azimuth <
+| sunazimuth | The angle of the sun azimuth |
 | dark |Darkness indicator (1 = dark, 0 = no dark) |
 | sunrise | Time of the local sunrise |
 | sunset | Time of the local sunset |
