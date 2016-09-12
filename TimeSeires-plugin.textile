@@ -153,5 +153,70 @@ example:
 <h2> Additional fields </h2>
 It is possible to  request data fields  TimeSeries plugin automatically generates based on the timestamp, the selected location etc. 
 
-|level | The level value of the requested
 
+CHECK Roope's comments
+
+|Field | Description|
+
+| level |The level value of the requested fields|
+| latitude | The latitude of the geographical location |
+| longitude | The longitude of the geographical location |
+| lonlat | The longitude and the latitude of the geographical location |
+| latlon | The latitude and the longitude of the geographical location |
+| nearlatitude | Last used latitude |
+| nearlongitude | Last used longitude |
+| nearlonlat | Last used longitude and latitude|
+| nearlatlon | Last used latitude and longitude |
+| elevation | The elevation of the geographical location expressed in meters |
+| sunelevation | The angle of the sun elevation |
+| sundeclination |The angle of the sun declination |
+| sunazimuth | The angle of the sun azimuth <
+| dark |Darkness indicator (1 = dark, 0 = no dark) |
+| sunrise | Time of the local sunrise |
+| sunset | Time of the local sunset |
+| noon | Time of the local noon |
+| sunrisetoday | Sunrise indicator (1 = the sun rises today, 0 = the sun will not rise today) |
+| sunsettoday |Sunset indicator (1 = the sun goes down today, 0 = the sun will not go down today) |
+| daylength | The length of the day expressed in minutes |
+| moonphase | The illumination fraction of the moon |
+| moonrise | Time of the local moonrise |
+| moonrise2 | Time of the local moonrise (if there is earlier moonrise in the same day) |
+| moonset | Time of the local moonset |
+| moonset2 | Time of the local moonset (if there is earlier moonset in the same day) |
+| moonrisetoday | Moonrise indicator (1 = the moon rises today, 0 = the moon will  not rise today) |
+| moonrise2today | Moonrise indicator (1 = the moon rises twice today, 0 = the moon does not rise twice today) |
+| moonsettoday | Moonset indicator (1 = the moon goes down today, 0 = the moon does not go down today) |
+| moonset2today | Moonset indicator (1 = the moon goes down twice today, 0 = the moon does not go down twice today) |
+| moonup24h | Moon up indicator (1 = the moon is up all day, 0 = the moon is not up all day) |
+| moondown24h | Moon down indicator (1 = the moon is down all day, 0 = the moon is not down all day) |
+| time | Local time in the selected time zone. The format can be specified with "timeformat" parameter |
+|localtime | Local time (ignoring the tz option). The format can be specified with "timeformat" parameter |
+| utctime | UTC time (ignoring the tz option). The format can be specified with "timeformat" parameter |
+| origintime | Origin time in the selected time zone. The format can be specified with "timeformat" parameter |
+| modtime | Modification time in the selected time zone. The format can be specified with "timeformat" parameter |
+| mtime | Same as "modtime" |
+| epochtime | Unix epoch time (the number of seconds that have elapsed since January 1, 1970) |
+| isotime | Local time in the selected time zone expressed in the ISO format (YYYYMMDDTHHMISS) |
+| xmltime | Local time in the selected time zone expressed in the XML format (YYYY-MM-DDTHH:MI:SS) |
+| wday | The abbreviation of the week day (Sun, Mon, etc.). The used language can be set by the "locale" parameter (e.g.  locale=fi_FI) |
+| weekday | The name of the week day (Sunday, Monday, etc.). The used language can be set by the "locale" parameter (e.g.  locale=fi_FI) |
+| mon | The abbreviation of the month name (Jan, Feb, etc.). The used language can be set by the "locale" parameter (e.g. , locale=fi_FI) |
+| month | The name of the month (January, February, etc.). The used language can be set by the "locale" parameter (e.g.  locale=fi_FI) |
+| place | The name of the place that was used in the "place" parameter. If the parameter was not used then this contains the location coordinates (longitude, latitude) |
+| name | The name of the location. This information was returned by the GeoEngine module according to the location coordinates |
+|geoid | The geo-id of the location. This information was returned by the GeoEngine module according to the location coordinates |
+| country | The name of the country. This information was returned by the GeoEngine module according to the location coordinates |
+| iso2 | The ISO country code. This information was returned by the GeoEngine module according to the location coordinates |
+| region |The name of the region. This information was returned by the GeoEngine module according to the location coordinates |
+|tz | Time zone used in the time field |
+| localtz | Time zone of the geographical location |
+|WindCompass8 | The wind direction expressed in 8 main wind directions (N,NE,E,...,NW) |
+| WindCompass16 | The wind direction expressed in 16 main wind directions |
+| WindCompass32 | The wind direction expressed in 32 main wind directions |
+| Cloudiness8th | The cloud cover expressed by value range 0 - 8 (0 = no clouds, 8 = fully covered) |
+| ApparentTemperature | The "feel like" temperature calculated from the temperature, relative humidity and wind speed values <
+| FeelsLike | Same as "ApparentTemperature" |
+| WindChill | The wind chill degrees (in Celcius) |
+| SummerSimmerIndex | Effect of heat on how temperature feels like |
+| SSI | Same as "SummerSimmerIndex" |
+| Weather | Text description of the weather (like "heavy rain", "sunny", "partly cloudy", etc.). These descriptions are available in the following languages: Finnish (fi), English(en), Swedish (sv), Estonian (et). You can define the language in the request with the "lang" parameter (for example "lang=en") |
