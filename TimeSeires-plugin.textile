@@ -95,10 +95,13 @@ The following parameters can be used to define the geographical area(s) when req
 |area | The requested geographical area expressed by the area name (e.g. "Helsinki")|
 |areas | The list of the requested geographical areas expressed by the area names (e.g."Helsinki,Turku, Tampere,Rovaniemi") |
 |bbox| The requested geographical are expressed as the bounding box coordinates|
-
+the TimeSeies rather uses predefined path names
+TOEO
 <h4> Example 1 , Example 2 and example 3</h4>
+
 <pre><code></code></pre>
 
-
+<h2> Path </h2>
+Sometimes meteorological information is needed along a certain  geographical path such as roads, ferry routes, flight paths, etc. Providing the list of coordinates is a technically viable method but the list can be quite long. So the TimeSeries rather uses predefined path names. In other words, it fetches actual path coordinates from the PostGIS database according to the path name before it queries information from the ObsEngine or QEngine modules.
 
 
