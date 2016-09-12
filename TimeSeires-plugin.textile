@@ -71,7 +71,7 @@ The location is expressed by the city name (Turku) and the radius of the area is
 The location is expressed by the actual coordinates (longitude = 24.94, latitude  = 60.17)  and the radius of the area is 15 kilometers.
 <pre><code> http://data.fmi.fi/timeseries?producer=fmi&lonlat=24.94,60.17:15&param=name,time,temperature,pressure  </code></pre>
 <h4> Example 3</h4>
-The location is expressed by the geoid (658226). There is no radius in place so this covers only the given coordinates but not any wider area. 
+The location is expressed by the geoid (658226) which refers to the location id in the Location Database. The information about the of the place is fetched from the GeoEngine module. As there is no  radius parameter in the query, the place is given,  in place so this covers only the given coordinates but not any wider area. 
 <pre><code>http://data.fmi.fi/timeseries?producer=fmi&geoid=658226&param=name,time,temperature,pressure   </code></pre>
 
 <h2> Area</h2>
@@ -81,7 +81,7 @@ At the moment, the TimeSeries plugin does not directly support polygon coordinat
 
 Direct coordinates can be used in the request only when the requested area is rectangular in shape. In this case the area is defined by the coordinates of the opposite corners of the rectangle. 
 
-When querying data in a geographical area, we do not necessary get fields that have only one value. In this case most likely we get the fields as a value array and  these values are the values at the actual lattice grid points.
+When querying data in a geographical area, we may not necessary to get fields that have only one value. In this case most likely we get the fields as a value array and  these values are the values at the actual lattice grid points.
 
 
 <pre><code>   </code></pre>
