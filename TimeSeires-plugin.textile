@@ -84,10 +84,9 @@ Direct coordinates can be used in the request only when the requested area is re
 When querying data for a geographical area, we may get the  fields as a value-array instead of a single value and these values correspond to the values at the actual grid points. If we want to get just one value per field, we have to use aggregate functions such as min. max. mean, etc. to calculate the value we want. The usage of these functions are described latter in the section on 'Functions'.
 
 |name | time | temperature|
-|Turku |20160901T000000 | [16 16] |
-|Turku | 20160901T001000 |[16 16] |
-|Turku | 20160901T002000 |[16 16] |
-
+|Turku |20160913T140000 |[19 20 20 20] |
+|Turku |20160913T150000 |[20 20 20 20] |
+|Turku | 20160913T160000 |[20 20 20 20] |
 
 The following parameters can be used to define the geographical area(s) when requesting data using the TimeSeries plugin.
 
@@ -194,7 +193,7 @@ example:
 <pre><code> http://data.fmi.fi/timeseries?producer=fmi&place=Turku&param=time,temperature,pressure </pre></code> 
 
 <h2> Additional fields </h2>
-It is possible to  request data fields  TimeSeries plugin automatically generates based on the timestamp, the selected location etc. 
+It is possible to  request data fields  that the TimeSeries plugin automatically generates based on the timestamp, the selected location etc. 
 
 
 CHECK Roope's comments
@@ -211,15 +210,15 @@ CHECK Roope's comments
 | nearlonlat | Last used longitude and latitude|
 | nearlatlon | Last used latitude and longitude |
 | elevation | The elevation of the geographical location expressed in meters |
-| sunelevation | The angle of the sun elevation |
-| sundeclination |The angle of the sun declination |
+| sunelevation | The angle of the sun's elevation |
+| sundeclination |The angle of the sun's declination |
 | sunazimuth | The angle of the sun azimuth |
-| dark |Darkness indicator (1 = dark, 0 = no dark) |
+| dark |Darkness indicator (1 = dark, 0 = not dark) |
 | sunrise | Time of the local sunrise |
 | sunset | Time of the local sunset |
 | noon | Time of the local noon |
 | sunrisetoday | Sunrise indicator (1 = the sun rises today, 0 = the sun will not rise today) |
-| sunsettoday |Sunset indicator (1 = the sun goes down today, 0 = the sun will not go down today) |
+| sunsettoday |Sunset indicator (1 = the sun goes down today, 0 = the sun will not go down  today) |
 | daylength | The length of the day expressed in minutes |
 | moonphase | The illumination fraction of the moon |
 | moonrise | Time of the local moonrise |
@@ -227,9 +226,9 @@ CHECK Roope's comments
 | moonset | Time of the local moonset |
 | moonset2 | Time of the local moonset (if there is earlier moonset in the same day) |
 | moonrisetoday | Moonrise indicator (1 = the moon rises today, 0 = the moon will  not rise today) |
-| moonrise2today | Moonrise indicator (1 = the moon rises twice today, 0 = the moon does not rise twice today) |
-| moonsettoday | Moonset indicator (1 = the moon goes down today, 0 = the moon does not go down today) |
-| moonset2today | Moonset indicator (1 = the moon goes down twice today, 0 = the moon does not go down twice today) |
+| moonrise2today | Moonrise indicator (1 = the moon rises twice today, 0 = the moon will not rise twice today) |
+| moonsettoday | Moonset indicator (1 = the moon goes down today, 0 = the moon will not go down today) |
+| moonset2today | Moonset indicator (1 = the moon goes down twice today, 0 = the moon will not  go down twice today) |
 | moonup24h | Moon up indicator (1 = the moon is up all day, 0 = the moon is not up all day) |
 | moondown24h | Moon down indicator (1 = the moon is down all day, 0 = the moon is not down all day) |
 | time | Local time in the selected time zone. The format can be specified with "timeformat" parameter |
@@ -264,5 +263,48 @@ CHECK Roope's comments
 | SSI | Same as "SummerSimmerIndex" |
 | Weather | Text description of the weather (like "heavy rain", "sunny", "partly cloudy", etc.). These descriptions are available in the following languages: Finnish (fi), English(en), Swedish (sv), Estonian (et). You can define the language in the request with the "lang" parameter (for example "lang=en") |
 
+<h4> Example 1 </h4>
+This request fetches values for the following fields: name, time, temperature, WindCompass8. 
+<pre><code> http://opendata.fmi.fi/timeseries?producer=opedatadata&place=Turku&param=name,time,temperature,WindCompass8 </code></pre>
 
+<h2> Functions </h2>
+TimeSeries plugin supports some aggregate  functions that can be  applied to  specific data fields of the queried data. As we have seen in the section on "Area",  when we request the temperature over a geographical area, the TimeSeries plugin may return the temperature values at the grid points of the area as a list. We can specify a function "mean(temperature)" as a parameter to obtain the mean temperature over the specified geographical area. The requested data fields can be aggregated 1) over an area, 2) over a time interval, or 3) over both the time interval and the area.
+
+<h3> Aggregate functions over an area</h3>
+The following aggregate functions can be used to calculate the aggregate values over a given geographical area
+
+|Function | Description |
+|median(field) |The median value of the field evaluated over the given area |
+|mean(field) |The median value of the field evaluated over the given area |
+|min(field) |The minimum value of the field in the given area |
+|max(field) |The maximum value of the field in the given area |
+|sum(field) |The sum of the field values calculated over the given area |
+|integ(field) |The weighted sum of the field values calculated over the given area. Duration is used as the weight|
+|sdev(field)|The standard deviation of the field values calculated over the given area|
+|trend(field)|The trend of the field values calculated over the given area |
+|change(field)|The change of the field values calculated over the given area |
+|count[min:max](field)|The number of the field values in the given range (min..max) calculated  over the given area. The function returns the total number of the field values if no range is given |
+|percentage[min:max](field) | The percentage of the field values in the given range (min..max) calculated over the given area. The function return 100 (%) if no range is given |
+
+<h4> Example </h4>
+To get the minimum, maximum and mean temperature of a given area
+<pre><code> http://opendata.fmi.fi/timeseries?area=Turku&param=name,time,min(temperature),max(temperature),mean(temperature)  </code></pre>
+
+|name|time|temperature|min(temp) | max(temp) | mean(temp)|
+|Turku | 20160913T140000 | 19 | 20 | 20 |
+|Turku | 20160913T150000 |20| 20 | 20 |
+|Turku |20160913T160000 |20 |20 |20 |
+
+<h3> Aggregate functions over a time interval</h3>
+
+<h4> Example 1 </h4>
 <pre><code>  </code></pre>
+
+
+
+
+
+
+
+
+
