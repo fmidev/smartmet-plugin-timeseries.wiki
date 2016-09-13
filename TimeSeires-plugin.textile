@@ -138,7 +138,7 @@ The path is expressed by the list of city names (Helsinki, Turku, Tampere). In t
 
 <h4> Example 4</h4>
 
-The path is expressed by the road number (4). This is a highway from Helsinki to Utsjoki. The actual path coordinates are fetched from the PostGIS database by using the road number. The data is requested for every 10 kilometers interval and this is expressed by the parameter step.
+The path is expressed by the road number (4). This is a highway from Helsinki to Utsjoki. The actual path coordinates are fetched from the PostGIS database by using the road number. The data is requested for every 10 kilometers interval and this is expressed by the parameter "step".
 
 <pre><code> http://data.fmi.fi/timeseries?producer=opendata&path=4&step=10&param=time,temperature,pressure </code></pre> 
 
@@ -149,10 +149,10 @@ Meteorological data whether it is observations or forecasts made over a certain 
 The TimeSeries plugin needs exact time period for querying data from the QEngine / ObsEngine module. Usually this time period is given in the HTTP request when the data is requested. If not, the TimeSeries plugin uses default values.
 The simplest way to define the time period is by using "starttime" and "endtime" parameters. These parameters support the following time formats:
 * YYYYMMDDTHHMISS ('T' is date/time separator)
-• YYYYMMDDHHMI
-• YYYY-MM-DD HH:MI:SSbut not any wider area
-• YYYY-MM-DDTHH:MI:SS ('T' is date/time separator)
-• +-NNNNx (Time increase/decrease. 'x' is unit (m=minutes, h=hours, d =days))
+* YYYYMMDDHHMI
+* YYYY-MM-DD HH:MI:SSbut not any wider area
+* YYYY-MM-DDTHH:MI:SS ('T' is date/time separator)
+* +-NNNNx (Time increase/decrease. 'x' is unit (m=minutes, h=hours, d =days))
 
 Another way to define the time period is to use the "starttime", "timestep", and  "timesteps" parameters. Here, the "timestep" parameter defines the time interval between the requested records and the "timesteps" parameter defines  how many data records  are requested. The actual end time can be easily calculated from this information  as endtime = startime + timesteps x timestep.
 
