@@ -193,12 +193,12 @@ example:
 <pre><code> http://data.fmi.fi/timeseries?producer=fmi&place=Turku&param=time,temperature,pressure </pre></code> 
 
 <h2> Additional fields </h2>
-It is possible to  request data fields  that the TimeSeries plugin automatically generates based on the timestamp, the selected location etc. 
+It is possible to  request data fields (parameters) that the TimeSeries plugin automatically generates based on the timestamp, the selected location etc and also data fields that are independent of the data. The first table contains parameters that can be generated  independent of the data and the second table contains parameters that have to computed from the data or from other parameters. So we name the parameter of the first table as "independent parameters" and that of the second table as "computed parameters" 
 
 
-CHECK Roope's comments
 
-|Field | Description|
+
+|Independent parameters| Description|
 
 | level |The level value of the requested fields|
 | latitude | The latitude of the geographical location |
@@ -252,6 +252,8 @@ CHECK Roope's comments
 | region |The name of the region. This information was returned by the GeoEngine module according to the location coordinates |
 |tz | Time zone used in the time field |
 | localtz | Time zone of the geographical location |
+
+|Computed parameters | Description|
 |WindCompass8 | The wind direction expressed in 8 main wind directions (N,NE,E,...,NW) |
 | WindCompass16 | The wind direction expressed in 16 main wind directions |
 | WindCompass32 | The wind direction expressed in 32 main wind directions |
