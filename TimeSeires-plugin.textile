@@ -169,7 +169,21 @@ The following parameters can be used in order to define the time period and poss
 |time| The requested times are expressed as a  list of hours and minutes (e.g. “1200,1230,1315”)|
 |tz| The time zone used in the request and the response times |
 
-EXAMPLE 1 2 3 4
+<h4> Example 1 </h4>
+The start time of the time period is expressed with the "starttime" parameter. No end time is defined, so the default end time is start time + 24h. 
+<pre><code>http://data.fmi.fi/timeseries?producer=opendata&place=Turku&starttime=20160407090000&param=time,temperature,pressure  </code></pre>
+
+<h4> Example 2 </h4>
+The start time of the time period is expressed with the "starttime" parameter and the end time with the "endtime" parameter. 
+<pre><code> http://data.fmi.fi/timeseries?producer=opendata&place=Turku&starttime=20160407090000&endtime=201604070180000 &param=time,temperature,pressure </code></pre>
+
+<h4> Example 3 </h4>
+The start time of the time period is expressed with the "starttime". We are requesting 10 records with time interval of 30 minutes. So, the end time is start time + 10 x 30 minutes.
+<pre><code> http://data.fmi.fi/timeseries?producer=opendata&place=Turku&starttime=20160407090000&timestep=30&timesteps=10 &param=time,temperature,pressure </code></pre>
+
+<h4> Example 4 </h4>
+We are requesting records according to a list of times expressed by hours and minutes.
+<pre><code> http://data.fmi.fi/timeseries?producer=opendata&place=Turku&time=0900,0915,0940,1000,1025&param=time, temperature </code></pre>
 
 <h2>Data </h2>
 As mentioned earlier, the actual data fields that can be requested  from the TimeSeriers plugin depends on the available data producers. In this document we assume that the user already know the available producers and the data fields that they are supporting.
@@ -249,3 +263,6 @@ CHECK Roope's comments
 | SummerSimmerIndex | Effect of heat on how temperature feels like |
 | SSI | Same as "SummerSimmerIndex" |
 | Weather | Text description of the weather (like "heavy rain", "sunny", "partly cloudy", etc.). These descriptions are available in the following languages: Finnish (fi), English(en), Swedish (sv), Estonian (et). You can define the language in the request with the "lang" parameter (for example "lang=en") |
+
+
+<pre><code>  </code></pre>
