@@ -294,16 +294,12 @@ To get the minimum, maximum and mean temperature of a given area. Note that the 
  
 <pre><code> http://opendata.fmi.fi/timeseries?area=Turku&param=name,time,min(temperature),max(temperature),mean(temperature)  </code></pre>
 The response of this query can be as follows.
-The response of this query can be as follows.
-|Turku | 20160913T140000 | [19 19 19 19] | 19 |
-| Turku | 20160913T150000 |[19 20 20 20] | 19 |
-|Turku |20160913T160000 | [19 20 20 19] | 19 |
+|name|time|temperature|min(temperature) | max(temperature)|mean(temperature)|
+|Turku  |20160913T160000 |[19 20 20 20] | 19 | 20 | 20 |
+|Turku |20160913T170000 |[19 19 19 19] | 19 |19 |19 |
+|Turku  | 20160913T180000 |[18 19 18 18] |18 |19 |18 |
 
 
-|name|time|temperature|min(temp) | max(temp) | mean(temp)|
-|Turku | 20160913T140000 | 19 | 20 | 20 |
-|Turku | 20160913T150000 |20| 20 | 20 |
-|Turku |20160913T160000 |20 |20 |20 |
 
 <h3> Aggregate functions over a time interval</h3>
 Aggregate functions over a time interval help to apply a function on  a field over a time interval.
@@ -323,24 +319,58 @@ The 'btime' and 'atime' parameters define the time range around the time steps. 
 |change_t(field:btime:atime))|The change of the field values calculated over the given time interval |
 |count_t[min:max](field:btime:atime))|The number of the field values in the given range (min..max) calculated  over the given time interval. The function returns the total number of the field values if no range is given |
 |percentage_[min:max](field) | The percentage of the field values in the given range (min..max) calculated over the given time interval|
-
  
 <h4> Example  </h4>
 When requesting the temperature values in 1 hour time steps, we can calculate min, max and mean value by using temperature values in the time range [timestep-30minutes .. timestep+30minutes]
 <pre><code> http://smartmet.fmi.fi/timeseries?place=Turku&timestep=1h&param=name,time,mean_t(temperature:30m:30m) </code></pre>
 
-|name|time|temperature|min(temp) | max(temp) | mean(temp)|
-|Turku | 20160913T140000 | 19 | 20 | 20 |
-|Turku | 20160913T150000 |20| 20 | 20 |
-|Turku |20160913T160000 |20 |20 |20 |
-The response of this query can be as follows.
-|Turku | 20160913T140000 | [19 19 19 19] | 19 |
-| Turku | 20160913T150000 |[19 20 20 20] | 19 |
-|Turku |20160913T160000 | [19 20 20 19] | 19 |
-
-Please note that here we get the min, max and mean temperatures over the time interval but the query will not return the actual values of the temperature during that interval.
+|name|time| mean(temp)|
+|Turku | 20160913T160000 | 19 |
+|Turku| 20160913T170000 |19 |
+| Turku |20160913T180000 |18 |
 
 
+
+Please note that here we get the min, max and mean temperatures over the time interval but the query will not return the actual values of the temperatures during that interval which are used in calculating the min, max and mean temperatures.
+
+<h3>Aggregate functions over an area and time</h3>
+Time and area based aggregation functions can be used together in the same request. 
+<h4> Example  </h4>
+We can request the mean temperature value so that first the temperature values are aggregated over the given time interval and after that the result values are aggregated over the area. 
+
+http://data.fmi.fi/timeseries?area=Turku&param=name,time,temperature,mean(mean_t(temperature:1h:1h)
+|name|time|temperature|mean(mean_t(temperature:1h:1h) |
+|Turku |20160913T160000 [19 20 20 20] | 19 |
+|Turku | 20160913T170000 |[19 19 19 19] |19 |
+|Turku | 20160913T180000 |[18 19 18 18] |18 |
+
+<h2> Response</h2>
+The user can specify the response format, i.e., the format of the delivered data obtained using the TimeSeries plugin. The response format is defined with the "format" parameter in the query. It can have one of the values listed in the following table.
+ 
+|Format | Description |
+|ascii | The response data is returned in the text format (*** this not actually ASCII format ***), i.e. text line that contain requested fields. The field separator used in these lines can be defined by the "separator" parameter|
+|xml| The response data is returned in the XML format. The style of the XML format can be defined by the  "xmlstyle" parameter, which can have one of the following values: "attributes", "tags", "mixed". When using the "mixed" mode, the "attributes" parameter can be used to define which fields are expressed as attributes meanwhile the rest of the fields are expressed as elements|
+|php| The response data is returned in the PHP format (= PHP array). This can be used in PHP scripts . The "attributes" parameter can be used in order to define the field which values are used as attribute names in the output|
+|html |The response data is returned in the HTML format |
+|debug |The response data is returned in the debug format (= fetched fields are expressed as a HTML table with rows and columns). The output is intended to be viewed directly with a browser|
+|serial | The response data is returned in the PHP serial format.The "attributes" parameter can be used in order to define the field which values are used as attribute names in the output |
+|json |The response data is returned in the JSON format (JavaScript Object Notation). The "attributes" parameter can be used in order to define the field which values are used as attribute names |
+<wxml |The response data is returned in the WXML format (Weather XML). The "version" parameter can be used in order to define the WxML format version (for example "2.0") |
+
+<h4> Example 1  </h4>
+The response is delivered in the XML format so that the "time" field is expressed as an XML attribute value, meanwhile the "temperature" field is an XML element. The name of the outermost element ("areaforecast") can be defined in the TimeSeries plugin configuration file.
+
+<pre><code>http://data.fmi.fi/timeseries?place=Turku&param=time,temperature&format=xml&xmlstyle=mixed&attributes=time</code></pre>
+
+The response will be in the following XML format.
+<areaforecast>
+     <row time="20160913T160000">
+         <temperature>19</temperature>
+     </row>
+      
+      ...
+
+</areaforecast>
 
 
 
