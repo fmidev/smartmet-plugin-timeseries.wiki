@@ -199,7 +199,6 @@ It is possible to  request data fields (parameters) that the TimeSeries plugin a
 
 
 |Independent parameters| Description|
-
 | level |The level value of the requested fields|
 | latitude | The latitude of the geographical location |
 | longitude | The longitude of the geographical location |
@@ -252,6 +251,8 @@ It is possible to  request data fields (parameters) that the TimeSeries plugin a
 | region |The name of the region. This information was returned by the GeoEngine module according to the location coordinates |
 |tz | Time zone used in the time field |
 | localtz | Time zone of the geographical location |
+
+The table with the computed parameters is given below.
 
 |Computed parameters | Description|
 |WindCompass8 | The wind direction expressed in 8 main wind directions (N,NE,E,...,NW) |
@@ -307,7 +308,7 @@ The response of this query can be as follows.
 <h3> Aggregate functions over a time interval</h3>
 Aggregate functions over a time interval help to apply a function on  a field over a time interval.
 The following aggregate  functions can be used in order to calculate aggregate values over the given time interval.
-The 'btime' and 'atime' parameters define the time range around the time steps. The 'btime' indicates the time before the time step and 'atime' indicates the time after the time step. These before and after times are usually expressed in minutes (for example "30m") or hours (for example "3h").
+The 'btime' and 'atime' parameters define the time range around the time steps. The 'btime' indicates the time before the time step and 'atime' indicates the time after the time step. These before and after times are usually expressed in minutes (for example "30m") or hours (for example "3h"). Calculating the aggregate values over a time interval means that in calculation we use all values that we can be obtained  in the given time interval but all these values are not necessary returned to the caller. 
 
 
 |Function | Description |
@@ -323,11 +324,6 @@ The 'btime' and 'atime' parameters define the time range around the time steps. 
 |count_t[min:max](field:btime:atime))|The number of the field values in the given range (min..max) calculated  over the given time interval. The function returns the total number of the field values if no range is given |
 |percentage_[min:max](field) | The percentage of the field values in the given range (min..max) calculated over the given time interval|
 
-
-
-
-
-
  
 <h4> Example  </h4>
 When requesting the temperature values in 1 hour time steps, we can calculate min, max and mean value by using temperature values in the time range [timestep-30minutes .. timestep+30minutes]
@@ -342,6 +338,7 @@ The response of this query can be as follows.
 | Turku | 20160913T150000 |[19 20 20 20] | 19 |
 |Turku |20160913T160000 | [19 20 20 19] | 19 |
 
+Please note that here we get the min, max and mean temperatures over the time interval but the query will not return the actual values of the temperature during that interval.
 
 
 
