@@ -287,9 +287,16 @@ The following aggregate functions can be used to calculate the aggregate values 
 |percentage[min:max](field) | The percentage of the field values in the given range (min..max) calculated over the given area. The function return 100 (%) if no range is given |
 
 <h4> Example </h4>
-To get the minimum, maximum and mean temperature of a given area
+To get the minimum, maximum and mean temperature of a given area. Note that the query returns the temperature at the grid points of the area as well as  the min, max and mean of the temperature of a given area.
+ 
 <pre><code> http://opendata.fmi.fi/timeseries?area=Turku&param=name,time,min(temperature),max(temperature),mean(temperature)  </code></pre>
 The response of this query can be as follows.
+The response of this query can be as follows.
+|Turku | 20160913T140000 | [19 19 19 19] | 19 |
+| Turku | 20160913T150000 |[19 20 20 20] | 19 |
+|Turku |20160913T160000 | [19 20 20 19] | 19 |
+
+
 |name|time|temperature|min(temp) | max(temp) | mean(temp)|
 |Turku | 20160913T140000 | 19 | 20 | 20 |
 |Turku | 20160913T150000 |20| 20 | 20 |
@@ -297,17 +304,41 @@ The response of this query can be as follows.
 
 <h3> Aggregate functions over a time interval</h3>
 Aggregate functions over a time interval help to apply a function on  a field over a time interval.
+The following aggregate  functions can be used in order to calculate aggregate values over the given time interval.
+The 'btime' and 'atime' parameters define the time range around the time steps. The 'btime' indicates the time before the time step and 'atime' indicates the time after the time step. These before and after times are usually expressed in minutes (for example "30m") or hours (for example "3h").
+
+
+|Function | Description |
+|median_t(field:btime:atime) |The median value of the field evaluated over the given time interval|
+|mean_t(field:btime:atime)) |The median value of the field evaluated over the given time interval |
+|min_t(field:btime:atime)) |The minimum value of the field in the given time interval|
+|max_t(field:btime:atime) |The maximum value of the field in the given time interval|
+|sum_t(field:btime:atime)) |The sum of the field values calculated over the given time interval|
+|integ_t(field:btime:atime)) |The weighted sum of the field values calculated over the given area. Duration is used as the weight|
+|sdev_t(field:btime:atime))|The standard deviation of the field values calculated over the given time interval|
+|trend_t(field:btime:atime))|The trend of the field values calculated over the given time interval |
+|change_t(field:btime:atime))|The change of the field values calculated over the given time interval |
+|count_t[min:max](field:btime:atime))|The number of the field values in the given range (min..max) calculated  over the given time interval. The function returns the total number of the field values if no range is given |
+|percentage_[min:max](field) | The percentage of the field values in the given range (min..max) calculated over the given time interval|
+
+
+
+
+
 
  
 <h4> Example  </h4>
 When requesting the temperature values in 1 hour time steps, we can calculate min, max and mean value by using temperature values in the time range [timestep-30minutes .. timestep+30minutes]
 <pre><code> http://smartmet.fmi.fi/timeseries?place=Turku&timestep=1h&param=name,time,mean_t(temperature:30m:30m) </code></pre>
+
+|name|time|temperature|min(temp) | max(temp) | mean(temp)|
+|Turku | 20160913T140000 | 19 | 20 | 20 |
+|Turku | 20160913T150000 |20| 20 | 20 |
+|Turku |20160913T160000 |20 |20 |20 |
 The response of this query can be as follows.
-Turku 20160913T140000 [19 19 19 19] 19
-Turku 20160913T150000 [19 20 20 20] 19
-Turku 20160913T160000 [19 20 20 19] 19
-Turku 20160913T170000 [19 19 19 19] 19
-Turku 20160913T180000 [18 19 18 18] 18
+|Turku | 20160913T140000 | [19 19 19 19] | 19 |
+| Turku | 20160913T150000 |[19 20 20 20] | 19 |
+|Turku |20160913T160000 | [19 20 20 19] | 19 |
 
 
 
