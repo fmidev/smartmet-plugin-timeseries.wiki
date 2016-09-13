@@ -289,18 +289,25 @@ The following aggregate functions can be used to calculate the aggregate values 
 <h4> Example </h4>
 To get the minimum, maximum and mean temperature of a given area
 <pre><code> http://opendata.fmi.fi/timeseries?area=Turku&param=name,time,min(temperature),max(temperature),mean(temperature)  </code></pre>
-
+The response of this query can be as follows.
 |name|time|temperature|min(temp) | max(temp) | mean(temp)|
 |Turku | 20160913T140000 | 19 | 20 | 20 |
 |Turku | 20160913T150000 |20| 20 | 20 |
 |Turku |20160913T160000 |20 |20 |20 |
 
 <h3> Aggregate functions over a time interval</h3>
+Aggregate functions over a time interval help to apply a function on  a field over a time interval.
 
-<h4> Example 1 </h4>
-<pre><code>  </code></pre>
-
-
+ 
+<h4> Example  </h4>
+When requesting the temperature values in 1 hour time steps, we can calculate min, max and mean value by using temperature values in the time range [timestep-30minutes .. timestep+30minutes]
+<pre><code> http://smartmet.fmi.fi/timeseries?place=Turku&timestep=1h&param=name,time,mean_t(temperature:30m:30m) </code></pre>
+The response of this query can be as follows.
+Turku 20160913T140000 [19 19 19 19] 19
+Turku 20160913T150000 [19 20 20 20] 19
+Turku 20160913T160000 [19 20 20 19] 19
+Turku 20160913T170000 [19 19 19 19] 19
+Turku 20160913T180000 [18 19 18 18] 18
 
 
 
