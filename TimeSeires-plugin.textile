@@ -360,9 +360,9 @@ The user can specify the response format, i.e., the format of the delivered data
 |debug |The response data is returned in the debug format (= fetched fields are expressed as a HTML table with rows and columns). The output is intended to be viewed directly with a browser|
 |serial | The response data is returned in the PHP serial format.The "attributes" parameter can be used in order to define the field which values are used as attribute names in the output |
 |json |The response data is returned in the JSON format (JavaScript Object Notation). The "attributes" parameter can be used in order to define the field which values are used as attribute names |
-<wxml |The response data is returned in the WXML format (Weather XML). The "version" parameter can be used in order to define the WxML format version (for example "2.0") |
+|wxml |The response data is returned in the WXML format (Weather XML). The "version" parameter can be used in order to define the WXML format version (for example "2.0") |
 
-<h4> Example 1  </h4>
+<h4> Example </h4>
 The response is delivered in the XML format so that the "time" field is expressed as an XML attribute value, meanwhile the "temperature" field is an XML element. The name of the outermost element ("areaforecast") can be defined in the TimeSeries plugin configuration file.
 
 <pre><code>http://data.fmi.fi/timeseries?place=Turku&param=time,temperature&format=xml&xmlstyle=mixed&attributes=time</code></pre>
@@ -377,6 +377,22 @@ The response will be in the following XML format.
       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...
 
 &nbsp;&nbsp;&lt;/<b>areaforecast</b>&gt;
+
+<h3> Field formats for the response </h3>
+
+Field formats allow the user to define the formats of different fields in the response.  The following table gives the parameters for formatting the fields. However, one cannot define the format separately for each field as these definitions are applied according to the field type.
+
+|Parameter | Description |
+|missing text |This parameter defines an alternative value for the data fields for which the values are missing or cannot be calculated. If the parameter is missing then the “NaN" (not a number) is used as the default value|
+|lang|This parameter defines the language that is used when fetching geographical names like cities, countries, etc. (e.g. “FI”) |
+|timeformat |This parameter defines the format of the time fields used in the response. It can have the following values: "iso" (YYYYMMDDTHHMISS), "timestamp" (YYYYMMDDHHMI), "sql" (YYYY-MM-DD HH:MI:SS), "xml" (YYYY-MM-DDTHH:MI:SS) |
+|width| This parameter can be used to define the size of the numeric fields (e.g. “width=12”) |
+|fill | This parameter can be used  to define the fill character that is used to fill the rest of the space allocated for the fields. The default fill character is the space character (“ “)|
+|adjustfield |This parameter can be used to define the alignment of the numeric fields. It can have the following values : right, left, internal |
+|showpos | This parameter can be used to enable the usage of plus (“+”) sign in the numeric fields. It can have the following values : "0" (off), "1" (on) |
+|uppercase |This parameter can be used  to define the format of the ‘e’ -character when using “scientific” floating point numbers (like 1.3e+02). If can have the following values : "0" (off), "1" (on) |
+|floatfield | This parameter defines the format of the floating point fields used in the response. If can have the following values : "none", "fixed", "scientific". The default value is "fixed" |
+|precision |This parameter defines the precision of the used floating point numbers. The precision names and their decimals are defined in the configuration file. Usually there are the following precision names defined: "normal", "double", "full" |
 
 
 
