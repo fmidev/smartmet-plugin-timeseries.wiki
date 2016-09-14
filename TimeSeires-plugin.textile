@@ -32,7 +32,7 @@ The request query starts with a "service location?", and is followed by one or m
 
 The TimeSeries plugin uses these parameters to call the QEngine or ObsEngine that provides the actual query interface needed to access the meteorological time series data.  Please note that if the 'servicelocation'  is data.fmi.fi, then you have to provide your 'fmi_apikey' to get the data requested.
 
-The TimeSeries plugin returns a  [HTTP error message](https://www.w3.org/Protocols/HTTP/HTRESP.html )     if the request process fails
+The TimeSeries plugin returns a  HTTP error message such as "Bad Request", "Wrong parameters" etc. to the client if the request process fails
 
 <h2>Producers</h2>
 Generally meteorological information is obtained from different sources or they are generated using different forecast models. In this document we refer to these sources as producers and different producers produce different kind of information. For example, some producers may produce information related to air and weather (temperature, pressure, wind,  rain, etc) whereas some others may produce information related to seas and lakes (temperature, water level, ice cover, etc.). It is also possible that some producers provide only meteorological observations whereas some others also provide meteorological forecasts. So the user when requesting the data using the TimeSeries plugin  should be aware of the available producers and about the data they are producing.
@@ -42,9 +42,9 @@ The name(s) of the producer(s) can be defined using the 'producer' parameter in 
 TimeSeries plugin can fetch data from several producers using a single request by giving the names of the producers separated by a comma (e.g. producer=fmi,hirlam') or a semicolon(e.g. producer=fmi;road). The semicolon is used separate the producers in time whereas the comma separates the producers by area.
 
 <h2>Geographical area</h2>
-Meteorological information is usually bounded to a certain geographical area or a location. This means that almost all meteorological records contain location coordinates. In order to query this kind of information we have to define the geographical location(s) or the area(s) from where we want to get the data. As long as the location information is stored in using actual coordinates, the simplest way to fetch this information is to use exact coordinates in the request. 
+Meteorological information is usually bounded to a certain geographical area or a location. This means that almost all meteorological records contain location coordinates. In order to query this kind of information we have to define the geographical location(s) or the area(s) from where we want to get the data. As long as the location information is stored in using coordinates, the simplest way to fetch the meteorological data is to use the coordinates in the request. 
 
-When using exact coordinates, the most challenging task is to define the coordinates of the geographical area from where we want to fetch the information. It is not difficult to define the coordinates if the area is circular or rectangular in shape. But in many cases, the requested area is  a polygon as in the case of city borders or lakes, it is challenging to define the exact coordinates. So usually for the polygon-shaped areas, the coordinates are predefined in a database and can be referenced by a location name  or an identifier (id). 
+When using the coordinates, the most challenging task is to define the coordinates of the geographical area from where we want to fetch the information. It is not difficult to define the coordinates if the area is circular or rectangular in shape. But in many cases, the requested area is  a polygon as in the case of city borders or lakes, it is challenging to define the exact coordinates. So usually for the polygon-shaped areas, the coordinates are predefined in a database and can be referenced by a location name  or an identifier (id). 
 So when requesting the data from the TimeSeries plugin it is enough to remember the location name or the id. The TimeSeries plugin uses the location name or the id  to fetch the actual coordinates from the PostGIS database and  then it uses these coordinates to  query the  information from the QEngine and ObsEngine modules.
 
 <h2>Location</h2>
@@ -81,7 +81,7 @@ At the moment, the TimeSeries plugin does not directly support polygon coordinat
 
 Direct coordinates can be used in the request only when the requested area is rectangular in shape. In this case the area is defined by the coordinates of the opposite corners of the rectangle. 
 
-When querying data for a geographical area, we may get the  fields as a value-array instead of a single value and these values correspond to the values at the actual grid points. If we want to get just one value per field, we have to use aggregate functions such as min. max. mean, etc. to calculate the value we want. The usage of these functions are described latter in the section on 'Functions'.
+When querying data for a geographical area, we may get the  fields as a value-array instead of a single value and these values correspond to the values at the actual grid points. If we want to get just one value per field, we have to use aggregate functions such as min. max. mean, etc. to calculate the value we want. The usage of these functions are described later in the section on 'Functions'.
 
 |name | time | temperature|
 |Turku |20160913T140000 |[19 20 20 20] |
@@ -163,7 +163,6 @@ The following parameters can be used in order to define the time period and poss
 | endtime| The end time of the requested time period. If this parameter is missing then the end time is start time plus 24 hours|
 |timestep | The time interval between the requested data (observations/forecasts). The default value is 60 minutes |
 |timesteps| The number of data records are  requested (observations/forecasts). This is an alternative way to define the end time. Here  the end time can be calculated as start time + time steps x time step interval|
-|startstep| |
 |hour | The requested times are  expressed as a list of hours (e.g. "12,13,18,19") |
 |time| The requested times are expressed as a  list of hours and minutes (e.g. “1200,1230,1315”)|
 |tz| The time zone used in the request and the response times |
@@ -292,11 +291,11 @@ The following aggregate functions can be used to calculate the aggregate values 
 <h4> Example </h4>
 To get the minimum, maximum and mean temperature of a given area. Note that the query returns the temperature at the grid points of the area as well as  the min, max and mean of the temperature of a given area.
  
-<pre><code> http://opendata.fmi.fi/timeseries?area=Turku&param=name,time,min(temperature),max(temperature),mean(temperature)  </code></pre>
+<pre><code> http://opendata.fmi.fi/timeseries?format=debug&area=Turku&param=name,time,min(temperature) as mintemp,max(temperature) as maxtemp ,mean(temperature) as meantemp  </code></pre>
 
 The response of this query can be as follows.
 
-|name |time | temperature | min(temp) | max(temp)| mean(temp)|
+|name |time | temperature | mintemp | maxtemp)| meantemp|
 |Turku  |20160913T160000 |[19 20 20 20] | 19 | 20 | 20 |
 |Turku |20160913T170000 |[19 19 19 19] | 19 |19 |19 |
 |Turku  | 20160913T180000 |[18 19 18 18] |18 |19 |18 |
@@ -325,11 +324,11 @@ The 'btime' and 'atime' parameters define the time range around the time steps. 
 <h4> Example  </h4>
 When requesting the temperature values in 1 hour time steps, we can calculate min, max and mean value by using temperature values in the time range [timestep-30minutes .. timestep+30minutes].
 
-<pre><code> http://data.fmi.fi/timeseries?place=Turku&timestep=1h&param=name,time,mean_t(temperature:30m:30m)</code></pre>
+<pre><code> http://data.fmi.fi/timeseries?format=debug&place=Turku&timestep=1h&param=name,time,mean_t(temperature:30m:30m)as meantemperature</code></pre>
 
 The response of the query is as follows.
 
-| name | time | mean(temp)|
+| name | time | meantemperature)|
 | Turku | 20160913T160000 | 19 |
 |Turku | 20160913T170000 |19 |
 | Turku |20160913T180000 |18 |
@@ -343,8 +342,8 @@ Time and area based aggregation functions can be used together in the same reque
 <h4> Example  </h4>
 We can request the mean temperature value so that first the temperature values are aggregated over the given time interval and after that the result values are aggregated over the area. 
 
-<pre><code>http://data.fmi.fi/timeseries?area=Turku&param=name,time,temperature,mean(mean_t(temperature:1h:1h)</code></pre>
-|name|time|temperature| mean(mean_t(temperature:1h:1h) |
+<pre><code>http://data.fmi.fi/timeseries?format=debug&area=Turku&param=name,time,temperature,mean(mean_t(temperature:1h:1h) as meantemperature</code></pre>
+|name|time|temperature| meantemperature |
 |Turku |20160913T160000 | [19 20 20 20] | 19 |
 |Turku | 20160913T170000 | [19 19 19 19] |19 |
 |Turku | 20160913T180000 | [18 19 18 18] |18 |
