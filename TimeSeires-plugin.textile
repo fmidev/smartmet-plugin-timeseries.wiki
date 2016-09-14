@@ -293,8 +293,10 @@ The following aggregate functions can be used to calculate the aggregate values 
 To get the minimum, maximum and mean temperature of a given area. Note that the query returns the temperature at the grid points of the area as well as  the min, max and mean of the temperature of a given area.
  
 <pre><code> http://opendata.fmi.fi/timeseries?area=Turku&param=name,time,min(temperature),max(temperature),mean(temperature)  </code></pre>
+
 The response of this query can be as follows.
-|name|time|temperature | min(temperature) | max(temperature)| mean(temperature)|
+
+|name |time | temperature | min(temperature) | max(temperature)| mean(temperature)|
 |Turku  |20160913T160000 |[19 20 20 20] | 19 | 20 | 20 |
 |Turku |20160913T170000 |[19 19 19 19] | 19 |19 |19 |
 |Turku  | 20160913T180000 |[18 19 18 18] |18 |19 |18 |
@@ -324,6 +326,7 @@ The 'btime' and 'atime' parameters define the time range around the time steps. 
 When requesting the temperature values in 1 hour time steps, we can calculate min, max and mean value by using temperature values in the time range [timestep-30minutes .. timestep+30minutes]
 <pre><code> http://smartmet.fmi.fi/timeseries?place=Turku&timestep=1h&param=name,time,mean_t(temperature:30m:30m) </code></pre>
 
+The response of the query is as follows.
 |name|time| mean(temp)|
 |Turku | 20160913T160000 | 19 |
 |Turku| 20160913T170000 |19 |
@@ -338,7 +341,7 @@ Time and area based aggregation functions can be used together in the same reque
 <h4> Example  </h4>
 We can request the mean temperature value so that first the temperature values are aggregated over the given time interval and after that the result values are aggregated over the area. 
 
-http://data.fmi.fi/timeseries?area=Turku&param=name,time,temperature,mean(mean_t(temperature:1h:1h)
+<pre><code>http://data.fmi.fi/timeseries?area=Turku&param=name,time,temperature,mean(mean_t(temperature:1h:1h)</code></pre>
 |name|time|temperature| mean(mean_t(temperature:1h:1h) |
 |Turku |20160913T160000 | [19 20 20 20] | 19 |
 |Turku | 20160913T170000 | [19 19 19 19] |19 |
@@ -365,7 +368,7 @@ The response is delivered in the XML format so that the "time" field is expresse
 The response will be in the following XML format.
 &lt;areaforecast&gt;
      &lt;row time="20160913T160000"&gt;
-         &lt;temperature\&gt;19\&lt;/temperature&gt;
+         &lt;temperature\&gt;19&lt;/temperature&gt;
      &lt;/row&gt;
       
       ...
