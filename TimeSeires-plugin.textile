@@ -434,7 +434,8 @@ As described earlier, the user can define the filename and the location of the T
 <tr><td colspan="2"> locale </td> <td> The default locale value (e.g. "fi_FI") </td></tr>
 <tr><td colspan="2"> obsengine_disabled </td> <td> This attribute can be used in order to enable/disable the usage of the ObsEngine module. It can have the values "true" or "false" </td></tr>
 <tr><td colspan="2"> maxdistance</td> <td> The default maximum distance value for point forecasts </td></tr>
-<tr><td rowspan="2">cache </td> <td>  memory_bytes </td> <td> The maximum size of the memory cache (in bytes)</td> <td> filesystem_bytes </td><td>The maximum size of the file cache (in bytes)</td></tr>
+<tr><td rowspan="2">cache </td> <td>  memory_bytes </td> <td> The maximum size of the memory cache (in bytes)</td></tr>
+</tr><td> filesystem_bytes </td><td>The maximum size of the file cache (in bytes)</td></tr>
 
 
 </table>
