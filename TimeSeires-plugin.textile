@@ -394,6 +394,36 @@ Field formats allow the user to define the formats of different fields in the re
 |floatfield | This parameter defines the format of the floating point fields used in the response. If can have the following values : "none", "fixed", "scientific". The default value is "fixed" |
 |precision |This parameter defines the precision of the used floating point numbers. The precision names and their decimals are defined in the configuration file. Usually there are the following precision names defined: "normal", "double", "full" |
 
+<h2>Configuration </h2>
+In order to use the TimeSeries plugin you need to edit two configuration files, namely, the  main configuration file of the Smartmet Server environment and the specific configuration file for the TimeSeries plugin.
+<h3>Main configuration file</h3>
+The main configuration file is named as "brainstorm.conf". The  purpose of this configuration file is to define which plugins and engines are to be loaded when the server starts. Besides, it also defines the configuration files these plugins and engines are using.
+
+So, in order to use the TimeSeries plugin you need to do the following steps:
+1. Check that there is the "timeseries" entry listed in the "plugins" attribute. If not, you should add it.
+<pre><code> plugins = ["timeseries"]</code></pre>
+2. Check that the "engines" attribute contains all the required engines such as QEngine, GeoEngine, ObsEngine, and GIS. Notice that the "geoengine" entry must precede the "obsengine" entry as ObsEngine uses GeoEngine's functions.
+<pre><code> engines = ["qengine","geoengine","obsengine","gis"]</code></pre>
+3.Check that there is a dedicated configuration entry for the TimeSeries plugin. In this entry you can disable or enable the usage of the TimeSeries plugin. You can also  define the name and path of the configuration file for the TimeSeries plugin.
+<pre><code>timeseries:
+{
+     disabled = false;
+     configfile = "/etc/brainstorm/plugins/timeseries.conf"
+}
+</code></pre>
+<h3> Plugin configuration file </h3>
+As described earlier, the user can define the filename and the location of the TimeSeries plugin configuration file in the main configuration file. The table below describes the configuration attributes that  can be define in the Plugin configuration file file.
+
+|Attribute | Description |
+|url |The URL (or actually the URL path) of the plugin (e.g. "/timeseries") |
+|timeformat |The default time format used in the response. It can have the following values: "iso" (YYYYMMDDTHHMISS), "timestamp" (YYYYMMDDHHMI), "sql" (YYYY-MM-DD HH:MI:SS), "xml" (YYYY-MM-DDTHH:MI:SS) | 
+| language |The default language used in the response (e.g. "fi", "sv", "en") |
+|locale | The default locale value (e.g. "fi_FI").
+|obsengine_disabled |This attribute can be used in order to enable/disable the usage of the ObsEngine module. It can have the values "true" or "false" |
+|maxdistance |The default maximum distance value for point forecasts|
+|cache|memory_bytes|The maximum size of the memory cache (in bytes)|
 
 
+
+<pre><code> </code></pre>
 
