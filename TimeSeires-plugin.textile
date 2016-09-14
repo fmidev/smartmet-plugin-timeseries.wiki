@@ -368,14 +368,15 @@ The response is delivered in the XML format so that the "time" field is expresse
 <pre><code>http://data.fmi.fi/timeseries?place=Turku&param=time,temperature&format=xml&xmlstyle=mixed&attributes=time</code></pre>
 
 The response will be in the following XML format.
-&lt;areaforecast&gt;
-     &lt;row time="20160913T160000"&gt;
-         &lt;temperature\&gt;19&lt;/temperature&gt;
-     &lt;/row&gt;
-      
-      ...
 
-&lt;/areaforecast&gt;
+&nbsp;&nbsp;&lt;<h4>areaforecast</h4>&gt;
+     &nbsp;&nbsp;&nbsp;&nbsp;&lt;row time="20160913T160000"&gt;
+         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;temperature\&gt;19&lt;/temperature&gt;
+     &nbsp;&nbsp;&nbsp;&nbsp;&lt;/row&gt;
+      
+      &nbsp;&nbsp;&nbsp;&nbsp;...
+
+&lt;/<h4>areaforecast</h4>&gt;
 
 
 
