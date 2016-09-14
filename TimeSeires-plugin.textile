@@ -416,7 +416,7 @@ As described earlier, the user can define the filename and the location of the T
 
 |Attribute | Description |
 |url |The URL (or actually the URL path) of the plugin (e.g. "/timeseries") |
-|timeformat |The default time format used in the response. It can have the following values: "iso" (YYYYMMDDTHHMISS), "timestamp" (YYYYMMDDHHMI), "sql" (YYYY-MM-DD HH:MI:SS), "xml" (YYYY-MM-DDTHH:MI:SS) | 
+|timeformat |The default time format used in the response. It can have the following values: "iso" (YYYYMMDDTHHMISS), "timestamp" (YYYYMMDDHHMI), "sql" (YYYY-MM-DD HH:MI:SS), "xml" (YYYY-MM-DDTHH:MI:SS) |
 | language |The default language used in the response (e.g. "fi", "sv", "en") |
 |locale | The default locale value (e.g. "fi_FI")|
 |obsengine_disabled |This attribute can be used in order to enable/disable the usage of the ObsEngine module. It can have the values "true" or "false" |
