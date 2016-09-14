@@ -32,7 +32,7 @@ The request query starts with a "service location?", and is followed by one or m
 
 The TimeSeries plugin uses these parameters to call the QEngine or ObsEngine that provides the actual query interface needed to access the meteorological time series data.  Please note that if the 'servicelocation'  is data.fmi.fi, then you have to provide your 'fmi_apikey' to get the data requested.
 
-The TimeSeries plugin returns a  HTTP error message such as "Bad Request", "Wrong parameters" etc. to the client if the request process fails
+The TimeSeries plugin returns a  HTTP error message such as "Bad Request", "Wrong parameters" etc. to the client if the request process fails.
 
 <h2>Producers</h2>
 Generally meteorological information is obtained from different sources or they are generated using different forecast models. In this document we refer to these sources as producers and different producers produce different kind of information. For example, some producers may produce information related to air and weather (temperature, pressure, wind,  rain, etc) whereas some others may produce information related to seas and lakes (temperature, water level, ice cover, etc.). It is also possible that some producers provide only meteorological observations whereas some others also provide meteorological forecasts. So the user when requesting the data using the TimeSeries plugin  should be aware of the available producers and about the data they are producing.
