@@ -423,7 +423,9 @@ As described earlier, the user can define the filename and the location of the T
 |colspan="2"|maxdistance |The default maximum distance value for point forecasts|
 |colspan="2"|cache memory_bytes|The maximum size of the memory cache (in bytes)|
 
-
+<tr>
+<td> Attribute </td> <td> Description </td>
+</tr>
 
 
 <pre><code> </code></pre>
