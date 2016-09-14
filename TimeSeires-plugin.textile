@@ -432,8 +432,8 @@ As described earlier, the user can define the filename and the location of the T
 <tr><td> vesrion</td><td>The default WXML version (e.g. "2.00")</td></tr>
 <tr><td> schema</td><td>The default XSD-schema used with the WXML response </td></tr>
 <tr><td> xml </td> <td> tag </td> <td>The default tag name used in the XML response</td></tr>
-<tr><td> precision </td> <td> enabled </td> <td>A list of precision names that can be used with the "precision" parameter when requesting data. Typically the following values are defined:  "normal", "double", "full". 
-In addition, also the meaning of these attributes are defined on the parameter level later in this configuration file. In other words, the "normal" precision for the parameter X might be 2 decimals meanwhile the "normal" precision for the parameter Z might be 5 decimals. This is all defined in the configuration file</td></tr>
+<tr><td> precision </td> <td> enabled </td> <td>A list of precision names that can be used with the "precision" parameter when requesting the data. Typically the following values are defined:  "normal", "double", "full". 
+In addition to this, the meaning of these attributes are also defined on the parameter level later in this configuration file. In other words, the "normal" precision for the parameter X might be 2 decimals while the "normal" precision for the parameter Z might be 5 decimals. All the precision attributes are  defined in the configuration file</td></tr>
 <tr><td rowspan="8">postgis </td> <td>host</td> <td>The hostname of the PostGIS database </td></tr>
 <tr><td> port </td><td>The TCP port number used by the PostGIS database</td></tr>
 <tr><td>database</td><td>The name of the PostGIS database</td></tr>
@@ -441,7 +441,7 @@ In addition, also the meaning of these attributes are defined on the parameter l
 <tr><td>database</td><td>The name of the PostGIS database</td></tr>
 <tr><td> password </td><td>The password for the PostGIS database</td></tr>
 <tr><td>client encoding </td><td>The character encoding used by the PostGIS  client ("UTF8", etc.)</td></tr>
-<tr><td> config_items</td><td>A list of config item names (which configuration information points to the actual table fields)</td></tr>
+<tr><td> config_items</td><td>A list of config item names and the configuration information points to the actual table fields</td></tr>
 <tr><td rowspan="3">&lt;config_item_name&gt;</td> <td>schema</td> <td>The PostGIS schema name </td></tr>
 <tr><td> table </td><td>he PostGIS table name</td></tr>
 <tr><td>field</td><td>The PostGIS column name</td></tr>
