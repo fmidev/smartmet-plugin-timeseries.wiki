@@ -296,7 +296,7 @@ To get the minimum, maximum and mean temperature of a given area. Note that the 
 
 The response of this query can be as follows.
 
-|name |time | temperature | min(temperature) | max(temperature)| mean(temperature)|
+|name |time | temperature | min(temp) | max(temp)| mean(temp)|
 |Turku  |20160913T160000 |[19 20 20 20] | 19 | 20 | 20 |
 |Turku |20160913T170000 |[19 19 19 19] | 19 |19 |19 |
 |Turku  | 20160913T180000 |[18 19 18 18] |18 |19 |18 |
@@ -323,13 +323,15 @@ The 'btime' and 'atime' parameters define the time range around the time steps. 
 |percentage_[min:max](field) | The percentage of the field values in the given range (min..max) calculated over the given time interval|
  
 <h4> Example  </h4>
-When requesting the temperature values in 1 hour time steps, we can calculate min, max and mean value by using temperature values in the time range [timestep-30minutes .. timestep+30minutes]
-<pre><code> http://smartmet.fmi.fi/timeseries?place=Turku&timestep=1h&param=name,time,mean_t(temperature:30m:30m) </code></pre>
+When requesting the temperature values in 1 hour time steps, we can calculate min, max and mean value by using temperature values in the time range [timestep-30minutes .. timestep+30minutes].
+
+<pre><code> http://data.fmi.fi/timeseries?place=Turku&timestep=1h&param=name,time,mean_t(temperature:30m:30m)</code></pre>
 
 The response of the query is as follows.
-|name|time| mean(temp)|
-|Turku | 20160913T160000 | 19 |
-|Turku| 20160913T170000 |19 |
+
+| name | time | mean(temp)|
+| Turku | 20160913T160000 | 19 |
+|Turku | 20160913T170000 |19 |
 | Turku |20160913T180000 |18 |
 
 
