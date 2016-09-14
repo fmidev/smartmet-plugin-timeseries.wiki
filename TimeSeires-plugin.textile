@@ -414,6 +414,7 @@ So, in order to use the TimeSeries plugin you need to do the following steps:
 <h3> Plugin configuration file </h3>
 As described earlier, the user can define the filename and the location of the TimeSeries plugin configuration file in the main configuration file. The table below describes the configuration attributes that  can be define in the Plugin configuration file file.
 
+{| class="wikitable" 
 |!colspan="2"|Attribute | Description |
 |!colspan="2"|url |The URL (or actually the URL path) of the plugin (e.g. "/timeseries") |
 |!colspan="2"|timeformat |The default time format used in the response. It can have the following values: "iso" (YYYYMMDDTHHMISS), "timestamp" (YYYYMMDDHHMI), "sql" (YYYY-MM-DD HH:MI:SS), "xml" (YYYY-MM-DDTHH:MI:SS) |
@@ -424,7 +425,7 @@ As described earlier, the user can define the filename and the location of the T
 |!colspan="2"|cache memory_bytes|The maximum size of the memory cache (in bytes)|
 |      ||filesystem_bytes|The maximum size of the file cache (in bytes) |
 |      ||imeseries_size| |
-
+|}
 
 
 
