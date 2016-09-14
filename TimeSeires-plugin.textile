@@ -430,11 +430,7 @@ As described earlier, the user can define the filename and the location of the T
 table(clean).
 |_\3. Client Side Packages                                                 |
 (bbot). |_. Package |_. License                |_. Purpose                 |
-| "jQuery":jq       | "MIT or GPL":jql (choice)| General purpose javscript |
-| "Raphaël":ra      | "MIT":ral (see sidebar)  | Vector graphics library   |
-(bbot btop). |_\3. Server Side Packages                                    |
-| "Django":dj       | "BSD":djl                | Server framework          |
-| "Pinax":pi        | "MIT":pil                | Server social components  |
-| "SQLite":sq       | "Public Domain":sql      | Server Database    
+| "jQuery"      | "MIT or GPL" (choice)| General purpose javscript |
+
 <pre><code> </code></pre>
 
