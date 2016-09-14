@@ -435,12 +435,12 @@ As described earlier, the user can define the filename and the location of the T
 <tr><td colspan="2"> obsengine_disabled </td> <td> This attribute can be used in order to enable/disable the usage of the ObsEngine module. It can have the values "true" or "false" </td></tr>
 <tr><td colspan="2"> maxdistance</td> <td> The default maximum distance value for point forecasts </td></tr>
 <tr><td rowspan="3">cache </td> <td>  memory_bytes </td> <td> The maximum size of the memory cache (in bytes)</td></tr>
-</tr><td> filesystem_bytes </td><td>The maximum size of the file cache (in bytes)</td></tr>
-</tr><td> timeseries_size </td><td></td></tr>
+<tr><td> filesystem_bytes </td><td>The maximum size of the file cache (in bytes)</td></tr>
+<tr><td> timeseries_size </td><td></td></tr>
 <tr><td rowspan="3">wxml </td> <td>  timestring</td> <td> The default time format used with the WXMLformat (e.g. "%Y-%b-%dT%H:%M:%S")</td></tr>
-</tr><td> version </td><td>The default WXML version (e.g. "2.00")</td></tr>
-</tr><td> schema</td><td>he default XSD-schema used with the WXML response </td></tr>
-</tr><td> version </td><td>The default WXML version (e.g. "2.00")</td></tr>
+<tr><td> version </td><td>The default WXML version (e.g. "2.00")</td></tr>
+<tr><td> schema</td><td>he default XSD-schema used with the WXML response </td></tr>
+<tr><td> version </td><td>The default WXML version (e.g. "2.00")</td></tr>
 
 
 </table>
