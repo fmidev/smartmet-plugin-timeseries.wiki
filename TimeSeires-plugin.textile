@@ -425,8 +425,8 @@ As described earlier, the user can define the filename and the location of the T
 
 <table>
 <tr>
-<td colspan="2"> Attribute </td> 
-<td> Description </td>
+<th colspan="2"> Attribute </th> 
+<th> Description </th>
 </tr>
 <tr><td colspan="2"> url </td> <td>The URL (or actually the URL path) of the plugin (e.g. "/timeseries") </td> </tr>
 </table>
