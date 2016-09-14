@@ -369,14 +369,14 @@ The response is delivered in the XML format so that the "time" field is expresse
 
 The response will be in the following XML format.
 
-&nbsp;&nbsp;&lt;<h4>areaforecast</h4>&gt;
-     &nbsp;&nbsp;&nbsp;&nbsp;&lt;row time="20160913T160000"&gt;
-         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;temperature\&gt;19&lt;/temperature&gt;
-     &nbsp;&nbsp;&nbsp;&nbsp;&lt;/row&gt;
+&nbsp;&nbsp;&lt;<b>areaforecast</b>&gt;
+     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;<b>row</b> time="20160913T160000"&gt;
+         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;<b>temperature</b>\&gt;19&lt;/<b>temperature</b>&gt;
+     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/<b>row</b>&gt;
       
-      &nbsp;&nbsp;&nbsp;&nbsp;...
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...
 
-&lt;/<h4>areaforecast</h4>&gt;
+&nbsp;&nbsp;&lt;/<b>areaforecast</b>&gt;
 
 
 
