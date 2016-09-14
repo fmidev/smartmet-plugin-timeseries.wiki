@@ -421,11 +421,20 @@ As described earlier, the user can define the filename and the location of the T
 |locale | The default locale value (e.g. "fi_FI")|
 |obsengine_disabled |This attribute can be used in order to enable/disable the usage of the ObsEngine module. It can have the values "true" or "false" |
 |maxdistance |The default maximum distance value for point forecasts|
-|cache|memory_bytes|The maximum size of the memory cache (in bytes)|
+|cache memory_bytes|The maximum size of the memory cache (in bytes)|
 |      ||filesystem_bytes|The maximum size of the file cache (in bytes) |
 |      ||imeseries_size| |
 
 
-
+:::textile
+table(clean).
+|_\3. Client Side Packages                                                 |
+(bbot). |_. Package |_. License                |_. Purpose                 |
+| "jQuery":jq       | "MIT or GPL":jql (choice)| General purpose javscript |
+| "Raphaël":ra      | "MIT":ral (see sidebar)  | Vector graphics library   |
+(bbot btop). |_\3. Server Side Packages                                    |
+| "Django":dj       | "BSD":djl                | Server framework          |
+| "Pinax":pi        | "MIT":pil                | Server social components  |
+| "SQLite":sq       | "Public Domain":sql      | Server Database    
 <pre><code> </code></pre>
 
