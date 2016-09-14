@@ -294,7 +294,7 @@ To get the minimum, maximum and mean temperature of a given area. Note that the 
  
 <pre><code> http://opendata.fmi.fi/timeseries?area=Turku&param=name,time,min(temperature),max(temperature),mean(temperature)  </code></pre>
 The response of this query can be as follows.
-|name|time|temperature|min(temperature) | max(temperature)|mean(temperature)|
+|name|time|temperature | min(temperature) | max(temperature)| mean(temperature)|
 |Turku  |20160913T160000 |[19 20 20 20] | 19 | 20 | 20 |
 |Turku |20160913T170000 |[19 19 19 19] | 19 |19 |19 |
 |Turku  | 20160913T180000 |[18 19 18 18] |18 |19 |18 |
@@ -339,10 +339,10 @@ Time and area based aggregation functions can be used together in the same reque
 We can request the mean temperature value so that first the temperature values are aggregated over the given time interval and after that the result values are aggregated over the area. 
 
 http://data.fmi.fi/timeseries?area=Turku&param=name,time,temperature,mean(mean_t(temperature:1h:1h)
-|name|time|temperature|mean(mean_t(temperature:1h:1h) |
-|Turku |20160913T160000 [19 20 20 20] | 19 |
-|Turku | 20160913T170000 |[19 19 19 19] |19 |
-|Turku | 20160913T180000 |[18 19 18 18] |18 |
+|name|time|temperature| mean(mean_t(temperature:1h:1h) |
+|Turku |20160913T160000 | [19 20 20 20] | 19 |
+|Turku | 20160913T170000 | [19 19 19 19] |19 |
+|Turku | 20160913T180000 | [18 19 18 18] |18 |
 
 <h2> Response</h2>
 The user can specify the response format, i.e., the format of the delivered data obtained using the TimeSeries plugin. The response format is defined with the "format" parameter in the query. It can have one of the values listed in the following table.
@@ -363,14 +363,14 @@ The response is delivered in the XML format so that the "time" field is expresse
 <pre><code>http://data.fmi.fi/timeseries?place=Turku&param=time,temperature&format=xml&xmlstyle=mixed&attributes=time</code></pre>
 
 The response will be in the following XML format.
-&lt; areaforecast\>
-     \<row time="20160913T160000"\>
-         \<temperature\>19\<\/temperature\>
-     \<\/row>
+&lt;areaforecast&gt;
+     &lt;row time="20160913T160000"&gt;
+         &lt;temperature\&gt;19\&lt;/temperature&gt;
+     &lt;/row&gt;
       
       ...
 
-\<\/areaforecast\>
+&lt;/areaforecast&gt;
 
 
 
