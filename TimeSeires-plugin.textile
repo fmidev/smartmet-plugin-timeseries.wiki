@@ -82,7 +82,7 @@ At the moment, the TimeSeries plugin does not directly support polygon coordinat
 
 The coordinates can be given directly in the request only when the requested area is rectangular in shape. In this case the area is defined by the coordinates of the opposite corners of the rectangle. 
 
-When querying data for a geographical area, we may get the  fields as a value-array instead of a single value and these values correspond to the values at the actual grid points.
+When querying data for a geographical area, we may get the  fields as a value-array as shown in the table below instead of a single value and these values correspond to the values at the actual grid points.
 
 |**name** | **time** | **temperature**|
 |Turku |20160913T140000 |[19 20 20 20] |
@@ -95,8 +95,8 @@ The following parameters can be used to define the geographical area(s) when req
 
 | **Parameter** |**Description**|
 |area | The requested geographical area expressed by the area name (e.g. "Helsinki")|
-|areas | The list of the requested geographical areas expressed by the area names (e.g."Helsinki,Turku, Tampere,Rovaniemi") |
-|bbox| The requested geographical are expressed as the bounding box coordinates|
+|areas | The list of the requested geographical areas expressed by the area names (e.g."Helsinki,Turku,Tampere,Rovaniemi") |
+|bbox| The requested geographical area expressed as the bounding box coordinates|
 
 <h4> Example 1 </h4>
 The area is expressed by the city name (Turku). The actual polygon coordinates are fetched from the PostGIS database by using the city name.
@@ -107,12 +107,12 @@ The area is expressed by the city name (Turku). The actual polygon coordinates a
 <pre><code>http://data.fmi.fi/timeseries?producer=opendata&area=Turku:10&param=name,time temperature,pressure</code></pre>
 
 <h4> Example 3 </h4>
-The location is expressed by the bounding box with coordinates (24.14,60.17 - 25.14,61.17). As there is no radius in the query so this covers only the given coordinates.  
+The location is expressed by the bounding box with coordinates (24.14,60.17 - 25.14,61.17). As there is no value for radius given  in the query the location covers only the given coordinates.  
 <pre><code> http://opendata.fmi.fi/timeseries?producer=opendata&bbox=24.14,60.17, 25.14,61.17&param=name,time,temperature,pressure </code></pre>
 
 
 <h2> Path </h2>
-Sometimes meteorological information is needed along a certain  geographical path such as roads, ferry routes, flight paths, etc. Providing the list of coordinates for a path is  technically viable but the list can be quite long and  so the TimeSeries  uses predefined path names.  It fetches the actual path coordinates from the PostGIS database based on  the path names  and uses the actual coordinates to query  the ObsEngine or QEngine modules for the data.
+Sometimes meteorological information is needed along a certain  geographical path such as roads, ferry routes, flight paths, etc. Providing the list of coordinates for a path is  technically viable but in this case  the TimeSeries  uses predefined path names as the list can be quite long for some paths.  It fetches the path coordinates from the PostGIS database based on  the path names  and uses these coordinates to query  the ObsEngine or QEngine modules for the data.
 
 The following parameters can be used in order to define geographical path(s) when requesting data using the TimeSeries plugin: 
 
