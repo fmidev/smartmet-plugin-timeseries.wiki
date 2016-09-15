@@ -381,26 +381,25 @@ The response will be in the following XML format.
 Field formats allow the user to define the formats of different fields in the response.  The following table gives the parameters for formatting the fields. However, one cannot define the format separately for each field as these definitions are applied according to the field type.
 
 |**Parameter** | **Description** |
-|missing text |This parameter defines an alternative value for the data fields for which the values are missing or cannot be calculated. If the parameter is missing then the “NaN" (not a number) is used as the default value.|
+|missing text |This parameter defines an alternative value for the data fields for which the values are missing or cannot be calculated. If the parameter is not given, then the “NaN" (not a number) is used as the default value.|
 |lang|This parameter defines the language that is used when fetching geographical names like cities, countries, etc. (e.g. “FI”) |
 |timeformat |This parameter defines the format of the time fields used in the response. It can have the following values: "iso" (YYYYMMDDTHHMISS), "timestamp" (YYYYMMDDHHMI), "sql" (YYYY-MM-DD HH:MI:SS), "xml" (YYYY-MM-DDTHH:MI:SS) |
 |width| This parameter can be used to define the size of the numeric fields (e.g. “width=12”) |
 |fill | This parameter can be used  to define the fill character that is used to fill the rest of the space allocated for the fields. The default fill character is the space character (“ “)|
 |adjustfield |This parameter can be used to define the alignment of the numeric fields. It can have the following values : right, left, internal. |
 |showpos | This parameter can be used to enable the usage of plus (“+”) sign in the numeric fields. It can have the following values : "0" (off), "1" (on) |
-|uppercase |This parameter can be used  to define the format of the ‘e’ -character when using “scientific” floating point numbers (like 1.3e+02). If can have the following values : "0" (off), "1" (on) |
-|floatfield | This parameter defines the format of the floating point fields used in the response. If can have the following values : "none", "fixed", "scientific". The default value is "fixed". |
-|precision |This parameter defines the precision of the used floating point numbers. The precision names and their decimals are defined in the configuration file. Usually there are the following precision names defined: "normal", "double", "full". |
+|uppercase |This parameter can be used  to define the format of the ‘e’ - the character used to express the “scientific” floating point numbers (like 1.3e+02). It can have the following values : "0" (off), "1" (on) |
+|floatfield | This parameter defines the format of the floating point fields used in the response. It can have the following values : "none", "fixed", "scientific". The default value is "fixed". |
+|precision |This parameter defines the precision of the floating point numbers used. The precision names and their decimals are defined in the configuration file. Usually the following precision names defined: "normal", "double", and "full". |
 
 <h2>Configuration </h2>
-In order to use the TimeSeries plugin you need to edit two configuration files, namely, the  main configuration file of the Smartmet Server environment and the specific configuration file for the TimeSeries plugin.
+In order to use the TimeSeries plugin the user needs to edit two configuration files, namely, the  main configuration file of the Smartmet Server environment and the specific configuration file for the TimeSeries plugin.
 <h3>Main configuration file</h3>
-The main configuration file is named as "brainstorm.conf". The  purpose of this configuration file is to define which plugins and engines are to be loaded when the server starts. Besides, it also defines the configuration files these plugins and engines are using.
+The main configuration file is named as "brainstorm.conf". The  purpose of this configuration file is to define which plugins and engines are to be loaded when the server starts. Besides, it also defines the configuration files these plugins and engines are using. So, in order to use the TimeSeries plugin you need to do the following steps:
 
-So, in order to use the TimeSeries plugin you need to do the following steps:
-1. Check that there is the "timeseries" entry listed in the "plugins" attribute. If not, you should add it.
+1. Check that there is a "timeseries" entry listed in the "plugins" attribute. If not, you should add it.
 <pre><code> plugins = ["timeseries"]</code></pre>
-2. Check that the "engines" attribute contains all the required engines such as QEngine, GeoEngine, ObsEngine, and GIS. Notice that the "geoengine" entry must precede the "obsengine" entry as ObsEngine uses GeoEngine's functions.
+2. Check that the "engines" attribute contains all the required engines such as QEngine, GeoEngine, ObsEngine, and GIS. Notice that the "geoengine" entry must precede the "obsengine" entry as the ObsEngine uses the GeoEngine's functions.
 <pre><code> engines = ["qengine","geoengine","obsengine","gis"]</code></pre>
 3.Check that there is a dedicated configuration entry for the TimeSeries plugin. In this entry you can disable or enable the usage of the TimeSeries plugin. You can also  define the name and path of the configuration file for the TimeSeries plugin.
 <pre><code>timeseries:
@@ -410,7 +409,7 @@ So, in order to use the TimeSeries plugin you need to do the following steps:
 }
 </code></pre>
 <h3> Plugin configuration file </h3>
-As described earlier, the user can define the filename and the location of the TimeSeries plugin configuration file in the main configuration file. The table below describes the configuration attributes that  can be define in the Plugin configuration file file.
+As described earlier, the user can define the filename and the location of the TimeSeries plugin configuration file in the main configuration file. The table below describes the configuration attributes that  can be defined in the Plugin configuration file.
 
 <table>
 <tr>
@@ -421,7 +420,7 @@ As described earlier, the user can define the filename and the location of the T
 <tr><td colspan="2">timeformat </td> <td>The default time format used in the response. It can have the following values: "iso" (YYYYMMDDTHHMISS), "timestamp" (YYYYMMDDHHMI), "sql" (YYYY-MM-DD HH:MI:SS), "xml" (YYYY-MM-DDTHH:MI:SS) </td></tr>
 <tr><td colspan="2"> language </td> <td>The default language used in the response (e.g. "fi", "sv", "en") </td></tr>
 <tr><td colspan="2"> locale </td> <td> The default locale value (e.g. "fi_FI") </td></tr>
-<tr><td colspan="2"> obsengine_disabled </td> <td> This attribute can be used in order to enable/disable the usage of the ObsEngine module. It can have the values "true" or "false" </td></tr>
+<tr><td colspan="2"> obsengine_disabled </td> <td> This attribute can be used to enable/disable the usage of the ObsEngine module. It can have the values "true" or "false" </td></tr>
 <tr><td colspan="2"> maxdistance</td> <td> The default maximum distance value for point forecasts </td></tr>
 <tr><td rowspan="3">cache </td> <td>  memory_bytes </td> <td> The maximum size of the memory cache (in bytes)</td></tr>
 <tr><td> filesystem_bytes </td><td>The maximum size of the file cache (in bytes)</td></tr>
@@ -430,7 +429,7 @@ As described earlier, the user can define the filename and the location of the T
 <tr><td> version</td><td>The default WXML version (e.g. "2.00")</td></tr>
 <tr><td> schema</td><td>The default XSD-schema used with the WXML response </td></tr>
 <tr><td> xml </td> <td> tag </td> <td>The default tag name used in the XML response</td></tr>
-<tr><td> precision </td> <td> enabled </td> <td>A list of precision names that can be used with the "precision" parameter when requesting the data. Typically the following values are defined:  "normal", "double", "full". 
+<tr><td> precision </td> <td> enabled </td> <td>A list of precision names that can be used with the "precision" parameter when requesting the data. Typically the following values are defined:  "normal", "double", and "full". 
 In addition to this, the meaning of these attributes are also defined on the parameter level later in this configuration file. In other words, the "normal" precision for the parameter X might be 2 decimals while the "normal" precision for the parameter Z might be 5 decimals. All the precision attributes are  defined in the configuration file</td></tr>
 <tr><td rowspan="8">postgis </td> <td>host</td> <td>The hostname of the PostGIS database. </td></tr>
 <tr><td> port </td><td>The TCP port number used by the PostGIS database.</td></tr>
