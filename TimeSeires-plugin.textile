@@ -26,6 +26,7 @@ The request query starts with a "service location?", and is followed by one or m
 
  The response could be like the following:
 
+
 |**name** | **time**| **temperature**|
 | Turku | 20160907T110000 |19 |
 | Turku | 20160907T120000 |20 |
