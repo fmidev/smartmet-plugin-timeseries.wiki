@@ -44,49 +44,50 @@ TimeSeries plugin can fetch data from several producers using a single request b
 <h2>Geographical area</h2>
 Meteorological information is usually bounded to a certain geographical area or a location. This means that almost all meteorological records contain location coordinates. In order to query this kind of information, we have to define the geographical location(s) or the area(s) from where we want to get the data. As long as the location information is stored in using coordinates, the simplest way to fetch the meteorological data is to use the coordinates in the request. 
 
-When using the coordinates, the most challenging task is to define the coordinates of the geographical area from where we want to fetch the information. It is not difficult to define the coordinates if the area is circular or rectangular in shape. But in many cases  the requested area is   polygon-shaped  as in the case of city borders or lakes, it is challenging to define the exact coordinates. So usually for the polygon-shaped areas, the coordinates are predefined in a database that can be referenced by a location name  or an identifier (id) and 
-when  requesting the data for these areas from the TimeSeries plugin it is enough to remember the location name or the id. The TimeSeries plugin uses the location name or the id  to fetch the actual coordinates from the PostGIS database and  it uses these coordinates to  query the  information from the QEngine/ObsEngine modules.
+When using the coordinates, the most challenging task is to define the coordinates of the geographical area from where we want to fetch the information. It is not difficult to define the coordinates if the area is circular or rectangular in shape. But in many cases  the requested area is   polygon-shaped  as in the case of city borders or lakes, it is challenging to define the exact coordinates. So usually for the polygon-shaped areas, the coordinates are predefined in a database that can be referenced by a location name  or an identifier (id) and it is enough to give  the location name or the id when  requesting the data for these areas using the TimeSeries plugin. The TimeSeries plugin uses the location name or the id  to fetch the actual coordinates from the PostGIS database and  it uses these coordinates to  query the  information from the QEngine/ObsEngine modules.
 
 <h2>Location</h2>
-In this context, a location refers to a certain point or a place with exact geographical coordinates. When requesting meteorological data with an exact location we probably want to get data from a certain meteorological station for which we know the coordinates, name or id.
+In this context, a location refers to a certain point or a place with geographical coordinates. When requesting meteorological data with a location we probably want to get data from a certain meteorological station for which we know the coordinates, name or id.
 
-If we want to get the meteorological data around a given location, we need to provide the coordinates of the center of the geographical area and  the radius which defines how wide the circular area is to the TimeSeries plugin request.   If the radius is missing then the location refers to the exact coordinates. The radius can be defined as a part of the location parameter value separated by a colon(:) character. 
+If we want to get the meteorological data around a given location, we need to provide the coordinates of the center of the geographical area and  the radius which defines how wide the circular area is to the TimeSeries plugin request.   If the radius is missing then the location refers to the coordinates. The radius can be defined as a part of the location parameter value separated by a colon(:) character. 
 
 The following parameters can be used to define geographical locations(s) when requesting data from the TimeSeries plugin:
 
 | Parameter | Description|
 |place |The requested geographical location expressed by the location name (e.g. “Helsinki”)|
 |places| The list of the requested geographical locations expressed by the location names (e.g. “Helsinki,Turku,Tampere”|
-|lonlat| The requested geographical location expressed by the longitude and latitude coordinates (e.g. “24.94,60.17”|
-|lonlats| The requested geographical location expressed by the longitude and latitude coordinates (e.g. “24.94,60.17,22.27,60.45,23.76,61.50”)|
+|lonlat| The requested geographical location expressed by the longitude and the latitude coordinates (e.g. “24.94,60.17”)|
+|lonlats| The requested geographical location expressed by the longitude and the latitude coordinates (e.g. “24.94,60.17,22.27,60.45,23.76,61.50”)|
 |latlon|The requested geographical location expressed by the latitude and the longitude coordinates (e.g. “60.17,24.94”)|
-|latlons|The list of requested geographical locations expressed by the latitude and longitude coordinates (e.g. “60.17, 24.94,60.45, 22.27,61.50, 23.76”)|
-|keyword|The requested geographical location expressed by a keyword. The keywords are stored in Location Database  and fetched via GeoEngine module. (e.g. “finnish_cities")|
+|latlons|The list of requested geographical locations expressed by the latitude and the longitude coordinates (e.g. “60.17, 24.94,60.45, 22.27,61.50, 23.76”)|
+|keyword|The requested geographical location expressed by a keyword. The keywords are stored in the  Location Database  and fetched via GeoEngine module. (e.g. “finnish_cities")|
 |geoid| The requested geographical location expressed by the unique location identifier (e.g. “658226”)|
 |geoids|The list of geographical locations expressed by the unique location identifiers (e.g.  “658226,773222,124422”)|
 <h4> Example 1</h4>
-The location is expressed by the city name (Turku) and the radius of the area is 20 kilometers. The actual coordinates of the place "Turku" are fetched from the GeoEngine module.
-<pre><code> http://data.fmi.fi/timeseries?producer=fmi&place=Turku:20&param=name,time,temperature,pressure</code></pre>
+The location is expressed by the city name (Turku) and the radius of the area is 20 kilometers. The coordinates of the place "Turku" are fetched from the GeoEngine module.
+<pre><code> http://data.fmi.fi/timeseries?producer=opendata&place=Turku:20&param=name,time,temperature,pressure</code></pre>
 <h4>Example 2 </h4>
-The location is expressed by the actual coordinates (longitude = 24.94, latitude  = 60.17)  and the radius of the area is 15 kilometers.
-<pre><code> http://data.fmi.fi/timeseries?producer=fmi&lonlat=24.94,60.17:15&param=name,time,temperature,pressure  </code></pre>
+The location is expressed by the  coordinates (longitude = 24.94, latitude  = 60.17)  and the radius of the area is 15 kilometers.
+<pre><code> http://data.fmi.fi/timeseries?producer=opendata&lonlat=24.94,60.17:15&param=name,time,temperature,pressure </code></pre>
 <h4> Example 3</h4>
 The location is expressed by the geoid (658226) which refers to the location id in the Location Database. The information about the of the place is fetched from the GeoEngine module. As there is no  radius parameter in the query, the information of the place covers only the given coordinates but not any wider area. 
-<pre><code>http://data.fmi.fi/timeseries?producer=fmi&geoid=658226&param=name,time,temperature,pressure   </code></pre>
+<pre><code>http://data.fmi.fi/timeseries?producer=opendata&geoid=658226&param=name,time,temperature,pressure   </code></pre>
 
 <h2> Area</h2>
 When requesting data from a certain geographical area we need to define borders of  this area. Usually a geographical area can have very complex shape (city borders, lakes, state borders, etc.), so the area is usually defined as a polygon with several coordinate points. 
 
 At the moment, the TimeSeries plugin does not directly support polygon coordinates in the request. So one has to give the  area name and  the TimeSeries plugin  fetches the area coordinates from the PostGIS database that are  used for querying data from the QEngine/ObsEngine module.
 
-Direct coordinates can be used in the request only when the requested area is rectangular in shape. In this case the area is defined by the coordinates of the opposite corners of the rectangle. 
+The coordinates can be given directly in the request only when the requested area is rectangular in shape. In this case the area is defined by the coordinates of the opposite corners of the rectangle. 
 
-When querying data for a geographical area, we may get the  fields as a value-array instead of a single value and these values correspond to the values at the actual grid points. If we want to get just one value per field, we have to use aggregate functions such as min. max. mean, etc. to calculate the value we want. The usage of these functions are described later in the section on 'Functions'.
+When querying data for a geographical area, we may get the  fields as a value-array instead of a single value and these values correspond to the values at the actual grid points.
 
 |name | time | temperature|
 |Turku |20160913T140000 |[19 20 20 20] |
 |Turku |20160913T150000 |[20 20 20 20] |
 |Turku | 20160913T160000 |[20 20 20 20] |
+
+If we want to get just one value per field, we have to use aggregate functions such as min. max. mean, etc. to calculate the value we want. The usage of these functions are described later in the section on 'Functions'.
 
 The following parameters can be used to define the geographical area(s) when requesting data using the TimeSeries plugin.
 
