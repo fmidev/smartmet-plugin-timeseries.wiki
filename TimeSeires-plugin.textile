@@ -428,7 +428,7 @@ As described earlier, the user can define the filename and the location of the T
 <tr><td> filesystem_bytes </td><td>The maximum size of the file cache (in bytes)</td></tr>
 <tr><td> timeseries_size </td><td></td></tr>
 <tr><td rowspan="3">wxml </td> <td>  timestring</td> <td> The default time format used with the WXMLformat (e.g. "%Y-%b-%dT%H:%M:%S")</td></tr>
-<tr><td> vesrion</td><td>The default WXML version (e.g. "2.00")</td></tr>
+<tr><td> version</td><td>The default WXML version (e.g. "2.00")</td></tr>
 <tr><td> schema</td><td>The default XSD-schema used with the WXML response </td></tr>
 <tr><td> xml </td> <td> tag </td> <td>The default tag name used in the XML response</td></tr>
 <tr><td> precision </td> <td> enabled </td> <td>A list of precision names that can be used with the "precision" parameter when requesting the data. Typically the following values are defined:  "normal", "double", "full". 
