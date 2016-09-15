@@ -112,7 +112,7 @@ The location is expressed by the bounding box with coordinates (24.14,60.17 - 25
 
 
 <h2> Path </h2>
-Sometimes meteorological information is needed along a certain  geographical path such as roads, ferry routes, flight paths, etc. Providing the list of coordinates for a path is  technically viable but in this case  the TimeSeries  uses predefined path names as the list can be quite long for some paths.  It fetches the path coordinates from the PostGIS database based on  the path names  and uses these coordinates to query  the ObsEngine or QEngine modules for the data.
+Sometimes meteorological information is needed along a certain  geographical path such as roads, ferry routes, flight paths, etc. Providing the list of coordinates for a path is  technically viable but the TimeSeries  uses predefined path names as the list of coordinates  can be quite long for some paths.  It fetches the path coordinates from the PostGIS database based on  the path names  and uses these coordinates to query  the ObsEngine or QEngine modules for the data.
 
 The following parameters can be used in order to define geographical path(s) when requesting data using the TimeSeries plugin: 
 
@@ -123,7 +123,7 @@ The following parameters can be used in order to define geographical path(s) whe
 
 <h4> Example 1 </h4>
 
-The path is expressed by the city name (Turku). In this case the path follows the city borders. The actual path coordinates are fetched from the PostGIS database by using the city name.
+The path is expressed by the city name (Turku). In this case the path follows the city borders. The  path coordinates are fetched from the PostGIS database by using the city name.
 
 <pre><code> http://data.fmi.fi/timeseries?producer=opendata&path=Turku&param=time,temperature,pressure</code></pre> 
 <h4> Example 2</h4>
@@ -146,17 +146,19 @@ The path is expressed by the road number (4). This is a highway from Helsinki to
 
 
 <h2> Time Period </h2>
-Meteorological data whether it is observations or forecasts made over a certain time period. So meteorological data is requested over a certain time period or by specifying the exact time.
+Meteorological data whether it is observations or forecasts made over a certain time period. So meteorological data can be  requested over a certain time period or by specifying the exact time.
 
-The TimeSeries plugin needs exact time period for querying data from the QEngine / ObsEngine module. Usually this time period is given in the HTTP request when the data is requested. If not, the TimeSeries plugin uses default values.
+The TimeSeries plugin needs exact time period for querying data from the QEngine/ObsEngine module. Usually this time period is given in the HTTP request when the data is requested. If not, the TimeSeries plugin uses the default values.
 The simplest way to define the time period is by using "starttime" and "endtime" parameters. These parameters support the following time formats:
 * YYYYMMDDTHHMISS ('T' is date/time separator)
 * YYYYMMDDHHMI
-* YYYY-MM-DD HH:MI:SSbut not any wider area
+* YYYY-MM-DD HH:MI:SS
 * YYYY-MM-DDTHH:MI:SS ('T' is date/time separator)
-* +-NNNNx (Time increase/decrease. 'x' is unit (m=minutes, h=hours, d =days))
+* +-NNNNx (Time increase/decrease. 'x' is unit of time expressed in m=minutes, h=hours, d =days)
 
-Another way to define the time period is to use the "starttime", "timestep", and  "timesteps" parameters. Here, the "timestep" parameter defines the time interval between the requested records and the "timesteps" parameter defines  how many data records  are requested. The actual end time can be easily calculated from this information  as endtime = startime + timesteps x timestep.
+Another way to define the time period is to use the "starttime", "timestep", and  "timesteps" parameters. Here, the "timestep" parameter defines the time interval between the requested records and the "timesteps" parameter defines  how many data records  are requested. The actual end time can be easily calculated from this information  as 
+
+endtime = startime + timesteps x timestep.
 
 The following parameters can be used in order to define the time period and possible time intervals for the requested data:
 
