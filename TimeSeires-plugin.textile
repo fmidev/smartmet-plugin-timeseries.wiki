@@ -24,7 +24,8 @@ The URL of the HTTP request contains the  parameters that have to be delivered t
 
 The request query starts with a "service location?", and is followed by one or more parameters given as name-value pairs separated by the ampersand (&) character. The format of the parameters is similar to that of  HTTP GET request. 
 
- The response could look like this 
+ The response could be like the following:
+
 |**name** | **time**| **temperature**|
 | Turku | 20160907T110000 |19 |
 | Turku | 20160907T120000 |20 |
