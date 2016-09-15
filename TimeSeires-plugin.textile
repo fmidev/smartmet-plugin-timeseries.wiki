@@ -305,7 +305,7 @@ The response of this query can be as follows.
 <h3> Aggregate functions over a time interval</h3>
 Aggregate functions over a time interval help to apply a function on  a field over a time interval.
 The following aggregate  functions can be used in order to calculate aggregate values over the given time interval.
-The 'btime' and 'atime' parameters define the time range around the time steps. The 'btime' indicates the time before the time step and 'atime' indicates the time after the time step. These before and after times are usually expressed in minutes (for example "30m") or hours (for example "3h"). Calculating the aggregate values over a time interval means that in calculation we use all values that we can be obtained  in the given time interval but all these values are not necessary returned to the caller. 
+The 'btime' and 'atime' parameters define the time range around the time steps. The 'btime' indicates the time before the time step and 'atime' indicates the time after the time step. These before and after times are usually expressed in minutes (e.g. "30m"), hours (e.g. "3h") or days (e.g. "1d"). Calculating the aggregate values over a time interval means that in calculation we use all values that we can be obtained  in the given time interval but all these values are not necessary returned to the caller. 
 
 
 |Function | Description |
