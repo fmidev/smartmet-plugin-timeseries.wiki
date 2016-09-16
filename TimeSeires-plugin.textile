@@ -424,7 +424,7 @@ As described earlier, the user can define the filename and the location of the T
 <tr><td colspan="2"> maxdistance</td> <td> The default maximum distance value for point forecasts </td></tr>
 <tr><td rowspan="3">cache </td> <td>  memory_bytes </td> <td> The maximum size of the memory cache (in bytes)</td></tr>
 <tr><td> filesystem_bytes </td><td>The maximum size of the file cache (in bytes)</td></tr>
-<tr><td> timeseries_size </td><td></td></tr>
+<tr><td> timeseries_size </td><td>The number of timeseries requests that are cached internally</td></tr>
 <tr><td rowspan="3">wxml </td> <td>  timestring</td> <td> The default time format used with the WXMLformat (e.g. "%Y-%b-%dT%H:%M:%S")</td></tr>
 <tr><td> version</td><td>The default WXML version (e.g. "2.00")</td></tr>
 <tr><td> schema</td><td>The default XSD-schema used with the WXML response </td></tr>
