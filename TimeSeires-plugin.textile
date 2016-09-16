@@ -390,7 +390,7 @@ Field formats allow the user to define the formats of different fields in the re
 |showpos | This parameter can be used to enable the usage of plus (“+”) sign in the numeric fields. It can have the following values : "0" (off), "1" (on) |
 |uppercase |This parameter can be used  to define the format of the ‘e’ - the character used to express the “scientific” floating point numbers (like 1.3e+02). It can have the following values : "0" (off), "1" (on) |
 |floatfield | This parameter defines the format of the floating point fields used in the response. It can have the following values : "none", "fixed", "scientific". The default value is "fixed". |
-|precision |This parameter defines the precision of the floating point numbers used. The precision names and their decimals are defined in the configuration file. Usually the following precision names defined: "normal", "double", and "full". |
+|precision |This parameter defines the precision of the floating point numbers used. The precision names and their decimals are defined in the configuration file. Usually the following precision names are defined: "normal", "double", and "full". |
 
 <h2>Configuration </h2>
 In order to use the TimeSeries plugin the user needs to edit two configuration files, namely, the  main configuration file of the Smartmet Server environment and the specific configuration file for the TimeSeries plugin.
@@ -429,7 +429,7 @@ As described earlier, the user can define the filename and the location of the T
 <tr><td> version</td><td>The default WXML version (e.g. "2.00")</td></tr>
 <tr><td> schema</td><td>The default XSD-schema used with the WXML response </td></tr>
 <tr><td> xml </td> <td> tag </td> <td>The default tag name used in the XML response</td></tr>
-<tr><td> precision </td> <td> enabled </td> <td>A list of precision names that can be used with the "precision" parameter when requesting the data. Typically the following values are defined:  "normal", "double", and "full". 
+<tr><td> precision </td> <td> enabled </td> <td>A list of precision names that can be used with the "precision" parameter when requesting the data. Typically the following precision names are defined:  "normal", "double", and "full". 
 In addition to this, the meaning of these attributes are also defined on the parameter level later in this configuration file. In other words, the "normal" precision for the parameter X might be 2 decimals while the "normal" precision for the parameter Z might be 5 decimals. All the precision attributes are  defined in the configuration file</td></tr>
 <tr><td rowspan="8">postgis </td> <td>host</td> <td>The hostname of the PostGIS database. </td></tr>
 <tr><td> port </td><td>The TCP port number used by the PostGIS database.</td></tr>
