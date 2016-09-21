@@ -442,4 +442,4 @@ In addition to this, the meaning of these attributes are also defined on the par
 <tr><td rowspan="3">&lt;config_item_name&gt;</td> <td>schema</td> <td>The PostGIS schema name. </td></tr>
 <tr><td> table </td><td>he PostGIS table name.</td></tr>
 <tr><td>field</td><td>The PostGIS column name.</td></tr>
-
+</table>
