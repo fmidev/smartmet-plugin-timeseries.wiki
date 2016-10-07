@@ -202,6 +202,7 @@ The simplest way to fetch the data fields is just to list their names in the val
 <pre><code> http://data.fmi.fi/timeseries?producer=opendata&place=Turku&param=time,temperature,pressure </pre></code> 
 
 <h2> Additional fields </h2>
+
 It is possible to  request the data fields (parameters) that the TimeSeries plugin automatically generates based on the timestamp, the selected location, etc., and also the data fields that are independent of the data. The first table contains the parameters that can be generated  independent of the data and the second table contains parameters that have to be computed either from the data or by using other parameters. So we name the parameter of the first table as "independent parameter" and that of the second table as "computed parameter". 
 
 
