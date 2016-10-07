@@ -119,7 +119,7 @@ When querying data for a geographical area, we may get the  fields as a value-ar
 |Turku |20160913T150000 |[20 20 20 20] |
 |Turku | 20160913T160000 |[20 20 20 20] |
 
-If we want to get just one value per field, we have to use aggregate functions such as min. max. mean, etc. to calculate the value we want. The usage of these functions are described later in the section on <a href="https://github.com/fmidev/smartmet-plugin-timeseries/wiki/TimeSeries-plugin#-functions-">Functions</a>.
+If we want to get just one value per field, we have to use aggregate functions such as min. max. mean, etc. to calculate the value we want. The usage of these functions are described later in the section on <a href="https://github.com/fmidev/smartmet-plugin-timeseries/wiki/TimeSeries-plugin#functions">Functions</a>.
 
 
 The following parameters can be used to define the geographical area(s) when requesting data using the TimeSeries plugin.
@@ -310,7 +310,7 @@ This request fetches values for the following fields: name, time, temperature, W
 <pre><code> http://opendata.fmi.fi/timeseries?producer=opedatadata&place=Turku&param=name,time,temperature,WindCompass8 </code></pre>
 
 ## Functions 
-TimeSeries plugin supports some aggregate  functions that can be  applied to  specific data fields of the queried data. As we have seen in the section on <a href=https://github.com/fmidev/smartmet-plugin-timeseries/wiki/TimeSeries-plugin#-area>Area</a>,  when we request the temperature over a geographical area, the TimeSeries plugin may return the temperature values at the grid points of the area as a list. We can specify a function "mean(temperature)" as a parameter to obtain the mean temperature over the specified geographical area. The requested data fields can be aggregated 1) over an area, 2) over a time interval, or 3) over both the time interval and the area.
+TimeSeries plugin supports some aggregate  functions that can be  applied to  specific data fields of the queried data. As we have seen in the section on <a href=https://github.com/fmidev/smartmet-plugin-timeseries/wiki/TimeSeries-plugin#area</a>,  when we request the temperature over a geographical area, the TimeSeries plugin may return the temperature values at the grid points of the area as a list. We can specify a function "mean(temperature)" as a parameter to obtain the mean temperature over the specified geographical area. The requested data fields can be aggregated 1) over an area, 2) over a time interval, or 3) over both the time interval and the area.
 
 ### Aggregate functions over an area
 The following aggregate functions can be used to calculate the aggregate values over a given geographical area
