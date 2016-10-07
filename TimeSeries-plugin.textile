@@ -1,3 +1,46 @@
+Table of Contents
+=================
+
+    * [Introduction](#introduction)
+    * [Request and Response](#request-and-response-)
+    * [Producers](#producers)
+    * [Geographical area](#geographical-area)
+    * [Location](#location)
+        * [Example 1](#-example-1)
+        * [Example 2](#example-2-)
+        * [Example 3](#-example-3)
+    * [Area](#-area)
+        * [Example 1](#-example-1-)
+        * [Example 2](#-example-2-)
+        * [Example 3](#-example-3-)
+    * [Path](#-path-)
+        * [Example 1](#-example-1--1)
+        * [Example 2](#-example-2)
+        * [Example 3](#-example-3--1)
+        * [Example 4](#-example-4)
+    * [Time Period](#-time-period-)
+        * [Example 1](#-example-1--2)
+        * [Example 2](#-example-2--1)
+        * [Example 3](#-example-3--2)
+        * [Example 4](#-example-4-)
+    * [Data](#data-)
+    * [Additional fields](#-additional-fields-)
+        * [Example 1](#-example-1--3)
+    * [Functions](#-functions-)
+      * [Aggregate functions over an area](#-aggregate-functions-over-an-area)
+        * [Example](#-example-)
+      * [Aggregate functions over a time interval](#-aggregate-functions-over-a-time-interval)
+        * [Example](#-example--)
+      * [Aggregate functions over an area and time](#aggregate-functions-over-an-area-and-time)
+        * [Example](#-example---1)
+    * [Response](#-response)
+        * [Example](#-example--1)
+      * [Field formats for the response](#-field-formats-for-the-response-)
+    * [Configuration](#configuration-)
+      * [Main configuration file](#main-configuration-file)
+      * [Plugin configuration file](#-plugin-configuration-file-)
+
+
 <h2>Introduction</h2>
 
 The TimeSeries plugin offers a convenient way to fetch the meteorological time series information over the Web using the HTTP protocol according to a specific time or time interval chosen by the user. The basic idea is that the HTTP request contains the parameters needed to obtain the information in response to a query. In addition, it contains parameters needed for processing the result and formatting the output.
