@@ -18,7 +18,7 @@ Table of Contents
  |Function|Description|
 |---------|-----------|  
 |count\[min:max](field)|The number of the field values in the given range (min..max) calculated  over the given area. The function returns the total number of the field values if no range is given. |
-|percentage[min:max](field) | The percentage of the field values in the given range (min..max) calculated over the given area. The function return 100 (%) if no range is given. |
+|percentage\[min:max](field) | The percentage of the field values in the given range (min..max) calculated over the given area. The function return 100 (%) if no range is given. |
 
 <h2> Additional fields </h2>
 
