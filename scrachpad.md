@@ -1,6 +1,14 @@
 Table of Contents
 =================
 
+
+  * [Scratchpad](#scratchpad)
+    * [Smartmet plugin WMS (Dali &amp; WMS)](#-smartmet-plugin-wms-dali--wms)
+      * [Dali Request](#dali-request)
+      * [Customer and product](#-customer-and-product)
+    * [Producer Definition](#-producer-definition)
+      * [Product Configuration](#product-configuration)
+
     * [Introduction](#introduction)
     * [Request and Response](#request-and-response-)
     * [Producers](#producers)
