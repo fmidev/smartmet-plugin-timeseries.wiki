@@ -26,20 +26,7 @@ Table of Contents
     * [Data](#data-)
     * [Additional fields](#-additional-fields-)
         * [Example 1](#-example-1--3)
-    * [Functions](#-functions-)
-      * [Aggregate functions over an area](#-aggregate-functions-over-an-area)
-        * [Example](#-example-)
-      * [Aggregate functions over a time interval](#-aggregate-functions-over-a-time-interval)
-        * [Example](#-example--)
-      * [Aggregate functions over an area and time](#aggregate-functions-over-an-area-and-time)
-        * [Example](#-example---1)
-    * [Response](#-response)
-        * [Example](#-example--1)
-      * [Field formats for the response](#-field-formats-for-the-response-)
-    * [Configuration](#configuration-)
-      * [Main configuration file](#main-configuration-file)
-      * [Plugin configuration file](#-plugin-configuration-file-)
-
+    
 
 <h2> Additional fields </h2>
 
