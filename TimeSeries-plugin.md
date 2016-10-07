@@ -28,7 +28,8 @@ The request query starts with a "service location?", and is followed by one or m
 A typical  response could be  the following:
 <br></br>
 
-|**name** | **time**| **temperature**|
+|name |time|temperature|
+|-----|----|------------|
 | Turku | 20160907T110000 |19 |
 | Turku | 20160907T120000 |20 |
 | Turku | 20160907T130000 |20 |
@@ -56,7 +57,8 @@ If we want to get the meteorological data around a given location, we need to pr
 
 The following parameters can be used to define geographical locations(s) when requesting data from the TimeSeries plugin:
 
-| **Parameter** | **Description**|
+|Parameter|Description|
+|---------|-----------|
 |place |The requested geographical location expressed by the location name (e.g. “Helsinki”)|
 |places| The list of the requested geographical locations expressed by the location names (e.g. “Helsinki,Turku,Tampere”.|
 |lonlat| The requested geographical location expressed by the longitude and the latitude coordinates (e.g. “24.94,60.17”)|
@@ -85,7 +87,8 @@ The coordinates can be given directly in the request only when the requested are
 
 When querying data for a geographical area, we may get the  fields as a value-array as shown in the table below instead of a single value and these values correspond to the values at the actual grid points.
 
-|**name** | **time** | **temperature**|
+|name |time|temperature|
+|-----|----|------------|
 |Turku |20160913T140000 |[19 20 20 20] |
 |Turku |20160913T150000 |[20 20 20 20] |
 |Turku | 20160913T160000 |[20 20 20 20] |
@@ -94,7 +97,8 @@ If we want to get just one value per field, we have to use aggregate functions s
 
 The following parameters can be used to define the geographical area(s) when requesting data using the TimeSeries plugin.
 
-| **Parameter** |**Description**|
+|Parameter|Description|
+|---------|-----------|
 |area | The requested geographical area expressed by the area name (e.g. "Helsinki")|
 |areas | The list of the requested geographical areas expressed by the area names (e.g."Helsinki,Turku,Tampere,Rovaniemi") |
 |bbox| The requested geographical area expressed as the bounding box coordinates|
@@ -117,7 +121,8 @@ Sometimes meteorological information is needed along a certain  geographical pat
 
 The following parameters can be used in order to define geographical path(s) when requesting data using the TimeSeries plugin: 
 
-|**parameter** |**Description** |
+|Parameter|Description|
+|---------|-----------|
 |path | The requested geographical path expressed by the location name or by the coordinate list. |
 |paths | The list of the requested geographical paths expressed by the location names. |
 |step | This parameter indicates the interval between the forecast points in the path. The default unit of the step  is 1 kilometer.|
@@ -162,7 +167,8 @@ endtime = startime + timesteps x timestep.
 
 The following parameters can be used to define the time period and possible time intervals for the requested data:
 
-| **Parameter** | **Description** |
+|Parameter|Description|
+|---------|-----------|
 | origintime| This parameter can be used when requesting forecast information and  is used to select a model run based on its origin time. The requested query should be executed against the data set for which the creation time is closest to the origin time. If the parameter is missing the query is executed against the latest data set. The point is that there might be several meteorological forecasts in place and with this parameter we can define which one to use based on its origin time.|
 | starttime| The start time of the requested time period. If this parameter is missing then the query uses the default value, which is the next full hour counted from the current time.|
 | endtime| The end time of the requested time period. If this parameter is missing then the end time is start time plus 24 hours.|
@@ -198,7 +204,8 @@ The simplest way to fetch the data fields is just to list their names in the val
 <h2> Additional fields </h2>
 It is possible to  request the data fields (parameters) that the TimeSeries plugin automatically generates based on the timestamp, the selected location, etc., and also the data fields that are independent of the data. The first table contains the parameters that can be generated  independent of the data and the second table contains parameters that have to be computed either from the data or by using other parameters. So we name the parameter of the first table as "independent parameter" and that of the second table as "computed parameter". 
 
-|**Independent parameter**| **Description**|
+|Independent Parameter|Description|
+|---------|-----------------------|
 | level |The level value of the requested fields.|
 | latitude | The latitude of the geographical location.|
 | longitude | The longitude of the geographical location. |
@@ -254,7 +261,8 @@ It is possible to  request the data fields (parameters) that the TimeSeries plug
 
 The table with the computed parameters is given below.
 
-|**Computed parameter** | **Description**|
+|Computed Parameter|Description|
+|---------|-----------|
 |WindCompass8 | The wind direction expressed in 8 main wind directions (N,NE,E,...,NW) |
 | WindCompass16 | The wind direction expressed in 16 main wind directions. |
 | WindCompass32 | The wind direction expressed in 32 main wind directions. |
@@ -276,7 +284,9 @@ TimeSeries plugin supports some aggregate  functions that can be  applied to  sp
 <h3> Aggregate functions over an area</h3>
 The following aggregate functions can be used to calculate the aggregate values over a given geographical area
 
-|**Function** | **Description** |
+
+|Function|Description|
+|---------|-----------|
 |median(field) |The median value of the field evaluated over the given area. |
 |mean(field) |The mean value of the field evaluated over the given area. |
 |min(field) |The minimum value of the field in the given area.|
@@ -296,7 +306,9 @@ The following query gets the minimum, maximum and mean temperature of a given ar
 
 The response of this query can be as follows.
 
-|**name** |**time** | **temperature** | **mintemp** | **maxtemp**| **meantemp**|
+
+|name |time|temperature|mintemp |maxtemp|meantemp|
+|-----|----|-----------|--------|-------|--------|
 |Turku  |20160913T160000 |[19 20 20 20] | 19 | 20 | 20 |
 |Turku |20160913T170000 |[19 19 19 19] | 19 |19 |19 |
 |Turku  | 20160913T180000 |[18 19 18 18] |18 |19 |18 |
@@ -308,7 +320,8 @@ Aggregate functions over a time interval help to apply a function on  a field ov
 The following aggregate  functions can be used in order to calculate aggregate values over the given time interval. The 'btime' and 'atime' parameters define the time range around the time steps. The 'btime' indicates the time before the time step and 'atime' indicates the time after the time step. These before and after times are usually expressed in minutes (e.g. "30m"), hours (e.g. "3h") or days (e.g. "1d"). Calculating the aggregate values over a time interval means that in the calculation we use all the values that we can be obtained  in the given time interval but all these values are not necessary returned to the user. 
 
 
-|**Function** | **Description** |
+|Function|Description|
+|---------|-----------|
 |median_t(field:btime:atime) |The median value of the field evaluated over the given time interval.|
 |mean_t(field:btime:atime)) |The mean value of the field evaluated over the given time interval. |
 |min_t(field:btime:atime)) |The minimum value of the field in the given time interval.|
@@ -328,7 +341,8 @@ When requesting the temperature values in 1 hour time steps, we can calculate mi
 
 The response of the query is as follows.
 
-| **name** | **time** | **meantemperature**|
+| name | time | meantemperature|
+|------|------|----------------|
 | Turku | 20160913T160000 | 19 |
 |Turku | 20160913T170000 |19 |
 | Turku |20160913T180000 |18 |
@@ -343,7 +357,9 @@ Time and area based aggregation functions can be used together in the same reque
 We can request the mean temperature value so that first the temperature values are aggregated over the given time interval and after that the result values are aggregated over the area. 
 
 <pre><code>http://data.fmi.fi/timeseries?format=debug&area=Turku&param=name,time,temperature,mean(mean_t(temperature:1h:1h) as meantemperature</code></pre>
-|**name**|**time**|**temperature**| **meantemperature** |
+
+| name | time | temperature |meantemperature|
+|------|------|----------------|------------|
 |Turku |20160913T160000 | [19 20 20 20] | 19 |
 |Turku | 20160913T170000 | [19 19 19 19] |19 |
 |Turku | 20160913T180000 | [18 19 18 18] |18 |
@@ -351,7 +367,8 @@ We can request the mean temperature value so that first the temperature values a
 <h2> Response</h2>
 The user can specify the response format, i.e., the format of the delivered data obtained using the TimeSeries plugin. The response format is defined with the "format" parameter in the query. It can have one of the values listed in the following table.
  
-|**Format** | **Description** |
+|Format | Description |
+|-------|-------------|
 |ascii | The response data is returned in the text format (*** this not actually ASCII format ***), i.e. text line that contain requested fields. The field separator used in these lines can be defined by the "separator" parameter.|
 |xml| The response data is returned in the XML format. The style of the XML format can be defined by the  "xmlstyle" parameter, which can have one of the following values: "attributes", "tags", "mixed". When using the "mixed" mode, the "attributes" parameter can be used to define which fields are expressed as attributes while the rest of the fields are expressed as elements.|
 |php| The response data is returned in the PHP format (= PHP array). This can be used in PHP scripts. The "attributes" parameter can be used in order to define the field for which the values are used as attribute names in the output.|
@@ -381,7 +398,8 @@ The response will be in the following XML format.
 
 Field formats allow the user to define the formats of different fields in the response.  The following table gives the parameters for formatting the fields. However, one cannot define the format separately for each field as these definitions are applied according to the field type.
 
-|**Parameter** | **Description** |
+|Parameter | Description |
+|---------|--------------|
 |missing text |This parameter defines an alternative value for the data fields for which the values are missing or cannot be calculated. If the parameter is not given, then the “NaN" (not a number) is used as the default value.|
 |lang|This parameter defines the language that is used when fetching geographical names like cities, countries, etc. (e.g. “FI”) |
 |timeformat |This parameter defines the format of the time fields used in the response. It can have the following values: "iso" (YYYYMMDDTHHMISS), "timestamp" (YYYYMMDDHHMI), "sql" (YYYY-MM-DD HH:MI:SS), "xml" (YYYY-MM-DDTHH:MI:SS) |
