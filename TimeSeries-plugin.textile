@@ -333,11 +333,11 @@ The response of the query is as follows.
 | Turku |20160913T180000 |18 |
 
 
-
 Please note that here we get the min, max and mean temperatures over the time interval but the query will not return the actual values of the temperatures during that interval which are used in calculating the min, max and mean temperatures.
 
 <h3>Aggregate functions over an area and time</h3>
 Time and area based aggregation functions can be used together in the same request. 
+
 <h4> Example  </h4>
 We can request the mean temperature value so that first the temperature values are aggregated over the given time interval and after that the result values are aggregated over the area. 
 
