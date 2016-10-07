@@ -199,14 +199,14 @@ As mentioned earlier, the actual data fields that can be requested  from the Tim
 
 The simplest way to fetch the data fields is just to list their names in the value of the "param" parameter. For example:
 	
-<pre><code> http://data.fmi.fi/timeseries?producer=opendata&place=Turku&param=time,temperature,pressure </pre></code> 
+<pre><code> http://data.fmi.fi/timeseries?producer=opendata&place=Turku&param=time,temperature,pressure </code></pre> 
 
 <h2> Additional fields </h2>
 
 It is possible to  request the data fields (parameters) that the TimeSeries plugin automatically generates based on the timestamp, the selected location, etc., and also the data fields that are independent of the data. The first table contains the parameters that can be generated  independent of the data and the second table contains parameters that have to be computed either from the data or by using other parameters. So we name the parameter of the first table as "independent parameter" and that of the second table as "computed parameter". 
 
 
-|Independent Parameter|Description|
+|IndependentParameter|Description|
 |---------------------|------------|
 | level |The level value of the requested fields.|
 | latitude | The latitude of the geographical location.|
