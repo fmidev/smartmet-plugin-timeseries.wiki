@@ -19,6 +19,10 @@ Table of Contents
 |---------|-----------|  
 |count\[min:max](field)|The number of the field values in the given range (min..max) calculated  over the given area. The function returns the total number of the field values if no range is given. |
 |percentage\[min:max](field) | The percentage of the field values in the given range (min..max) calculated over the given area. The function return 100 (%) if no range is given. |
+|change_t(field:btime:atime)|The change of the field values calculated over the given time interval. |
+|count_t\[min:max](field:btime:atime)|The number of the field values in the given range (min..max) calculated  over the given time interval. The function returns the total number of the field values if no range is given .|
+|percentage_\[min:max](field) | The percentage of the field values in the given range (min..max) calculated over the given time interval.|
+ 
 
 <h2> Additional fields </h2>
 
