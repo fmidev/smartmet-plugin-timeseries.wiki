@@ -9,23 +9,7 @@ Table of Contents
         * [Example 1](#-example-1)
         * [Example 2](#example-2-)
         * [Example 3](#-example-3)
-    * [Area](#-area)
-        * [Example 1](#-example-1-)
-        * [Example 2](#-example-2-)
-        * [Example 3](#-example-3-)
-    * [Path](#-path-)
-        * [Example 1](#-example-1--1)
-        * [Example 2](#-example-2)
-        * [Example 3](#-example-3--1)
-        * [Example 4](#-example-4)
-    * [Time Period](#-time-period-)
-        * [Example 1](#-example-1--2)
-        * [Example 2](#-example-2--1)
-        * [Example 3](#-example-3--2)
-        * [Example 4](#-example-4-)
-    * [Data](#data-)
-    * [Additional fields](#-additional-fields-)
-        * [Example 1](#-example-1--3)
+    
     
 
 <h2> Additional fields </h2>
