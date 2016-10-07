@@ -204,8 +204,9 @@ The simplest way to fetch the data fields is just to list their names in the val
 <h2> Additional fields </h2>
 It is possible to  request the data fields (parameters) that the TimeSeries plugin automatically generates based on the timestamp, the selected location, etc., and also the data fields that are independent of the data. The first table contains the parameters that can be generated  independent of the data and the second table contains parameters that have to be computed either from the data or by using other parameters. So we name the parameter of the first table as "independent parameter" and that of the second table as "computed parameter". 
 
+
 |Independent Parameter|Description|
-|---------|-----------------------|
+|---------------------|------------|
 | level |The level value of the requested fields.|
 | latitude | The latitude of the geographical location.|
 | longitude | The longitude of the geographical location. |
@@ -259,10 +260,11 @@ It is possible to  request the data fields (parameters) that the TimeSeries plug
 |tz | Time zone used in the time field. |
 | localtz | Time zone of the geographical location. |
 
+
 The table with the computed parameters is given below.
 
 |Computed Parameter|Description|
-|---------|-----------|
+|------------------|-----------|
 |WindCompass8 | The wind direction expressed in 8 main wind directions (N,NE,E,...,NW) |
 | WindCompass16 | The wind direction expressed in 16 main wind directions. |
 | WindCompass32 | The wind direction expressed in 32 main wind directions. |
@@ -385,14 +387,19 @@ The response is delivered in the XML format so that the "time" field is expresse
 
 The response will be in the following XML format.
 
-&nbsp;&nbsp;&lt;<b>areaforecast</b>&gt;
-     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;<b>row</b> time="20160913T160000"&gt;
-         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;<b>temperature</b>\&gt;19&lt;/<b>temperature</b>&gt;
-     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/<b>row</b>&gt;
-      
-      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...
 
-&nbsp;&nbsp;&lt;/<b>areaforecast</b>&gt;
+````
+RESULT
+<areaforecast>
+	<row time="20141124T120000">
+   		<Temperature>3.2</Temperature>
+	</row>
+   	...
+</areaforecast>
+
+````
+
+
 
 <h3> Field formats for the response </h3>
 
@@ -416,7 +423,7 @@ In order to use the TimeSeries plugin the user needs to edit two configuration f
 <h3>Main configuration file</h3>
 The main configuration file is named as "brainstorm.conf". The  purpose of this configuration file is to define which plugins and engines are to be loaded when the server starts. Besides, it also defines the configuration files these plugins and engines are using. So, in order to use the TimeSeries plugin you need to do the following steps:
 
-1. Check that there is a "timeseries" entry listed in the "plugins" attribute. If not, you should add it.
+1. Check that there is a "timeseries" entry listed in the "plugins" attribute. If not, add it.
 <pre><code> plugins = ["timeseries"]</code></pre>
 2. Check that the "engines" attribute contains all the required engines such as QEngine, GeoEngine, ObsEngine, and GIS. Notice that the "geoengine" entry must precede the "obsengine" entry as the ObsEngine uses the GeoEngine's functions.
 <pre><code> engines = ["qengine","geoengine","obsengine","gis"]</code></pre>
