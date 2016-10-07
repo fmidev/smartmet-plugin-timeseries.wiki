@@ -1,3 +1,44 @@
+Table of Contents
+=================
+
+    * [Introduction](#introduction)
+    * [Request and Response](#request-and-response-)
+    * [Producers](#producers)
+    * [Geographical area](#geographical-area)
+    * [Location](#location)
+        * [Example 1](#-example-1)
+        * [Example 2](#example-2-)
+        * [Example 3](#-example-3)
+    * [Area](#-area)
+        * [Example 1](#-example-1-)
+        * [Example 2](#-example-2-)
+        * [Example 3](#-example-3-)
+    * [Path](#-path-)
+        * [Example 1](#-example-1--1)
+        * [Example 2](#-example-2)
+        * [Example 3](#-example-3--1)
+        * [Example 4](#-example-4)
+    * [Time Period](#-time-period-)
+        * [Example 1](#-example-1--2)
+        * [Example 2](#-example-2--1)
+        * [Example 3](#-example-3--2)
+        * [Example 4](#-example-4-)
+    * [Data](#data-)
+    * [Additional fields](#-additional-fields-)
+        * [Example 1](#-example-1--3)
+    * [Functions](#-functions-)
+      * [Aggregate functions over an area](#-aggregate-functions-over-an-area)
+        * [Example](#-example-)
+      * [Aggregate functions over a time interval](#-aggregate-functions-over-a-time-interval)
+        * [Example](#-example--)
+      * [Aggregate functions over an area and time](#aggregate-functions-over-an-area-and-time)
+        * [Example](#-example---1)
+    * [Response](#-response)
+        * [Example](#-example--1)
+      * [Field formats for the response](#-field-formats-for-the-response-)
+    * [Configuration](#configuration-)
+      * [Main configuration file](#main-configuration-file)
+      * [Plugin configuration file](#-plugin-configuration-file-)
 
 <h2>Introduction</h2>
 
@@ -206,7 +247,7 @@ The simplest way to fetch the data fields is just to list their names in the val
 It is possible to  request the data fields (parameters) that the TimeSeries plugin automatically generates based on the timestamp, the selected location, etc., and also the data fields that are independent of the data. The first table contains the parameters that can be generated  independent of the data and the second table contains parameters that have to be computed either from the data or by using other parameters. So we name the parameter of the first table as "independent parameter" and that of the second table as "computed parameter". 
 
 
-|IndependentParameter|Description|
+|Independent Parameter|Description|
 |---------------------|------------|
 | level |The level value of the requested fields.|
 | latitude | The latitude of the geographical location.|
