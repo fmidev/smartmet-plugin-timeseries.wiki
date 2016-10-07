@@ -139,7 +139,7 @@ When querying data for a geographical area, we may get the  fields as a value-ar
 |Turku |20160913T150000 |[20 20 20 20] |
 |Turku | 20160913T160000 |[20 20 20 20] |
 
-If we want to get just one value per field, we have to use aggregate functions such as min. max. mean, etc. to calculate the value we want. The usage of these functions are described later in the section on 'Functions'.
+If we want to get just one value per field, we have to use aggregate functions such as min. max. mean, etc. to calculate the value we want. The usage of these functions are described later in the section on <a href="https://github.com/fmidev/smartmet-plugin-timeseries/wiki/TimeSeries-plugin#-functions-">Functions</a>.
 
 The following parameters can be used to define the geographical area(s) when requesting data using the TimeSeries plugin.
 
