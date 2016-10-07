@@ -5,11 +5,7 @@ Table of Contents
     * [Request and Response](#request-and-response-)
     * [Producers](#producers)
     * [Geographical area](#geographical-area)
-    * [Location](#location)
-        * [Example 1](#-example-1)
-        * [Example 2](#example-2-)
-        * [Example 3](#-example-3)
-    
+   
     
 
 <h2> Additional fields </h2>
