@@ -61,7 +61,7 @@ It is possible to  request the data fields (parameters) that the TimeSeries plug
 
 The table with the computed parameters is given below.
 
-|ComputedParameter|Description|
+|Computed Parameter|Description|
 |------------------|-----------|
 |WindCompass8 | The wind direction expressed in 8 main wind directions (N,NE,E,...,NW) |
 | WindCompass16 | The wind direction expressed in 16 main wind directions. |
