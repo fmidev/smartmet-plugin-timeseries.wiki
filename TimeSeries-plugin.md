@@ -327,8 +327,8 @@ The following aggregate functions can be used to calculate the aggregate values 
 |sdev(field)|The standard deviation of the field values calculated over the given area.|
 |trend(field)|The trend of the field values calculated over the given area. |
 |change(field)|The change of the field values calculated over the given area. |
-|count[min:max](field)|The number of the field values in the given range (min..max) calculated  over the given area. The function returns the total number of the field values if no range is given. |
-|percentage[min:max](field) | The percentage of the field values in the given range (min..max) calculated over the given area. The function return 100 (%) if no range is given. |
+|count\[min:max](field)|The number of the field values in the given range (min..max) calculated  over the given area. The function returns the total number of the field values if no range is given. |
+|percentage\[min:max](field) | The percentage of the field values in the given range (min..max) calculated over the given area. The function return 100 (%) if no range is given. |
 
 <b> Example </b>
 The following query gets the minimum, maximum and mean temperature of a given area. Note that the query returns the temperature at the grid points of the area as well as  the min, max and mean of the temperature of a given area.
@@ -354,16 +354,16 @@ The following aggregate  functions can be used in order to calculate aggregate v
 |Function|Description|
 |---------|-----------|
 |median_t(field:btime:atime) |The median value of the field evaluated over the given time interval.|
-|mean_t(field:btime:atime)) |The mean value of the field evaluated over the given time interval. |
-|min_t(field:btime:atime)) |The minimum value of the field in the given time interval.|
+|mean_t(field:btime:atime) |The mean value of the field evaluated over the given time interval. |
+|min_t(field:btime:atime) |The minimum value of the field in the given time interval.|
 |max_t(field:btime:atime) |The maximum value of the field in the given time interval.|
-|sum_t(field:btime:atime)) |The sum of the field values calculated over the given time interval.|
-|integ_t(field:btime:atime)) |The weighted sum of the field values calculated over the given area. Duration is used as the weight.|
-|sdev_t(field:btime:atime))|The standard deviation of the field values calculated over the given time interval.|
-|trend_t(field:btime:atime))|The trend of the field values calculated over the given time interval. |
-|change_t(field:btime:atime))|The change of the field values calculated over the given time interval. |
-|count_t[min:max](field:btime:atime))|The number of the field values in the given range (min..max) calculated  over the given time interval. The function returns the total number of the field values if no range is given .|
-|percentage_[min:max](field) | The percentage of the field values in the given range (min..max) calculated over the given time interval.|
+|sum_t(field:btime:atime) |The sum of the field values calculated over the given time interval.|
+|integ_t(field:btime:atime) |The weighted sum of the field values calculated over the given area. Duration is used as the weight.|
+|sdev_t(field:btime:atime)|The standard deviation of the field values calculated over the given time interval.|
+|trend_t(field:btime:atime)|The trend of the field values calculated over the given time interval. |
+|change_t(field:btime:atime)|The change of the field values calculated over the given time interval. |
+|count_t\[min:max](field:btime:atime)|The number of the field values in the given range (min..max) calculated  over the given time interval. The function returns the total number of the field values if no range is given .|
+|percentage_\[min:max](field) | The percentage of the field values in the given range (min..max) calculated over the given time interval.|
  
 <b> Example  </b>
 When requesting the temperature values in 1 hour time steps, we can calculate min, max and mean value by using temperature values in the time range [timestep-30minutes .. timestep+30minutes].
