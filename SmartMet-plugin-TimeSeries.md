@@ -456,7 +456,7 @@ Field formats allow the user to define the formats of different fields in the re
 
 # Configuration
 
-In order to use the TimeSeries plugin the user needs to edit two configuration files, namely, the  main configuration file of the Smartmet Server environment and the specific configuration file for the TimeSeries plugin.
+In order to use the TimeSeries plugin the user needs to edit two configuration files, namely, the  main configuration file of the SmartMet Server environment and the specific configuration file for the TimeSeries plugin.
 
 ## Main configuration file
 The main configuration file is named as "brainstorm.conf". The  purpose of this configuration file is to define which plugins and engines are to be loaded when the server starts. Besides, it also defines the configuration files these plugins and engines are using. So, in order to use the TimeSeries plugin you need to do the following steps:
