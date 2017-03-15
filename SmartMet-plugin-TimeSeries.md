@@ -497,7 +497,7 @@ As described earlier, the user can define the filename and the location of the T
 <tr><td> xml </td> <td> tag </td> <td>The default tag name used in the XML response</td></tr>
 <tr><td> precision </td> <td> enabled </td> <td>A list of precision names that can be used with the "precision" parameter when requesting the data. Typically the following precision names are defined:  "normal", "double", and "full". 
 In addition to this, the meaning of these attributes are also defined on the parameter level later in this configuration file. In other words, the "normal" precision for the parameter X might be 2 decimals while the "normal" precision for the parameter Z might be 5 decimals. All the precision attributes are  defined in the configuration file</td></tr>
-<tr><td rowspan="8">postgis </td> <td>host</td> <td>The hostname of the PostGIS database. </td></tr>
+<tr><td rowspan="9">postgis </td> <td>host</td> <td>The hostname of the PostGIS database. </td></tr>
 <tr><td> port </td><td>The TCP port number used by the PostGIS database.</td></tr>
 <tr><td>database</td><td>The name of the PostGIS database.</td></tr>
 <tr><td> username</td><td>The username for the PostGIS database.</td></tr>
