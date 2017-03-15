@@ -505,6 +505,7 @@ In addition to this, the meaning of these attributes are also defined on the par
 <tr><td> password </td><td>The password for the PostGIS database.</td></tr>
 <tr><td>client encoding </td><td>The character encoding used by the PostGIS  client ("UTF8", etc.)</td></tr>
 <tr><td> config_items</td><td>A list of config item names and the configuration information points to the actual table fields.</td></tr>
+<tr><td> disable</td><td>Set to true to disable PostGIS shapes. Alternatively one can leave out the entire postgis section.</td></tr>
 <tr><td rowspan="3">&lt;config_item_name&gt;</td> <td>schema</td> <td>The PostGIS schema name. </td></tr>
 <tr><td> table </td><td>he PostGIS table name.</td></tr>
 <tr><td>field</td><td>The PostGIS column name.</td></tr>
