@@ -154,7 +154,7 @@ The following parameters can be used in order to define geographical path(s) whe
 |paths | The list of the requested geographical paths expressed by the location names. |
 |step | This parameter indicates the interval between the forecast points in the path. The default unit of the step  is 1 kilometer.|
 
-<b> Example 1 </b>
+<b> Example 1</b>
 
 The path is expressed by the city name (Turku). In this case the path follows the city borders. The  path coordinates are fetched from the PostGIS database by using the city name.
 
