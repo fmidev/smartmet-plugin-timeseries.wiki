@@ -60,10 +60,10 @@ precision:
 ```
 
 ```
-        // normal output mode for meteograms & tables
+    // normal output mode for meteograms & tables
 
-        normal:
-        {
+    normal:
+    {
                 default                 = 0;
                 Precipitation1h        = 1;
         SigWaveHeight        = 1;
