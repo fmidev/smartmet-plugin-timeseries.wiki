@@ -484,8 +484,8 @@ As described earlier, the user can define the filename and the location of the T
 </tr>
 <tr><td colspan="2"> url </td> <td>The URL (or actually the URL path) of the plugin (e.g. "/timeseries") </td> </tr>
 <tr><td colspan="2">timeformat </td> <td>The default time format used in the response. It can have the following values: "iso" (YYYYMMDDTHHMISS), "timestamp" (YYYYMMDDHHMI), "sql" (YYYY-MM-DD HH:MI:SS), "xml" (YYYY-MM-DDTHH:MI:SS) </td></tr>
-<tr><td colspan="2"> language </td> <td>The default language used in the response (e.g. "fi", "sv", "en"). Obligatory. </td></tr>
-<tr><td colspan="2"> locale </td> <td> The default locale value (e.g. "fi_FI"). Obligatory. </td></tr>
+<tr><td colspan="2"> language </td> <td>The default language used in the response (e.g. "fi", "sv", "en") </td></tr>
+<tr><td colspan="2"> locale </td> <td> The default locale value (e.g. "fi_FI") </td></tr>
 <tr><td colspan="2"> observation_disabled </td> <td> This attribute can be used to enable/disable the usage of the Observation-engine. It can have the values "true" or "false" </td></tr>
 <tr><td colspan="2"> maxdistance</td> <td> The default maximum distance value for point forecasts </td></tr>
 <tr><td rowspan="3">cache </td> <td>  memory_bytes </td> <td> The maximum size of the memory cache (in bytes)</td></tr>
