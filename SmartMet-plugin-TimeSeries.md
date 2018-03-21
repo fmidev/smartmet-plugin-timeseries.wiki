@@ -188,9 +188,11 @@ The simplest way to define the time period is by using "starttime" and "endtime"
 * YYYY-MM-DD HH:MI:SS
 * YYYY-MM-DDTHH:MI:SS ('T' is date/time separator)
 * +-NNNNx (Time increase/decrease. 'x' is unit of time expressed in m=minutes, h=hours, d =days)
+In addition, the value "data" implies the setting is taken from the selected producer directly. If the data is loaded into querydata-engine in multifile mode, the start time shall be the first time in the first file loaded into memory.
 
-Another way to define the time period is to use the "starttime", "timestep", and  "timesteps" parameters. Here, the "timestep" parameter defines the time interval between the requested records and the "timesteps" parameter defines  how many data records  are requested. The actual end time can be easily calculated from this information  as 
+Another way to define the time period is to use the "starttime", "timestep", and  "timesteps" parameters. Here, the "timestep" parameter defines the time interval between the requested records and the "timesteps" parameter defines  how many data records  are requested. The actual end time can be easily calculated from this information as 
 endtime = startime + timesteps x timestep.
+Alternatively, value "data" can be used for the "timestep" parameter to select the exact timesteps available in the data.
 
 The following parameters can be used to define the time period and possible time intervals for the requested data:
 
