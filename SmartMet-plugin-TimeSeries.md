@@ -292,7 +292,7 @@ It is possible to  request the data fields (parameters) that the TimeSeries plug
 | region |The name of the region. This information was returned by the GeoEngine module according to the location coordinates. |
 |tz | Time zone used in the time field. |
 | localtz | Time zone of the geographical location. |
-
+| gridnorth | Direction of north in the grid location. |
 
 The table with the computed parameters is given below.
 
@@ -308,6 +308,8 @@ The table with the computed parameters is given below.
 | SummerSimmerIndex | Effect of heat on how the temperature feels like. |
 | SSI | Same as "SummerSimmerIndex". |
 | Weather | Text description of the weather like "heavy rain", "sunny", "partly cloudy", etc. These descriptions are available in the following languages: Finnish (fi), English(en), Swedish (sv), Estonian (et). You can define the language in the request with the "lang" parameter (e.g. "lang=en") |
+| SmartSymbol | The new weather symbol code used at FMI. |
+| SmartSymbolText | Plain text for the SmartSymbol. |
 
 <b> Example 1 </b>
 This request fetches values for the following fields: name, time, temperature, WindCompass8. 
