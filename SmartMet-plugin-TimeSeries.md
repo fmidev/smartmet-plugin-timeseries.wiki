@@ -197,7 +197,7 @@ LINESTRING is handled just line path-parameter.
 
 Temperature and pressure for Helsinki city center.
 
-<pre><code> http://data.fmi.fi/timeseries?producer=opendata&POINT(24.93545+60.16952)&param=time,temperature,pressure</code></pre> 
+<pre><code> http://data.fmi.fi/timeseries?producer=opendata&wkt=POINT(24.93545+60.16952)&param=time,temperature,pressure</code></pre> 
 
 <b> Example 2</b>
 
