@@ -180,7 +180,7 @@ The path is expressed by the road number (4). This is a highway from Helsinki to
 
 ## Wkt
 
-Timeseries supports the following wkt-geometries:
+The following wkt-geometries are supported:
 
 * POINT
 * POLYGON
