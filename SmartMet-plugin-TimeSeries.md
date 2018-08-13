@@ -9,6 +9,7 @@ Table of Contents
     * [Location](#location)
     * [Area](#area)
     * [Path](#path)
+    * [Wkt](#wkt)
   * [Time Period](#time-period)
   * [Data](#data)
     * [Field Names](#field-names)
@@ -177,6 +178,16 @@ The path is expressed by the road number (4). This is a highway from Helsinki to
 
 <pre><code> http://data.fmi.fi/timeseries?producer=opendata&path=4&step=10&param=time,temperature,pressure </code></pre> 
 
+## Wkt
+
+Timeseries supports the following wkt-geometries:
+
+* POINT
+* POLYGON
+* LINESTRING
+* MULTIPOINT
+* MULTIPOLYGON
+* MULTILINESTRING
 
 # Time Period
 Meteorological data whether it is observations or forecasts made over a certain time period. So meteorological data can be  requested over a certain time period or by specifying the exact time.
