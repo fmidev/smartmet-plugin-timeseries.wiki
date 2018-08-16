@@ -197,25 +197,25 @@ LINESTRING is handled just line path-parameter.
 
 Temperature and pressure for Helsinki city center.
 
-<pre><code> http://data.fmi.fi/timeseries?producer=opendata&wkt=POINT(24.93545+60.16952)&param=time,temperature,pressure</code></pre> 
+<pre><code> http://data.fmi.fi/timeseries?producer=pal&wkt=POINT(24.93545+60.16952)&param=time,temperature,pressure</code></pre> 
 
 <b> Example 2</b>
 
 Name is defined for geometry, otherwise same as example 1.
 
-<pre><code> http://data.fmi.fi/timeseries?producer=opendata&wkt=POINT(24.93545+60.16952) as Helsinki city center&param=time,name,temperature,pressure</code></pre> 
+<pre><code> http://data.fmi.fi/timeseries?producer=pal&wkt=POINT(24.93545+60.16952) as Helsinki city center&param=time,name,temperature,pressure</code></pre> 
 
 <b> Example 3</b>
 
 Minimum, maximum, mean temperature for area.
 
-<pre><code> http://data.fmi.fi/timeseries?producer=opendata&wkt=POLYGON((27.005862495386964+61.52202816304436,26.599368354761964+61.506308658387724,26.522464057886964+61.28539963729424,26.775149604761964+61.02170117554813,27.752932807886964+61.192892526551304,27.005862495386964+61.52202816304436))&param=time,min_a(temperature),max_a(temperature),mean_a(temperature)</code></pre> 
+<pre><code> http://data.fmi.fi/timeseries?producer=pal&wkt=POLYGON((27.005862495386964+61.52202816304436,26.599368354761964+61.506308658387724,26.522464057886964+61.28539963729424,26.775149604761964+61.02170117554813,27.752932807886964+61.192892526551304,27.005862495386964+61.52202816304436))&param=time,min_a(temperature),max_a(temperature),mean_a(temperature)</code></pre> 
 
 <b> Example 4</b>
 
 Minimum, maximum, mean temperature for a path.
 
-<pre><code> http://data.fmi.fi/timeseries?producer=opendata&wkt=LINESTRING((27.005862495386964+61.52202816304436,26.599368354761964+61.506308658387724,26.522464057886964+61.28539963729424,26.775149604761964+61.02170117554813,27.752932807886964+61.192892526551304,27.005862495386964+61.52202816304436))&param=time,min_a(temperature),max_a(temperature),mean_a(temperature)</code></pre> 
+<pre><code> http://data.fmi.fi/timeseries?producer=pal&wkt=LINESTRING(27.005862495386964+61.52202816304436,26.599368354761964+61.506308658387724,26.522464057886964+61.28539963729424,26.775149604761964+61.02170117554813,27.752932807886964+61.192892526551304,27.005862495386964+61.52202816304436)&param=time,min_a(temperature),max_a(temperature),mean_a(temperature)</code></pre> 
 
 # Time Period
 Meteorological data whether it is observations or forecasts made over a certain time period. So meteorological data can be  requested over a certain time period or by specifying the exact time.
