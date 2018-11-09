@@ -95,13 +95,19 @@ The following parameters can be used to define geographical locations(s) when re
 |keyword|The requested geographical location expressed by a keyword. The keywords are stored in the  Location Database  and fetched via GeoEngine module. (e.g. “finnish_cities")|
 |geoid| The requested geographical location expressed by the unique location identifier (e.g. “658226”)|
 |geoids|The list of geographical locations expressed by the unique location identifiers (e.g.  “658226,773222,124422”)|
+
 <b> Example 1</b>
+
 The location is expressed by the city name (Turku) and the radius of the area is 20 kilometers. The coordinates of the place "Turku" are fetched from the GeoEngine module.
 <pre><code> http://data.fmi.fi/timeseries?producer=opendata&place=Turku:20&param=name,time,temperature,pressure</code></pre>
+
 <b>Example 2 </b>
+
 The location is expressed by the  coordinates (longitude = 24.94, latitude  = 60.17)  and the radius of the area is 15 kilometers.
 <pre><code> http://data.fmi.fi/timeseries?producer=opendata&lonlat=24.94,60.17:15&param=name,time,temperature,pressure </code></pre>
+
 <b> Example 3</b>
+
 The location is expressed by the geoid (658226) which refers to the location id in the Location Database. The information about the of the place is fetched from the GeoEngine module. As there is no  radius parameter in the query, the information of the place covers only the given coordinates but not any wider area. 
 <pre><code>http://data.fmi.fi/timeseries?producer=opendata&geoid=658226&param=name,time,temperature,pressure   </code></pre>
 
@@ -132,14 +138,17 @@ The following parameters can be used to define the geographical area(s) when req
 |bbox| The requested geographical area expressed as the bounding box coordinates|
 
 <b> Example 1 </b>
+
 The area is expressed by the city name (Turku). The actual polygon coordinates are fetched from the PostGIS database by using the city name.
 <pre><code>http://opendata.fmi.fi/timeseries?producer=opendata&area=Turku&param=name,time,temperature</code></pre>
 
 <b> Example 2 </b>
+
 The area is expressed by the city name (Turku). The actual polygon coordinates are fetched from the PostGIS database by using the city name. The requested area is expanded to 10 kilometers around  the given polygon.
 <pre><code>http://data.fmi.fi/timeseries?producer=opendata&area=Turku:10&param=name,time temperature,pressure</code></pre>
 
 <b> Example 3 </b>
+
 The location is expressed by the bounding box with coordinates (24.14,60.17 - 25.14,61.17). As there is no value for radius given  in the query the location covers only the given coordinates.  
 <pre><code> http://opendata.fmi.fi/timeseries?producer=opendata&bbox=24.14,60.17, 25.14,61.17&param=name,time,temperature,pressure </code></pre>
 
@@ -159,7 +168,8 @@ The following parameters can be used in order to define geographical path(s) whe
 
 The path is expressed by the city name (Turku). In this case the path follows the city borders. The  path coordinates are fetched from the PostGIS database by using the city name.
 
-<pre><code> http://data.fmi.fi/timeseries?producer=opendata&path=Turku&param=time,temperature,pressure</code></pre> 
+<pre><code> http://data.fmi.fi/timeseries?producer=opendata&path=Turku&param=time,temperature,pressure</code></pre>
+
 <b> Example 2</b>
 
 The path is expressed by the list of coordinates (longitude/latitude pairs). This is a direct path "Helsinki-Turku-Tampere".
@@ -249,18 +259,22 @@ The following parameters can be used to define the time period and possible time
 |tz| The time zone used in the request and the response times. |
 
 <b> Example 1 <b>
+
 The start time of the time period is expressed with the "starttime" parameter. If  end time is not given,  the default end time is start time + 24h. 
 <pre><code>http://data.fmi.fi/timeseries?producer=opendata&place=Turku&starttime=20160407090000&param=time,temperature,pressure  </code></pre>
 
 <b> Example 2 </b>
+
 The start time of the time period is expressed with the "starttime" parameter and the end time with the "endtime" parameter. 
 <pre><code> http://data.fmi.fi/timeseries?producer=opendata&place=Turku&starttime=20160407090000&endtime=201604070180000 &param=time,temperature,pressure </code></pre>
 
 <b> Example 3 </b>
+
 The start time of the time period is expressed with the "starttime". We are requesting 10 records with time interval of 30 minutes. So, the end time is start time + 10 x 30 minutes.
 <pre><code> http://data.fmi.fi/timeseries?producer=opendata&place=Turku&starttime=20160407090000&timestep=30&timesteps=10 &param=time,temperature,pressure </code></pre>
 
 <b> Example 4 </b>
+
 We are requesting records according to a list of times expressed by hours and minutes.
 <pre><code> http://data.fmi.fi/timeseries?producer=opendata&place=Turku&time=0900,0915,0940,1000,1025&param=time, temperature </code></pre>
 
@@ -351,6 +365,7 @@ The table with the computed parameters is given below.
 | SmartSymbolText | Plain text for the SmartSymbol. |
 
 <b> Example 1 </b>
+
 This request fetches values for the following fields: name, time, temperature, WindCompass8. 
 <pre><code> http://opendata.fmi.fi/timeseries?producer=opedatadata&place=Turku&param=name,time,temperature,WindCompass8 </code></pre>
 
@@ -376,6 +391,7 @@ The following aggregate functions can be used to calculate the aggregate values 
 |percentage\[min:max](field) | The percentage of the field values in the given range (min..max) calculated over the given area. The function return 100 (%) if no range is given. |
 
 <b> Example </b>
+
 The following query gets the minimum, maximum and mean temperature of a given area. Note that the query returns the temperature at the grid points of the area as well as  the min, max and mean of the temperature of a given area.
  
 <pre><code> http://opendata.fmi.fi/timeseries?format=debug&area=Turku&param=name,time,min(temperature) as mintemp,max(temperature) as maxtemp ,mean(temperature) as meantemp  </code></pre>
@@ -411,6 +427,7 @@ The following aggregate  functions can be used in order to calculate aggregate v
 |percentage_\[min:max](field) | The percentage of the field values in the given range (min..max) calculated over the given time interval.|
  
 <b> Example  </b>
+
 When requesting the temperature values in 1 hour time steps, we can calculate min, max and mean value by using temperature values in the time range [timestep-30minutes .. timestep+30minutes].
 
 <pre><code> http://data.fmi.fi/timeseries?format=debug&place=Turku&timestep=1h&param=name,time,mean_t(temperature:30m:30m)as meantemperature</code></pre>
@@ -430,6 +447,7 @@ Please note that here we get the min, max and mean temperatures over the time in
 Time and area based aggregation functions can be used together in the same request. 
 
 <b> Example  </b>
+
 We can request the mean temperature value so that first the temperature values are aggregated over the given time interval and after that the result values are aggregated over the area. 
 
 <pre><code>http://data.fmi.fi/timeseries?format=debug&area=Turku&param=name,time,temperature,mean(mean_t(temperature:1h:1h) as meantemperature</code></pre>
@@ -463,6 +481,7 @@ The response format is defined with the "format" parameter in the query. It can 
 |wxml |The response data is returned in the WXML format (Weather XML). The "version" parameter can be used  to define the WXML format version (for example "2.0") |
 
 <b> Example </b>
+
 The response is delivered in the XML format so that the "time" field is expressed as an XML attribute value, meanwhile the "temperature" field is an XML element. The name of the outermost element ("areaforecast") can be defined in the TimeSeries plugin configuration file.
 
 <pre><code>http://data.fmi.fi/timeseries?place=Turku&param=time,temperature&format=xml&xmlstyle=mixed&attributes=time</code></pre>
