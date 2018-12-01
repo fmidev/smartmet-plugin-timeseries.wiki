@@ -372,6 +372,8 @@ This request fetches values for the following fields: name, time, temperature, W
 ## Functions 
 TimeSeries plugin supports some aggregate  functions that can be  applied to  specific data fields of the queried data. As we have seen in the section on <a href="https://github.com/fmidev/smartmet-plugin-timeseries/wiki/TimeSeries-plugin#area">Area</a>,  when we request the temperature over a geographical area, the TimeSeries plugin may return the temperature values at the grid points of the area as a list. We can specify a function "mean(temperature)" as a parameter to obtain the mean temperature over the specified geographical area. The requested data fields can be aggregated 1) over an area, 2) over a time interval, or 3) over both the time interval and the area.
 
+All functions have variants which allow missing/nan values to exist in the aggregation. These variants can be accessed by adding _nan_ prefix to the function name (i.e. mean(temperature) --> nanmean(temperature).
+
 ### Aggregate functions over an area
 The following aggregate functions can be used to calculate the aggregate values over a given geographical area
 
