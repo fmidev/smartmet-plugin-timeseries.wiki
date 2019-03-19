@@ -291,61 +291,61 @@ The simplest way to fetch the data fields is just to list their names in the val
 It is possible to  request the data fields (parameters) that the TimeSeries plugin automatically generates based on the timestamp, the selected location, etc., and also the data fields that are independent of the data. The first table contains the parameters that can be generated  independent of the data and the second table contains parameters that have to be computed either from the data or by using other parameters. So we name the parameter of the first table as "independent parameter" and that of the second table as "computed parameter". 
 
 
-|Independent Parameter|Description|
-|---------------------|------------|
-| level |The level value of the requested fields.|
-| latitude | The latitude of the geographical location.|
-| longitude | The longitude of the geographical location. |
-| lonlat | The longitude and the latitude of the geographical location. |
-| latlon | The latitude and the longitude of the geographical location. |
-| nearlatitude | Last used latitude. |
-| nearlongitude | Last used longitude. |
-| nearlonlat | Last used longitude and latitude.|
-| nearlatlon | Last used latitude and longitude. |
-| elevation | The elevation of the geographical location expressed in meters. |
-| sunelevation | The angle of the sun's elevation. |
-| sundeclination |The angle of the sun's declination.|
-| sunazimuth | The angle of the sun azimuth. |
-| dark |Darkness indicator (1 = dark, 0 = not dark) |
-| sunrise | Time of the local sunrise. |
-| sunset | Time of the local sunset. |
-| noon | Time of the local noon. |
-| sunrisetoday | Sunrise indicator (1 = the sun rises today, 0 = the sun will not rise today) |
-| sunsettoday |Sunset indicator (1 = the sun goes down today, 0 = the sun will not go down  today) |
-| daylength | The length of the day expressed in minutes. |
-| moonphase | The illumination fraction of the moon.|
-| moonrise | Time of the local moonrise. |
-| moonrise2 | Time of the local moonrise (if there is an earlier moonrise in the same day) |
-| moonset | Time of the local moonset.|
-| moonset2 | Time of the local moonset (if there is an earlier moonset in the same day) |
-| moonrisetoday | Moonrise indicator (1 = the moon rises today, 0 = the moon will  not rise today) |
-| moonrise2today | Moonrise indicator (1 = the moon rises twice today, 0 = the moon will not rise twice today) |
-| moonsettoday | Moonset indicator (1 = the moon goes down today, 0 = the moon will not go down today) |
-| moonset2today | Moonset indicator (1 = the moon goes down twice today, 0 = the moon will not  go down twice today) |
-| moonup24h | Moon up indicator (1 = the moon is up all day, 0 = the moon is not up all day) |
-| moondown24h | Moon down indicator (1 = the moon is down all day, 0 = the moon is not down all day) |
-| time | Local time in the selected time zone. The format can be specified with the "timeformat" parameter. |
-|localtime | Local time (ignoring the tz option). The format can be specified with the "timeformat" parameter. |
-| utctime | UTC time (ignoring the tz option). The format can be specified with the "timeformat" parameter. |
-| origintime | Origin time in the selected time zone. The format can be specified with the "timeformat" parameter. |
-| modtime | Modification time in the selected time zone. The format can be specified with the "timeformat" parameter.|
-| mtime | Same as "modtime".|
-| epochtime | Unix epoch time (the number of seconds that have elapsed since January 1, 1970) |
-| isotime | Local time in the selected time zone expressed in the ISO format (YYYYMMDDTHHMISS) |
-| xmltime | Local time in the selected time zone expressed in the XML format (YYYY-MM-DDTHH:MI:SS) |
-| wday | The abbreviation of the week day (Sun, Mon, etc.). The used language can be set by the "locale" parameter (e.g.  locale=fi_FI) |
-| weekday | The name of the week day (Sunday, Monday, etc.). The used language can be set by the "locale" parameter (e.g.  locale=fi_FI) |
-| mon | The abbreviation of the month name (Jan, Feb, etc.). The used language can be set by the "locale" parameter (e.g. , locale=fi_FI) |
-| month | The name of the month (January, February, etc.). The used language can be set by the "locale" parameter (e.g.  locale=fi_FI) |
-| place | The name of the place that was used in the "place" parameter. If the parameter was not used then this contains the location coordinates (longitude, latitude) |
-| name | The name of the location. This information was returned by the GeoEngine module according to the location coordinates. |
-|geoid | The geo-id of the location. This information was returned by the GeoEngine module according to the location coordinates. |
-| country | The name of the country. This information was returned by the GeoEngine module according to the location coordinates. |
-| iso2 | The ISO country code. This information was returned by the GeoEngine module according to the location coordinates. |
-| region |The name of the region. This information was returned by the GeoEngine module according to the location coordinates. |
-|tz | Time zone used in the time field. |
-| localtz | Time zone of the geographical location. |
-| gridnorth | Direction of north in the grid location. |
+|Independent Parameter|Description|Forecast|Observation|
+|---------------------|------------|-------|-----------|
+| level |The level value of the requested fields.|X|-|
+| latitude | The latitude of the geographical location.|X|X|
+| longitude | The longitude of the geographical location. |X|X|
+| lonlat | The longitude and the latitude of the geographical location. |X|X|
+| latlon | The latitude and the longitude of the geographical location. |X|X|
+| nearlatitude | Last used latitude. |X|X|
+| nearlongitude | Last used longitude. |X|X|
+| nearlonlat | Last used longitude and latitude.|X|X|
+| nearlatlon | Last used latitude and longitude. |X|X|
+| elevation | The elevation of the geographical location expressed in meters. |X|X|
+| sunelevation | The angle of the sun's elevation. |X|X|
+| sundeclination |The angle of the sun's declination.|X|X|
+| sunazimuth | The angle of the sun azimuth. |X|X|
+| dark |Darkness indicator (1 = dark, 0 = not dark) |X|X|
+| sunrise | Time of the local sunrise. |X|X|
+| sunset | Time of the local sunset. |X|X|
+| noon | Time of the local noon. |X|X|
+| sunrisetoday | Sunrise indicator (1 = the sun rises today, 0 = the sun will not rise today) |X|X|
+| sunsettoday |Sunset indicator (1 = the sun goes down today, 0 = the sun will not go down  today) |X|X|
+| daylength | The length of the day expressed in minutes. |X|X|
+| moonphase | The illumination fraction of the moon.|X|X|
+| moonrise | Time of the local moonrise. |X|X|
+| moonrise2 | Time of the local moonrise (if there is an earlier moonrise in the same day) |X|X|
+| moonset | Time of the local moonset.|X|X|
+| moonset2 | Time of the local moonset (if there is an earlier moonset in the same day) |X|X|
+| moonrisetoday | Moonrise indicator (1 = the moon rises today, 0 = the moon will  not rise today) |X|X|
+| moonrise2today | Moonrise indicator (1 = the moon rises twice today, 0 = the moon will not rise twice today) |X|X|
+| moonsettoday | Moonset indicator (1 = the moon goes down today, 0 = the moon will not go down today) |X|X|
+| moonset2today | Moonset indicator (1 = the moon goes down twice today, 0 = the moon will not  go down twice today) |X|X|
+| moonup24h | Moon up indicator (1 = the moon is up all day, 0 = the moon is not up all day) |X|X|
+| moondown24h | Moon down indicator (1 = the moon is down all day, 0 = the moon is not down all day) |X|X|
+| time | Local time in the selected time zone. The format can be specified with the "timeformat" parameter. |X|X|
+|localtime | Local time (ignoring the tz option). The format can be specified with the "timeformat" parameter. |X|X|
+| utctime | UTC time (ignoring the tz option). The format can be specified with the "timeformat" parameter. |X|X|
+| origintime | Origin time in the selected time zone. The format can be specified with the "timeformat" parameter. |X|X|
+| modtime | Modification time in the selected time zone. The format can be specified with the "timeformat" parameter.|X|X|
+| mtime | Same as "modtime".|X|X|
+| epochtime | Unix epoch time (the number of seconds that have elapsed since January 1, 1970) |X|X|
+| isotime | Local time in the selected time zone expressed in the ISO format (YYYYMMDDTHHMISS) |X|X|
+| xmltime | Local time in the selected time zone expressed in the XML format (YYYY-MM-DDTHH:MI:SS) |X|X|
+| wday | The abbreviation of the week day (Sun, Mon, etc.). The used language can be set by the "locale" parameter (e.g.  locale=fi_FI) |X|X|
+| weekday | The name of the week day (Sunday, Monday, etc.). The used language can be set by the "locale" parameter (e.g.  locale=fi_FI) |X|X|
+| mon | The abbreviation of the month name (Jan, Feb, etc.). The used language can be set by the "locale" parameter (e.g. , locale=fi_FI) |X|X|
+| month | The name of the month (January, February, etc.). The used language can be set by the "locale" parameter (e.g.  locale=fi_FI) |X|X|
+| place | The name of the place that was used in the "place" parameter. If the parameter was not used then this contains the location coordinates (longitude, latitude) |X|X|
+| name | The name of the location. This information was returned by the GeoEngine module according to the location coordinates. |X|X|
+|geoid | The geo-id of the location. This information was returned by the GeoEngine module according to the location coordinates. |X|X|
+| country | The name of the country. This information was returned by the GeoEngine module according to the location coordinates. |X|X|
+| iso2 | The ISO country code. This information was returned by the GeoEngine module according to the location coordinates. |X|X|
+| region |The name of the region. This information was returned by the GeoEngine module according to the location coordinates. |X|X|
+|tz | Time zone used in the time field. |X|X|
+| localtz | Time zone of the geographical location. |X|X|
+| gridnorth | Direction of north in the grid location. |X|-|
 
 The table with the computed parameters is given below.
 
