@@ -21,9 +21,9 @@ Table of Contents
   * [Response](#response)
     * [Response format](#response-format)
     * [Field formats for the response](#field-formats-for-the-response)
-  * [Observations][#observations]
-    * [Available observation producers][#available-observation-producers]
-    * [Examples][#examples]
+  * [Observations](#observations)
+    * [Available observation producers](#available-observation-producers)
+    * [Examples](#examples)
   * [Configuration](#configuration)
     * [Main configuration file](#main-configuration-file)
     * [Plugin configuration file](#plugin-configuration-file)
