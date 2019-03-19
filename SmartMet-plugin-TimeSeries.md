@@ -572,6 +572,9 @@ In Swedish:
 
 http://smartmet.fmi.fi/timeseries?producer=foreign&place=Tokyo&param=utctime,temperature,elevation,country,region,latitude,longitude&format=debug&lang=sv
 
+### Time aggregation
+
+http://smartmet.fmi.fi/timeseries?producer=observations_fmi&latlon=60.20,24.96&param=utctime,TA_PT1H_AVG,mean_t(TA_PT1H_AVG:3h),fmisid,stationname&format=debug&starttime=2018-08-08T00:00:00&timesteps=24&tz=utc
 
 # Configuration
 
