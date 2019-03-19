@@ -520,6 +520,56 @@ Field formats allow the user to define the formats of different fields in the re
 |floatfield | This parameter defines the format of the floating point fields used in the response. It can have the following values : "none", "fixed", "scientific". The default value is "fixed". |
 |precision |This parameter defines the precision of the floating point numbers used. The precision names and their decimals are defined in the configuration file. Usually the following precision names are defined: "normal", "double", and "full". |
 
+# Observations
+
+## Available observation producers
+
+|Producer name|Database producer id's|Station groups|Database view|
+|-------------|----------------------|--------------|-------------|
+|observations_fmi|13,17,27,2,3,14,5,26,28,44|"AWS", "SYNOP", "CLIM", "AVI"|observation_data_v1|
+|road|1|"EXTRWS", "EXTRWYWS"|weather_data_qc|
+|foreign|1|"EXTSYNOP"|weather_data_qc|
+|flash|-|-|flashdata|
+
+## Examples
+
+### Basic query for surface weather observations in a point
+
+http://smartmet.fmi.fi/timeseries?precision=double&timestep=data&param=utctime,fmisid,stationname,stationlat,stationlon,distance,TA_PT1H_AVG&producer=observations_fmi&latlon=60.1757,24.9336&starttime=2018-05-14T00:00:00&endtime=2018-05-15T00:00:00&tz=UTC&format=debug
+
+### Solar observations
+
+http://smartmet.fmi.fi/timeseries?producer=observations_fmi&place=kumpula&param=utctime,fmisid,stationname,GLOB_PT1H_SUM&format=debug&tz=utc&starttime=2018-07-07T00:00:00
+
+### Station information
+
+Suomeksi:
+
+http://smartmet.fmi.fi/timeseries?producer=observations_fmi&latlon=60.20,24.96&param=utctime,TA_PT1H_AVG,fmisid,wmo,region,country,stationname,elevation,stationlatitude,stationlongitude,distance&format=debug&timesteps=1&lang=fi
+
+På svenska:
+
+http://smartmet.fmi.fi/timeseries?producer=observations_fmi&latlon=60.20,24.96&param=utctime,TA_PT1H_AVG,fmisid,wmo,region,country,stationname,elevation,stationlatitude,stationlongitude,distance&format=debug&timesteps=1&lang=sv
+
+In English
+
+http://smartmet.fmi.fi/timeseries?producer=observations_fmi&latlon=60.20,24.96&param=utctime,TA_PT1H_AVG,fmisid,wmo,region,country,stationname,elevation,stationlatitude,stationlongitude,distance&format=debug&timesteps=1&lang=en
+
+### Foreign observations
+
+In Finnish:
+
+http://smartmet.fmi.fi/timeseries?producer=foreign&place=Tokyo&param=utctime,temperature,elevation,country,region,latitude,longitude&format=debug&lang=fi
+
+In English:
+
+http://smartmet.fmi.fi/timeseries?producer=foreign&place=Tokyo&param=utctime,temperature,elevation,country,region,latitude,longitude&format=debug&lang=en
+
+In Swedish:
+
+http://smartmet.fmi.fi/timeseries?producer=foreign&place=Tokyo&param=utctime,temperature,elevation,country,region,latitude,longitude&format=debug&lang=sv
+
+
 # Configuration
 
 In order to use the TimeSeries plugin the user needs to edit two configuration files, namely, the  main configuration file of the SmartMet Server environment and the specific configuration file for the TimeSeries plugin.
