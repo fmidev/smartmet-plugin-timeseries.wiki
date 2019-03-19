@@ -574,7 +574,11 @@ http://smartmet.fmi.fi/timeseries?producer=foreign&place=Tokyo&param=utctime,tem
 
 ### Time aggregation
 
-http://smartmet.fmi.fi/timeseries?producer=observations_fmi&latlon=60.20,24.96&param=utctime,TA_PT1H_AVG,mean_t(TA_PT1H_AVG:3h),fmisid,stationname&format=debug&starttime=2018-08-08T00:00:00&timesteps=24&tz=utc
+http://smartmet.fmi.fi/timeseries?producer=observations_fmi&latlon=60.20,24.96&param=fmisid,stationname,utctime,TA_PT1H_AVG,mean_t(TA_PT1H_AVG:3h)&format=debug&starttime=2018-08-08T00:00:00&timesteps=24&tz=utc
+
+### Area aggregation
+
+http://smartmet.fmi.fi/timeseries?format=debug&area=Helsinki&param=fmisid,name,time,min(TA_PT1H_AVG)%20as%20mintemp,max(TA_PT1H_AVG)%20as%20maxtemp%20,mean(TA_PT1H_AVG)%20as%20meantemp&producer=observations_fmi&numberofstations=50
 
 # Configuration
 
