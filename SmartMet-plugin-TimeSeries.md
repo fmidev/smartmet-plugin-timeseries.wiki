@@ -580,6 +580,10 @@ http://smartmet.fmi.fi/timeseries?producer=observations_fmi&latlon=60.20,24.96&p
 
 http://smartmet.fmi.fi/timeseries?format=debug&area=Helsinki&param=fmisid,name,time,min(TA_PT1H_AVG)%20as%20mintemp,max(TA_PT1H_AVG)%20as%20maxtemp%20,mean(TA_PT1H_AVG)%20as%20meantemp&producer=observations_fmi&numberofstations=50
 
+### Flash data
+
+http://smartmet.fmi.fi/timeseries?producer=flash&starttime=2018-08-01T00:00:00&endtime=2018-08-01T01:00:00&param=utctime,flash_id,peak_current,latitude,longitude&bbox=6,51.3,49,70.2&format=json
+
 # Configuration
 
 In order to use the TimeSeries plugin the user needs to edit two configuration files, namely, the  main configuration file of the SmartMet Server environment and the specific configuration file for the TimeSeries plugin.
