@@ -98,6 +98,7 @@ The following parameters can be used to define geographical locations(s) when re
 |keyword|The requested geographical location expressed by a keyword. The keywords are stored in the  Location Database  and fetched via GeoEngine module. (e.g. “finnish_cities")|
 |geoid| The requested geographical location expressed by the unique location identifier (e.g. “658226”)|
 |geoids|The list of geographical locations expressed by the unique location identifiers (e.g.  “658226,773222,124422”)|
+|feature|An optional comma separated list of feature codes for limiting coordinate searches (e.g. "PPL,PPLX,SYNOP")|
 
 <b> Example 1</b>
 
