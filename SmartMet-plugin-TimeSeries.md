@@ -466,7 +466,7 @@ We can request the mean temperature value so that first the temperature values a
 |Turku | 20160913T180000 | [18 19 18 18] |18 |
 
 ### Filtering data
-Sometimes there may be need to filter out some data before applying aggregate function. This can be done by adding filtering range in brackets just after the function name. For example mean_t[0:15](temperature:1h:1h) would calculate mean temperature for values between 0...15 degrees, values outside the interval will be ignored. Or if you want to include only temperatures equal or over zero degrees, you would write mean_t[0:](temperature:1h:1h).
+Sometimes there may be need to filter out some data before applying aggregate function. This can be done by adding filtering range in brackets just after the function name. For example <pre>mean_t[0:15](temperature:1h:1h)</pre> would calculate mean temperature for values between 0...15 degrees, values outside the interval will be ignored. Or if you want to include only temperatures equal or over zero degrees, you would write <pre>mean_t[0:](temperature:1h:1h)</pre>.
 
 Filtering can be done in all aggregate functions except count- and percentage-function.
 
