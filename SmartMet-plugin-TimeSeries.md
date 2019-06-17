@@ -18,6 +18,7 @@ Table of Contents
       * [Aggregate functions over an area](#aggregate-functions-over-an-area)
       * [Aggregate functions over a time interval](#aggregate-functions-over-a-time-interval)
       * [Aggregate functions over an area and time](#aggregate-functions-over-an-area-and-time)
+      * [Filtering data](#filtering-data)
   * [Response](#response)
     * [Response format](#response-format)
     * [Field formats for the response](#field-formats-for-the-response)
