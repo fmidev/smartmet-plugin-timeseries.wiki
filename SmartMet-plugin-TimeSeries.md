@@ -542,7 +542,7 @@ Field formats allow the user to define the formats of different fields in the re
 
 |Producer name|Database producer id's|Station groups|Database view|
 |-------------|----------------------|--------------|-------------|
-|observations_fmi|13,17,27,2,3,14,5,26,28,44|"AWS", "SYNOP", "CLIM", "AVI"|observation_data_v1|
+|observations_fmi|13,17,27,2,3,14,5,26,28,44,43,4,16,19,22]|"AWS", "SYNOP", "CLIM", "AVI", "PREC", "BUOY", "MAREO"|observation_data_v1|
 |road|1|"EXTRWS", "EXTRWYWS"|weather_data_qc|
 |foreign|1|"EXTSYNOP"|weather_data_qc|
 |flash|-|-|flashdata|
