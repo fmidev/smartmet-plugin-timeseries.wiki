@@ -96,6 +96,10 @@ The following parameters can be used to define geographical locations(s) when re
 |lonlats| The requested geographical location expressed by the longitude and the latitude coordinates (e.g. “24.94,60.17,22.27,60.45,23.76,61.50”)|
 |latlon|The requested geographical location expressed by the latitude and the longitude coordinates (e.g. “60.17,24.94”)|
 |latlons|The list of requested geographical locations expressed by the latitude and the longitude coordinates (e.g. “60.17, 24.94,60.45, 22.27,61.50, 23.76”)|
+|height|Requested height in meters|
+|heights|List of heights in meters|
+|pressure|Requested pressure level in hPa|
+|pressures|List of pressures in hPa|
 |keyword|The requested geographical location expressed by a keyword. The keywords are stored in the  Location Database  and fetched via GeoEngine module. (e.g. “finnish_cities")|
 |geoid| The requested geographical location expressed by the unique location identifier (e.g. “658226”)|
 |geoids|The list of geographical locations expressed by the unique location identifiers (e.g.  “658226,773222,124422”)|
