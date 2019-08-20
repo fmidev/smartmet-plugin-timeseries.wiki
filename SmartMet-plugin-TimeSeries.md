@@ -265,7 +265,7 @@ The following parameters can be used to define the time period and possible time
 |timesteps| The number of data records are  requested (observations/forecasts). This is an alternative way to define the end time. Here  the end time can be calculated as start time + time steps x time step interval.|
 |hour | The requested times are  expressed as a list of hours (e.g. "12,13,18,19") |
 |time| The requested times are expressed as a  list of hours and minutes (e.g. “1200,1230,1315”)|
-|tz| The time zone used in the request and the response times. |
+|tz| The time zone used in the request and the response times. The default value is the special value "localtime", meaning the actual timezone may change for each requested location.|
 
 <b> Example 1 <b>
 
