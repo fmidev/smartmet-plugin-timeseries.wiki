@@ -425,6 +425,8 @@ The following aggregate  functions can be used in order to calculate aggregate v
 
 |Function|Description|
 |---------|-----------|
+|interpolate_t(field:btime:atime) |Replaces the missing value with linearly interpolated value using two nearest values inside given time interval. |
+|nearest_t(field:btime:atime) |The nearest value inside given time interval. |
 |median_t(field:btime:atime) |The median value of the field evaluated over the given time interval.|
 |mean_t(field:btime:atime) |The mean value of the field evaluated over the given time interval. |
 |min_t(field:btime:atime) |The minimum value of the field in the given time interval.|
