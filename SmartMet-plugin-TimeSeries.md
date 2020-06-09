@@ -553,6 +553,12 @@ Field formats allow the user to define the formats of different fields in the re
 |foreign|1|"EXTSYNOP"|weather_data_qc|
 |flash|-|-|flashdata|
 
+## Sensor number and quality flag
+
+Normally when user defines a parameter she/he gets value from default sensor. However there can be several sensors available and sometimes there is a need to get value from specified sensor. This can be done by defining sensor number along with parameter name. For example if you want temperature from sensor #11 you define parameter as t2m(:11). 
+
+Quality flag of the value of specified sensor can be obtained by adding ':qc' suffix to sensor number, for example: t2m(:11:qc).
+
 ## Examples
 
 ### Basic query for surface weather observations in a point
@@ -562,6 +568,14 @@ http://smartmet.fmi.fi/timeseries?precision=double&timestep=data&param=utctime,f
 ### Solar observations
 
 http://smartmet.fmi.fi/timeseries?producer=observations_fmi&place=kumpula&param=utctime,fmisid,stationname,GLOB_PT1H_SUM&format=debug&tz=utc&starttime=2018-07-07T00:00:00
+
+### Sensor number
+
+http://smartmet.fmi.fi/timeseries?param=time,name,t2m(:1),t2m(:11)&fmisid=101004&producer=opendata&format=ascii&timeformat=sql&timestep=data&precision=double&starttime=202002200800&endtime=202002200810
+
+### Sensor number and quality flag
+
+http://smartmet.fmi.fi/timeseries?param=time,name,t2m(:1),t2m(:11),t2m(:1:qc),t2m(:11:qc)&fmisid=101004&producer=opendata&format=ascii&timeformat=sql&timestep=data&precision=double&starttime=202002200800&endtime=202002200810
 
 ### Station information
 
