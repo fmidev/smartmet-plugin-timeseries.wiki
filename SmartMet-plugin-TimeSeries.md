@@ -24,6 +24,7 @@ Table of Contents
     * [Field formats for the response](#field-formats-for-the-response)
   * [Observations](#observations)
     * [Available observation producers](#available-observation-producers)
+    * [Sensor number and quality flag](#sensor-number-and-quality-flag)
     * [Examples](#examples)
   * [Configuration](#configuration)
     * [Main configuration file](#main-configuration-file)
