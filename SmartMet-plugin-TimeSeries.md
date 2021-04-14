@@ -348,6 +348,7 @@ It is possible to  request the data fields (parameters) that the TimeSeries plug
 | mon | The abbreviation of the month name (Jan, Feb, etc.). The used language can be set by the "locale" parameter (e.g. , locale=fi_FI) |X|X|
 | month | The name of the month (January, February, etc.). The used language can be set by the "locale" parameter (e.g.  locale=fi_FI) |X|X|
 | place | The name of the place that was used in the "place" parameter. If the parameter was not used then this contains the location coordinates (longitude, latitude) |X|X|
+| stationname | The official name of the observation station. |X|X|
 | name | The name of the location. This information was returned by the GeoEngine module according to the location coordinates. |X|X|
 |geoid | The geo-id of the location. This information was returned by the GeoEngine module according to the location coordinates. |X|X|
 | country | The name of the country. This information was returned by the GeoEngine module according to the location coordinates. |X|X|
