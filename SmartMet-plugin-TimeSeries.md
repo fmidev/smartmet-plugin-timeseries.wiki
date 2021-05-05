@@ -1,64 +1,86 @@
 
-Table of Contents
-=================
+# Using the Timeseries API <!-- omit in toc -->
 
-  * [Introduction](#introduction)
-  * [Request and Response](#request-and-response)
-  * [Producers](#producers)
-  * [Geographical area](#geographical-area)
-    * [Location](#location)
-    * [Area](#area)
-    * [Path](#path)
-    * [Wkt](#wkt)
-  * [Time Period](#time-period)
-  * [Data](#data)
-    * [Field Names](#field-names)
-    * [Additional fields](#additional-fields)
-    * [Functions](#functions)
-      * [Aggregate functions over an area](#aggregate-functions-over-an-area)
-      * [Aggregate functions over a time interval](#aggregate-functions-over-a-time-interval)
-      * [Aggregate functions over an area and time](#aggregate-functions-over-an-area-and-time)
-      * [Filtering data](#filtering-data)
-  * [Response](#response)
-    * [Response format](#response-format)
-    * [Field formats for the response](#field-formats-for-the-response)
-  * [Observations](#observations)
-    * [Available observation producers](#available-observation-producers)
-    * [Sensor number and quality flag](#sensor-number-and-quality-flag)
-    * [Examples](#examples)
-  * [Configuration](#configuration)
-    * [Main configuration file](#main-configuration-file)
-    * [Plugin configuration file](#plugin-configuration-file)
+- [Introduction](#introduction)
+- [Request and Response](#request-and-response)
+- [Producers](#producers)
+- [Requested Locations and Areas](#requested-locations-and-areas)
+  - [Single or Multiple Points](#single-or-multiple-points)
+  - [Areas](#areas)
+  - [Paths](#paths)
+  - [WKT (Well Known Text)](#wkt-well-known-text)
+- [Time Period](#time-period)
+- [Requested Data Values (param)](#requested-data-values-param)
+  - [Independent Parameters](#independent-parameters)
+  - [Computed Parameters](#computed-parameters)
+  - [Functions](#functions)
+    - [Aggregate functions over an area](#aggregate-functions-over-an-area)
+    - [Aggregate functions over a time interval](#aggregate-functions-over-a-time-interval)
+    - [Aggregate functions over an area and time](#aggregate-functions-over-an-area-and-time)
+    - [Filtering data](#filtering-data)
+- [Response Formatting](#response-formatting)
+  - [Field formats for the response](#field-formats-for-the-response)
+- [Observations](#observations)
+  - [Available observation producers](#available-observation-producers)
+  - [Sensor number and quality flag](#sensor-number-and-quality-flag)
+  - [Examples](#examples)
+    - [Basic query for surface weather observations in a point](#basic-query-for-surface-weather-observations-in-a-point)
+    - [Solar observations](#solar-observations)
+    - [Sensor number](#sensor-number)
+    - [Sensor number and quality flag](#sensor-number-and-quality-flag-1)
+    - [Station information](#station-information)
+    - [Foreign observations](#foreign-observations)
+    - [Time aggregation](#time-aggregation)
+    - [Area aggregation](#area-aggregation)
+    - [Flash data](#flash-data)
+- [Configuration of Plugin for SmartMet Server](#configuration-of-plugin-for-smartmet-server)
+  - [Main configuration file](#main-configuration-file)
+  - [Plugin configuration file](#plugin-configuration-file)
 
+## Introduction
 
-# Introduction
+The TimeSeries plugin offers a convenient way to fetch the meteorological time
+series information over the Web using the HTTP protocol according to a specific
+time or time interval chosen by the user. The basic idea is that the HTTP
+request contains the parameters needed to obtain the information in response to
+a query. In addition, it contains parameters needed for processing the result
+and formatting the output.
 
-The TimeSeries plugin offers a convenient way to fetch the meteorological time series information over the Web using the HTTP protocol according to a specific time or time interval chosen by the user. The basic idea is that the HTTP request contains the parameters needed to obtain the information in response to a query. In addition, it contains parameters needed for processing the result and formatting the output.
+The TimeSeries plugin can fetch data related to 1) meteorological observations
+as well as 2) meteorological forecasts. It fetches the observation data via the
+ObsEngine module and the forecast data is fetched via the QEngine module. So,
+these modules should be in place when using the TimeSeries plugin.
 
+It is good to realize that the TimeSeries plugin queries meteorological data
+according to the data locations and the timestamps, but not according to the
+actual data values. For example, you can request data (observations or
+forecasts) from a location X in the time interval T1 to T2. However, you cannot
+request data records for  which data field X has values in a specific range V1
+to V2.
 
-The TimeSeries plugin can fetch data related to 1) meteorological observations as well as 2) meteorological forecasts. It fetches the observation data via the ObsEngine module and the forecast data is fetched via the QEngine module. So, these modules should be in place when using the TimeSeries plugin.
-
-
-It is good to realize that the TimeSeries plugin queries meteorological data according to the data locations and the timestamps, but not according to the actual data values. For example, you can request data (observations or forecasts) from a location X in the time interval T1 to T2. However, you cannot request data records for  which data field X has values in a specific range V1 to V2.
-
-# Request and Response 
+## Request and Response
 
 A typical TimeSeries request contains the following parameters:
 
-* Data source or service location
-* Requested geographical location, area or path
-* Requested time range (start time, end time)
-* Response (output) format (ASCII, XML, HTML, etc.)
-* Output fields and formats
+- Data source or service location
+- Requested geographical location, area or path
+- Requested time range (start time, end time)
+- Response (output) format (ASCII, XML, HTML, etc.)
+- Output fields and formats
 
-The URL of the HTTP request contains the  parameters that have to be delivered to the TimeSeries plugin. For example, the following request fetches the temperature forecasted for the city of Turku:
+The URL of the HTTP request contains the  parameters that have to be delivered
+to the TimeSeries plugin. For example, the following request fetches the
+temperature forecasted for the city of Turku:
 
-<pre><code>http://data.fmi.fi/timeseries?format=debug&place=Turku&param=name,time,temperature</code></pre>
+```text
+http://data.fmi.fi/timeseries?format=debug&place=Turku&param=name,time,temperature
+```
 
-The request query starts with a "service location?", and is followed by one or more parameters given as name-value pairs separated by the ampersand (&) character. The format of the parameters is similar to that of  HTTP GET request. 
+The request query starts with a "service location", and is followed by one or
+more parameters given as name-value pairs separated by the ampersand (&)
+character. The format of the parameters is similar to that of  HTTP GET request.
 
 A typical  response could be  the following:
-<br></br>
 
 |name |time|temperature|
 |-----|----|------------|
@@ -66,69 +88,144 @@ A typical  response could be  the following:
 | Turku | 20160907T120000 |20 |
 | Turku | 20160907T130000 |20 |
 
-The TimeSeries plugin uses these parameters to call the QEngine or the ObsEngine that provides the actual query interface needed to access the meteorological time series data.  Please note that if the 'service location'  is data.fmi.fi, then you have to provide your 'fmi_apikey' to get the data requested.
+The TimeSeries plugin uses these parameters to call the QEngine or the ObsEngine
+that provides the actual query interface needed to access the meteorological
+time series data.  Please note that if the 'service location' is `data.fmi.fi`,
+then you have to provide your `fmi_apikey` to get the data requested.
 
-The TimeSeries plugin returns a  HTTP error message such as "Bad Request", "Wrong parameters" etc. to the client if the request process fails.
+The TimeSeries plugin returns a  HTTP error message such as "Bad Request",
+"Wrong parameters" etc. to the client if the request process fails.
 
-# Producers
-Generally meteorological information is obtained from different sources or they are generated using different forecast models. In this document we refer to these sources as producers and different producers produce different kinds of information. For example, some producers may produce information related to air and weather (temperature, pressure, wind,  rain, etc) whereas some others may produce information related to seas and lakes (temperature, water level, ice cover, etc.). It is also possible that some producers provide only meteorological observations whereas some others also provide meteorological forecasts. So the user when requesting the data using the TimeSeries plugin  should be aware of the available producers and about the data they are producing.
+## Producers
 
-The name(s) of the producer(s) can be defined using the 'producer' parameter in the request. If no producer is defined then the QEngine/ObsEngine module tries to find a valid data based on the requested location.
+Generally meteorological information is obtained from different sources or they
+are generated using different forecast models. In this document we refer to
+these sources as producers and different producers produce different kinds of
+information. For example, some producers may produce information related to air
+and weather (temperature, pressure, wind,  rain, etc) whereas some others may
+produce information related to seas and lakes (temperature, water level, ice
+cover, etc.). It is also possible that some producers provide only
+meteorological observations whereas some others also provide meteorological
+forecasts. So the user when requesting the data using the TimeSeries plugin
+should be aware of the available producers and about the data they are
+producing.
 
-TimeSeries plugin can fetch data from several producers using a single request by giving the names of the producers separated by a comma (e.g. producer=fmi,hirlam') or a semicolon(e.g. producer=fmi;road). The semicolon is used to separate the producers in time whereas the comma separates the producers by area.
+The name(s) of the producer(s) can be defined using the 'producer' parameter in
+the request. If no producer is defined then the QEngine/ObsEngine module tries
+to find a valid data based on the requested location.
 
-# Geographical area
-Meteorological information is usually bounded to a certain geographical area or a location. This means that almost all meteorological records contain location coordinates. In order to query this kind of information, we have to define the geographical location(s) or the area(s) from where we want to get the data. As long as the location information is stored in using coordinates, the simplest way to fetch the meteorological data is to use the coordinates in the request. 
+TimeSeries plugin can fetch data from several producers using a single request
+by giving the names of the producers separated by a comma (e.g.
+producer=fmi,hirlam') or a semicolon(e.g. producer=fmi;road). The semicolon is
+used to separate the producers in time whereas the comma separates the producers
+by area.
 
-When using the coordinates, the most challenging task is to define the coordinates of the geographical area from where we want to fetch the information. It is not difficult to define the coordinates if the area is circular or rectangular in shape. But in many cases  the requested area is   polygon-shaped  as in the case of city borders or lakes, it is challenging to define the exact coordinates. So usually for the polygon-shaped areas, the coordinates are predefined in a database that can be referenced by a location name  or an identifier (id) and it is enough to give  the location name or the id when  requesting the data for these areas using the TimeSeries plugin. The TimeSeries plugin uses the location name or the id  to fetch the actual coordinates from the PostGIS database and  it uses these coordinates to  query the  information from the QEngine/ObsEngine modules.
+## Requested Locations and Areas
 
-## Location
-In this context, a location refers to a certain point or a place with geographical coordinates. When requesting meteorological data with a location we probably want to get data from a certain meteorological station for which we know the coordinates, name or id.
+Meteorological information is usually bounded to a certain geographical area or
+a location. This means that almost all meteorological records contain location
+coordinates. In order to query this kind of information, we have to define the
+geographical location(s) or the area(s) from where we want to get the data. As
+long as the location information is stored in using coordinates, the simplest
+way to fetch the meteorological data is to use the coordinates in the request.
 
-If we want to get the meteorological data around a given location, we need to provide the coordinates of the center of the geographical area and  the radius which defines how wide the circular area is to the TimeSeries plugin request.   If the radius is missing then the location refers to the coordinates. The radius can be defined as a part of the location parameter value separated by a colon(:) character. 
+When using the coordinates, the most challenging task is to define the
+coordinates of the geographical area from where we want to fetch the
+information. It is not difficult to define the coordinates if the area is
+circular or rectangular in shape. But in many cases  the requested area is
+polygon-shaped  as in the case of city borders or lakes, it is challenging to
+define the exact coordinates. So usually for the polygon-shaped areas, the
+coordinates are predefined in a database that can be referenced by a location
+name  or an identifier (id) and it is enough to give  the location name or the
+id when  requesting the data for these areas using the TimeSeries plugin. The
+TimeSeries plugin uses the location name or the id  to fetch the actual
+coordinates from the PostGIS database and  it uses these coordinates to  query
+the  information from the QEngine/ObsEngine modules.
 
-The following parameters can be used to define geographical locations(s) when requesting data from the TimeSeries plugin:
+### Single or Multiple Points
+
+In this context, a location refers to a certain point or a place with
+geographical coordinates. When requesting meteorological data with a location we
+probably want to get data from a certain meteorological station for which we
+know the coordinates, name or id.
+
+If we want to get the meteorological data around a given location, we need to
+provide the coordinates of the center of the geographical area and  the radius
+which defines how wide the circular area is to the TimeSeries plugin request.
+If the radius is missing then the location refers to the coordinates. The radius
+can be defined as a part of the location parameter value separated by a colon(:)
+character.
+
+The following parameters can be used to define geographical locations(s) when
+requesting data from the TimeSeries plugin. Examples are in parentheses.
 
 |Parameter|Description|
 |---------|-----------|
-|place |The requested geographical location expressed by the location name (e.g. “Helsinki”)|
-|places| The list of the requested geographical locations expressed by the location names (e.g. “Helsinki,Turku,Tampere”.|
-|lonlat| The requested geographical location expressed by the longitude and the latitude coordinates (e.g. “24.94,60.17”)|
-|lonlats| The requested geographical location expressed by the longitude and the latitude coordinates (e.g. “24.94,60.17,22.27,60.45,23.76,61.50”)|
-|latlon|The requested geographical location expressed by the latitude and the longitude coordinates (e.g. “60.17,24.94”)|
-|latlons|The list of requested geographical locations expressed by the latitude and the longitude coordinates (e.g. “60.17, 24.94,60.45, 22.27,61.50, 23.76”)|
+|place |The requested geographical location expressed by the location name (`place=Helsinki`)|
+|places| The list of the requested geographical locations expressed by the location names (`places=Helsinki,Turku,Tampere`.|
+|lonlat| The requested geographical location expressed by the longitude and the latitude coordinates (`lonlat= 24.94,60.17`)|
+|lonlats| The requested geographical location expressed by the longitude and the latitude coordinates (`lonlats=24.94,60.17,22.27,60.45,23.76,61.50`)|
+|latlon|The requested geographical location expressed by the latitude and the longitude coordinates (`latlon=60.17,24.94`)|
+|latlons|The list of requested geographical locations expressed by the latitude and the longitude coordinates (`latlons=60.17,24.94,60.45,22.27,61.50,23.76`)|
 |height|Requested height in meters|
 |heights|List of heights in meters|
 |pressure|Requested pressure level in hPa|
 |pressures|List of pressures in hPa|
-|keyword|The requested geographical location expressed by a keyword. The keywords are stored in the  Location Database  and fetched via GeoEngine module. (e.g. “finnish_cities")|
-|geoid| The requested geographical location expressed by the unique location identifier (e.g. “658226”)|
-|geoids|The list of geographical locations expressed by the unique location identifiers (e.g.  “658226,773222,124422”)|
-|feature|An optional comma separated list of feature codes for limiting coordinate searches (e.g. "PPL,PPLX,SYNOP")|
+|keyword|The requested geographical location expressed by a keyword. The keywords are stored in the Location Database and fetched via GeoEngine module, and depend on the contents of the database (`keyword=finnish_cities`)|
+|geoid| The requested geographical location expressed by the unique location identifier. Depend on the contents of the database. (`geoid=658226`)|
+|geoids|The list of geographical locations expressed by the unique location identifiers (`geoids=658226,773222,124422`)|
+|feature|An optional comma separated list of feature codes for limiting coordinate searches (`feature=SYNOP` or `feature=PPL,PPLX,SYNOP`)|
 
-<b> Example 1</b>
+Example 1
 
-The location is expressed by the city name (Turku) and the radius of the area is 20 kilometers. The coordinates of the place "Turku" are fetched from the GeoEngine module.
-<pre><code> http://data.fmi.fi/timeseries?producer=opendata&place=Turku:20&param=name,time,temperature,pressure</code></pre>
+The location is expressed by the city name (Turku) and the radius of the area is
+20 kilometers. The coordinates of the place "Turku" are fetched from the
+GeoEngine module.
 
-<b>Example 2 </b>
+```text
+http://data.fmi.fi/timeseries?producer=opendata&place=Turku:20&param=name,time,temperature,pressure
+```
 
-The location is expressed by the  coordinates (longitude = 24.94, latitude  = 60.17)  and the radius of the area is 15 kilometers.
-<pre><code> http://data.fmi.fi/timeseries?producer=opendata&lonlat=24.94,60.17:15&param=name,time,temperature,pressure </code></pre>
+Example 2
 
-<b> Example 3</b>
+The location is expressed by the  coordinates (longitude = 24.94, latitude  =
+60.17)  and the radius of the area is 15 kilometers.
 
-The location is expressed by the geoid (658226) which refers to the location id in the Location Database. The information about the of the place is fetched from the GeoEngine module. As there is no  radius parameter in the query, the information of the place covers only the given coordinates but not any wider area. 
-<pre><code>http://data.fmi.fi/timeseries?producer=opendata&geoid=658226&param=name,time,temperature,pressure   </code></pre>
+```text
+http://data.fmi.fi/timeseries?producer=opendata&lonlat=24.94,60.17:15&param=name,time,temperature,pressure
+```
 
-## Area
-When requesting data from a certain geographical area we need to define borders of  this area. Usually a geographical area can have very complex shape (city borders, lakes, state borders, etc.), so the area is usually defined as a polygon with several coordinate points. 
+Example 3
 
-At the moment, the TimeSeries plugin does not directly support polygon coordinates in the request. So one has to give the  area name and  the TimeSeries plugin  fetches the area coordinates from the PostGIS database that are  used for querying data from the QEngine/ObsEngine module.
+The location is expressed by the geoid (658226) which refers to the location id
+in the Location Database. The information about the of the place is fetched from
+the GeoEngine module. As there is no  radius parameter in the query, the
+information of the place covers only the given coordinates but not any wider
+area.
 
-The coordinates can be given directly in the request only when the requested area is rectangular in shape. In this case the area is defined by the coordinates of the opposite corners of the rectangle. 
+```text
+http://data.fmi.fi/timeseries?producer=opendata&geoid=658226&param=name,time,temperature,pressure
+```
 
-When querying data for a geographical area, we may get the  fields as a value-array as shown in the table below instead of a single value and these values correspond to the values at the actual grid points.
+### Areas
+
+When requesting data from a certain geographical area we need to define borders
+of  this area. Usually a geographical area can have very complex shape (city
+borders, lakes, state borders, etc.), so the area is usually defined as a
+polygon with several coordinate points.
+
+At the moment, the TimeSeries plugin does not directly support polygon
+coordinates in the request. So one has to give the  area name and  the
+TimeSeries plugin  fetches the area coordinates from the PostGIS database that
+are  used for querying data from the QEngine/ObsEngine module.
+
+The coordinates can be given directly in the request only when the requested
+area is rectangular in shape. In this case the area is defined by the
+coordinates of the opposite corners of the rectangle.
+
+When querying data for a geographical area, we may get the  fields as a
+value-array as shown in the table below instead of a single value and these
+values correspond to the values at the actual grid points.
 
 |name |time|temperature|
 |-----|----|------------|
@@ -136,10 +233,13 @@ When querying data for a geographical area, we may get the  fields as a value-ar
 |Turku |20160913T150000 |[20 20 20 20] |
 |Turku | 20160913T160000 |[20 20 20 20] |
 
-If we want to get just one value per field, we have to use aggregate functions such as min. max. mean, etc. to calculate the value we want. The usage of these functions are described later in the section on <a href="https://github.com/fmidev/smartmet-plugin-timeseries/wiki/TimeSeries-plugin#functions">Functions</a>.
+If we want to get just one value per field, we have to use aggregate functions
+such as min. max. mean, etc. to calculate the value we want. The usage of these
+functions are described later in the section on
+[Functions](https://github.com/fmidev/smartmet-plugin-timeseries/wiki/TimeSeries-plugin#functions).
 
-
-The following parameters can be used to define the geographical area(s) when requesting data using the TimeSeries plugin.
+The following parameters can be used to define the geographical area(s) when
+requesting data using the TimeSeries plugin.
 
 |Parameter|Description|
 |---------|-----------|
@@ -147,26 +247,47 @@ The following parameters can be used to define the geographical area(s) when req
 |areas | The list of the requested geographical areas expressed by the area names (e.g."Helsinki,Turku,Tampere,Rovaniemi") |
 |bbox| The requested geographical area expressed as the bounding box coordinates|
 
-<b> Example 1 </b>
+Example 1
 
-The area is expressed by the city name (Turku). The actual polygon coordinates are fetched from the PostGIS database by using the city name.
-<pre><code>http://opendata.fmi.fi/timeseries?producer=opendata&area=Turku&param=name,time,temperature</code></pre>
+The area is expressed by the city name (Turku). The actual polygon coordinates
+are fetched from the PostGIS database by using the city name.
 
-<b> Example 2 </b>
+```text
+http://opendata.fmi.fi/timeseries?producer=opendata&area=Turku&param=name,time,temperature
+```
 
-The area is expressed by the city name (Turku). The actual polygon coordinates are fetched from the PostGIS database by using the city name. The requested area is expanded to 10 kilometers around  the given polygon.
-<pre><code>http://data.fmi.fi/timeseries?producer=opendata&area=Turku:10&param=name,time temperature,pressure</code></pre>
+Example 2
 
-<b> Example 3 </b>
+The area is expressed by the city name (Turku). The actual polygon coordinates
+are fetched from the PostGIS database by using the city name. The requested area
+is expanded to 10 kilometers around  the given polygon.
 
-The location is expressed by the bounding box with coordinates (24.14,60.17 - 25.14,61.17). As there is no value for radius given  in the query the location covers only the given coordinates.  
-<pre><code> http://opendata.fmi.fi/timeseries?producer=opendata&bbox=24.14,60.17, 25.14,61.17&param=name,time,temperature,pressure </code></pre>
+```text
+http://data.fmi.fi/timeseries?producer=opendata&area=Turku:10&param=name,time temperature,pressure
+```
 
+Example 3
 
-## Path 
-Sometimes meteorological information is needed along a certain  geographical path such as roads, ferry routes, flight paths, etc. Providing the list of coordinates for a path is  technically viable but the TimeSeries  uses predefined path names as the list of coordinates  can be quite long for some paths.  It fetches the path coordinates from the PostGIS database based on  the path names  and uses these coordinates to query  the ObsEngine or QEngine modules for the data.
+The location is expressed by the bounding box with coordinates (24.14,60.17 -
+25.14,61.17). As there is no value for radius given  in the query the location
+covers only the given coordinates.
 
-The following parameters can be used in order to define geographical path(s) when requesting data using the TimeSeries plugin: 
+```text
+http://opendata.fmi.fi/timeseries?producer=opendata&bbox=24.14,60.17, 25.14,61.17&param=name,time,temperature,pressure
+```
+
+### Paths
+
+Sometimes meteorological information is needed along a certain  geographical
+path such as roads, ferry routes, flight paths, etc. Providing the list of
+coordinates for a path is  technically viable but the TimeSeries  uses
+predefined path names as the list of coordinates  can be quite long for some
+paths.  It fetches the path coordinates from the PostGIS database based on  the
+path names  and uses these coordinates to query  the ObsEngine or QEngine
+modules for the data.
+
+The following parameters can be used in order to define geographical path(s)
+when requesting data using the TimeSeries plugin:
 
 |Parameter|Description|
 |---------|-----------|
@@ -174,92 +295,130 @@ The following parameters can be used in order to define geographical path(s) whe
 |paths | The list of the requested geographical paths expressed by the location names. |
 |step | This parameter indicates the interval between the forecast points in the path. The default unit of the step  is 1 kilometer.|
 
-<b> Example 1</b>
+Example 1
 
-The path is expressed by the city name (Turku). In this case the path follows the city borders. The  path coordinates are fetched from the PostGIS database by using the city name.
+The path is expressed by the city name (Turku). In this case the path follows
+the city borders. The  path coordinates are fetched from the PostGIS database by
+using the city name.
 
-<pre><code> http://data.fmi.fi/timeseries?producer=opendata&path=Turku&param=time,temperature,pressure</code></pre>
+```text
+http://data.fmi.fi/timeseries?producer=opendata&path=Turku&param=time,temperature,pressure
+```
 
-<b> Example 2</b>
+Example 2
 
-The path is expressed by the list of coordinates (longitude/latitude pairs). This is a direct path "Helsinki-Turku-Tampere".
+The path is expressed by the list of coordinates (longitude/latitude pairs).
+This is a direct path "Helsinki-Turku-Tampere".
 
-<pre><code>http://data.fmi.fi/timeseries?producer=opendata&path=24.94,60.17,22.27,60.45,23.76,61.50 &param= time,temperature </code></pre> 
+```text
+http://data.fmi.fi/timeseries?producer=opendata&path=24.94,60.17,22.27,60.45,23.76,61.50 &param= time,temperature
+```
 
-<b> Example 3 </b>
+Example 3
 
-The path is expressed by the list of city names (Helsinki, Turku, Tampere). In this case we have three paths that follows the city borders. This is not a direct path "Helsinki-Turku-Tampere". 
+The path is expressed by the list of city names (Helsinki, Turku, Tampere). In
+this case we have three paths that follows the city borders. This is not a
+direct path "Helsinki-Turku-Tampere".
 
-<pre><code> http://data.fmi.fi/timeseries?producer=opendata&paths=Helsinki,Turku,Tampere&param=time,t2m </code></pre> 
+```text
+http://data.fmi.fi/timeseries?producer=opendata&paths=Helsinki,Turku,Tampere&param=time,t2m
+```
 
-<b> Example 4</b>
+Example 4
 
-The path is expressed by the road number (4). This is a highway from Helsinki to Utsjoki. The actual path coordinates are fetched from the PostGIS database by using the road number. The data is requested for every 10 kilometers interval and this is expressed by the parameter "step".
+The path is expressed by the road number (4). This is a highway from Helsinki to
+Utsjoki. The actual path coordinates are fetched from the PostGIS database by
+using the road number. The data is requested for every 10 kilometers interval
+and this is expressed by the parameter "step".
 
-<pre><code> http://data.fmi.fi/timeseries?producer=opendata&path=4&step=10&param=time,temperature,pressure </code></pre> 
+```text
+http://data.fmi.fi/timeseries?producer=opendata&path=4&step=10&param=time,temperature,pressure
+```
 
-## Wkt
+### WKT (Well Known Text)
 
 The following wkt-geometries are supported:
 
-* POINT
-* POLYGON
-* LINESTRING
-* MULTIPOINT
-* MULTIPOLYGON
-* MULTILINESTRING
+- POINT
+- POLYGON
+- LINESTRING
+- MULTIPOINT
+- MULTIPOLYGON
+- MULTILINESTRING
 
 POINT is handled just like lonlat-, latlon- and place-parameter.
 
 LINESTRING is handled just line path-parameter.
 
-<b> Example 1</b>
+Example 1
 
 Temperature and pressure for Helsinki city center.
 
-<pre><code> http://data.fmi.fi/timeseries?producer=pal&wkt=POINT(24.93545+60.16952)&param=time,temperature,pressure</code></pre> 
+```text
+http://data.fmi.fi/timeseries?producer=pal&wkt=POINT(24.93545+60.16952)&param=time,temperature,pressure
+```
 
-<b> Example 2</b>
+Example 2
 
 Name is defined for geometry, otherwise same as example 1.
 
-<pre><code> http://data.fmi.fi/timeseries?producer=pal&wkt=POINT(24.93545+60.16952) as Helsinki city center&param=time,name,temperature,pressure</code></pre> 
+```text
+http://data.fmi.fi/timeseries?producer=pal&wkt=POINT(24.93545+60.16952) as Helsinki city center&param=time,name,temperature,pressure
+```
 
-<b> Example 3</b>
+Example 3
 
 Minimum, maximum, mean temperature for area.
 
-<pre><code> http://data.fmi.fi/timeseries?producer=pal&wkt=POLYGON((27.005862495386964+61.52202816304436,26.599368354761964+61.506308658387724,26.522464057886964+61.28539963729424,26.775149604761964+61.02170117554813,27.752932807886964+61.192892526551304,27.005862495386964+61.52202816304436))&param=time,min_a(temperature),max_a(temperature),mean_a(temperature)</code></pre> 
+```text
+http://data.fmi.fi/timeseries?producer=pal&wkt=POLYGON((27.005862495386964+61.52202816304436,26.599368354761964+61.506308658387724,26.522464057886964+61.28539963729424,26.775149604761964+61.02170117554813,27.752932807886964+61.192892526551304,27.005862495386964+61.52202816304436))&param=time,min_a(temperature),max_a(temperature),mean_a(temperature)
+```
 
-<b> Example 4</b>
+Example 4
 
 Minimum, maximum, mean temperature for a path.
 
-<pre><code> http://data.fmi.fi/timeseries?producer=pal&wkt=LINESTRING(27.005862495386964+61.52202816304436,26.599368354761964+61.506308658387724,26.522464057886964+61.28539963729424,26.775149604761964+61.02170117554813,27.752932807886964+61.192892526551304,27.005862495386964+61.52202816304436)&param=time,min_a(temperature),max_a(temperature),mean_a(temperature)</code></pre> 
+```text
+http://data.fmi.fi/timeseries?producer=pal&wkt=LINESTRING(27.005862495386964+61.52202816304436,26.599368354761964+61.506308658387724,26.522464057886964+61.28539963729424,26.775149604761964+61.02170117554813,27.752932807886964+61.192892526551304,27.005862495386964+61.52202816304436)&param=time,min_a(temperature),max_a(temperature),mean_a(temperature)
+```
 
-# Time Period
-Meteorological data whether it is observations or forecasts made over a certain time period. So meteorological data can be  requested over a certain time period or by specifying the exact time.
+## Time Period
 
-The TimeSeries plugin needs exact time period for querying data from the QEngine/ObsEngine module. Usually this time period is given in the HTTP request when the data is requested. If not, the TimeSeries plugin uses the default values.
-The simplest way to define the time period is by using "starttime" and "endtime" parameters. These parameters support the following time formats:
-* YYYYMMDDTHHMISS ('T' is date/time separator)
-* YYYYMMDDHHMI
-* YYYY-MM-DD HH:MI:SS
-* YYYY-MM-DDTHH:MI:SS ('T' is date/time separator)
-* +-NNNNx (Time increase/decrease. 'x' is unit of time expressed in m=minutes, h=hours, d =days)
+Meteorological data whether it is observations or forecasts made over a certain
+time period. So meteorological data can be  requested over a certain time period
+or by specifying the exact time.
 
-In addition, the value "data" implies the setting is taken from the selected producer directly. If the data is loaded into querydata-engine in multifile mode, the start time shall be the first time in the first file loaded into memory.
+The TimeSeries plugin needs exact time period for querying data from the
+QEngine/ObsEngine module. Usually this time period is given in the HTTP request
+when the data is requested. If not, the TimeSeries plugin uses the default
+values. The simplest way to define the time period is by using "starttime" and
+"endtime" parameters. These parameters support the following time formats:
 
-Another way to define the time period is to use the "starttime", "timestep", and  "timesteps" parameters. Here, the "timestep" parameter defines the time interval between the requested records and the "timesteps" parameter defines  how many data records  are requested. The actual end time can be easily calculated from this information as 
-endtime = startime + timesteps x timestep.
+- YYYYMMDDTHHMISS ('T' is date/time separator)
+- YYYYMMDDHHMI
+- YYYY-MM-DD HH:MI:SS
+- YYYY-MM-DDTHH:MI:SS ('T' is date/time separator)
+- +-NNNNx (Time increase/decrease. 'x' is unit of time expressed in m=minutes, h=hours, d =days)
 
-Alternatively, value "data" can be used for the "timestep" parameter to select the exact timesteps available in the data.
+In addition, the value "data" implies the setting is taken from the selected
+producer directly. If the data is loaded into querydata-engine in multifile
+mode, the start time shall be the first time in the first file loaded into
+memory.
 
-The following parameters can be used to define the time period and possible time intervals for the requested data:
+Another way to define the time period is to use the "starttime", "timestep", and
+"timesteps" parameters. Here, the "timestep" parameter defines the time interval
+between the requested records and the "timesteps" parameter defines  how many
+data records  are requested. The actual end time can be easily calculated from
+this information as endtime = startime + timesteps x timestep.
+
+Alternatively, value "data" can be used for the "timestep" parameter to select
+the exact timesteps available in the data.
+
+The following parameters can be used to define the time period and possible time
+intervals for the requested data:
 
 |Parameter|Description|
 |---------|-----------|
-| origintime| This parameter can be used when requesting forecast information and  is used to select a model run based on its origin time. The requested query should be executed against the data set for which the creation time is closest to the origin time. If the parameter is missing the query is executed against the latest data set. The point is that there might be several meteorological forecasts in place and with this parameter we can define which one to use based on its origin time.|
 | starttime| The start time of the requested time period. If this parameter is missing then the query uses the default value, which is the next full hour counted from the current time.|
 | endtime| The end time of the requested time period. If this parameter is missing then the end time is start time plus 24 hours.|
 |timestep | The time interval between the requested data (observations/forecasts). The default value is 60 minutes. |
@@ -267,39 +426,71 @@ The following parameters can be used to define the time period and possible time
 |hour | The requested times are  expressed as a list of hours (e.g. "12,13,18,19") |
 |time| The requested times are expressed as a  list of hours and minutes (e.g. “1200,1230,1315”)|
 |tz| The time zone used in the request and the response times. The default value is the special value "localtime", meaning the actual timezone may change for each requested location.|
+| origintime| This parameter can be used when requesting forecast information and  is used to select a model run based on its origin time. The requested query should be executed against the data set for which the creation time is closest to the origin time. If the parameter is missing the query is executed against the latest data set. The point is that there might be several meteorological forecasts in place and with this parameter we can define which one to use based on its origin time.|
 
-<b> Example 1 <b>
+Example 1
 
-The start time of the time period is expressed with the "starttime" parameter. If  end time is not given,  the default end time is start time + 24h. 
-<pre><code>http://data.fmi.fi/timeseries?producer=opendata&place=Turku&starttime=20160407090000&param=time,temperature,pressure  </code></pre>
+The start time of the time period is expressed with the "starttime" parameter.
+If  end time is not given,  the default end time is start time + 24h.
 
-<b> Example 2 </b>
+```text
+http://data.fmi.fi/timeseries?producer=opendata&place=Turku&starttime=20160407090000&param=time,temperature,pressure
+```
 
-The start time of the time period is expressed with the "starttime" parameter and the end time with the "endtime" parameter. 
-<pre><code> http://data.fmi.fi/timeseries?producer=opendata&place=Turku&starttime=20160407090000&endtime=201604070180000 &param=time,temperature,pressure </code></pre>
+Example 2
 
-<b> Example 3 </b>
+The start time of the time period is expressed with the "starttime" parameter
+and the end time with the "endtime" parameter.
 
-The start time of the time period is expressed with the "starttime". We are requesting 10 records with time interval of 30 minutes. So, the end time is start time + 10 x 30 minutes.
-<pre><code> http://data.fmi.fi/timeseries?producer=opendata&place=Turku&starttime=20160407090000&timestep=30&timesteps=10 &param=time,temperature,pressure </code></pre>
+```text
+http://data.fmi.fi/timeseries?producer=opendata&place=Turku&starttime=20160407090000&endtime=201604070180000 &param=time,temperature,pressure
+```
 
-<b> Example 4 </b>
+Example 3
 
-We are requesting records according to a list of times expressed by hours and minutes.
-<pre><code> http://data.fmi.fi/timeseries?producer=opendata&place=Turku&time=0900,0915,0940,1000,1025&param=time, temperature </code></pre>
+The start time of the time period is expressed with the "starttime". We are
+requesting 10 records with time interval of 30 minutes. So, the end time is
+start time + 10 x 30 minutes.
 
-# Data
-As mentioned earlier, the actual data fields that can be requested  from the TimeSeriers plugin depends on the available data producers. In this document we assume that the user already know the available producers and the data fields that they are supporting.
+```text
+http://data.fmi.fi/timeseries?producer=opendata&place=Turku&starttime=20160407090000&timestep=30&timesteps=10 &param=time,temperature,pressure
+```
 
-## Field Names
-The simplest way to fetch the data fields is just to list their names in the value of the "param" parameter. For example:
-	
-<pre><code> http://data.fmi.fi/timeseries?producer=opendata&place=Turku&param=time,temperature,pressure </code></pre> 
+Example 4
 
-## Additional fields
+We are requesting records according to a list of times expressed by hours and
+minutes.
 
-It is possible to  request the data fields (parameters) that the TimeSeries plugin automatically generates based on the timestamp, the selected location, etc., and also the data fields that are independent of the data. The first table contains the parameters that can be generated  independent of the data and the second table contains parameters that have to be computed either from the data or by using other parameters. So we name the parameter of the first table as "independent parameter" and that of the second table as "computed parameter". 
+```text
+http://data.fmi.fi/timeseries?producer=opendata&place=Turku&time=0900,0915,0940,1000,1025&param=time, temperature
+```
 
+## Requested Data Values (param)
+
+As mentioned earlier, the actual data fields that can be requested  from the
+TimeSeriers plugin depends on the available data producers. In this document we
+assume that the user already know the available producers and the data fields
+that they are supporting.
+
+The simplest way to fetch the data fields is just to list their names in the
+value of the `param` querystring field. For example:
+
+```text
+http://data.fmi.fi/timeseries?producer=opendata&place=Turku&param=time,temperature,pressure
+```
+
+This would return a list of times of the forecast along with the predicted temperature and
+air pressure for the location.
+
+### Independent Parameters
+
+It is possible to  request the data fields (parameters) that the TimeSeries
+plugin automatically generates based on the timestamp, the selected location,
+etc., and also the data fields that are independent of the data. The first table
+contains the parameters that can be generated  independent of the data and the
+second table contains parameters that have to be computed either from the data
+or by using other parameters. So we name the parameter of the first table as
+"independent parameter" and that of the second table as "computed parameter".
 
 |Independent Parameter|Description|Forecast|Observation|
 |---------------------|------------|-------|-----------|
@@ -358,11 +549,13 @@ It is possible to  request the data fields (parameters) that the TimeSeries plug
 | localtz | Time zone of the geographical location. |X|X|
 | gridnorth | Direction of north in the grid location. |X|-|
 
+### Computed Parameters
+
 The table with the computed parameters is given below.
 
 |Computed Parameter|Description|
 |------------------|-----------|
-|WindCompass8 | The wind direction expressed in 8 main wind directions (N,NE,E,...,NW) |
+| WindCompass8 | The wind direction expressed in 8 main wind directions (N,NE,E,...,NW) |
 | WindCompass16 | The wind direction expressed in 16 main wind directions. |
 | WindCompass32 | The wind direction expressed in 32 main wind directions. |
 | Cloudiness8th | The cloud cover expressed by value range 0 - 8 (0 = no clouds, 8 = fully covered) |
@@ -375,19 +568,35 @@ The table with the computed parameters is given below.
 | SmartSymbol | The new weather symbol code used at FMI. |
 | SmartSymbolText | Plain text for the SmartSymbol. |
 
-<b> Example 1 </b>
+Example 1
 
-This request fetches values for the following fields: name, time, temperature, WindCompass8. 
-<pre><code> http://opendata.fmi.fi/timeseries?producer=opedatadata&place=Turku&param=name,time,temperature,WindCompass8 </code></pre>
+This request fetches values for the following fields: name, time, temperature,
+WindCompass8.
 
-## Functions 
-TimeSeries plugin supports some aggregate  functions that can be  applied to  specific data fields of the queried data. As we have seen in the section on <a href="https://github.com/fmidev/smartmet-plugin-timeseries/wiki/TimeSeries-plugin#area">Area</a>,  when we request the temperature over a geographical area, the TimeSeries plugin may return the temperature values at the grid points of the area as a list. We can specify a function "mean(temperature)" as a parameter to obtain the mean temperature over the specified geographical area. The requested data fields can be aggregated 1) over an area, 2) over a time interval, or 3) over both the time interval and the area.
+```text
+http://opendata.fmi.fi/timeseries?producer=opedatadata&place=Turku&param=name,time,temperature,WindCompass8
+```
 
-All functions have variants which allow missing/nan values to exist in the aggregation. These variants can be accessed by adding _nan_ prefix to the function name (i.e. mean(temperature) --> nanmean(temperature).
+### Functions
 
-### Aggregate functions over an area
-The following aggregate functions can be used to calculate the aggregate values over a given geographical area
+TimeSeries plugin supports some aggregate  functions that can be  applied to
+specific data fields of the queried data. As we have seen in the section on
+[Area](https://github.com/fmidev/smartmet-plugin-timeseries/wiki/TimeSeries-plugin#area),
+when we request the temperature over a geographical area, the TimeSeries plugin
+may return the temperature values at the grid points of the area as a list. We
+can specify a function "mean(temperature)" as a parameter to obtain the mean
+temperature over the specified geographical area. The requested data fields can
+be aggregated 1) over an area, 2) over a time interval, or 3) over both the time
+interval and the area.
 
+All functions have variants which allow missing/nan values to exist in the
+aggregation. These variants can be accessed by adding _nan_ prefix to the
+function name (i.e. mean(temperature) --> nanmean(temperature).
+
+#### Aggregate functions over an area
+
+The following aggregate functions can be used to calculate the aggregate values
+over a given geographical area
 
 |Function|Description|
 |---------|-----------|
@@ -403,14 +612,17 @@ The following aggregate functions can be used to calculate the aggregate values 
 |count\[min:max](field)|The number of the field values in the given range (min..max) calculated  over the given area. The function returns the total number of the field values if no range is given. |
 |percentage\[min:max](field) | The percentage of the field values in the given range (min..max) calculated over the given area. The function return 100 (%) if no range is given. |
 
-<b> Example </b>
+Example
 
-The following query gets the minimum, maximum and mean temperature of a given area. Note that the query returns the temperature at the grid points of the area as well as  the min, max and mean of the temperature of a given area.
- 
-<pre><code> http://opendata.fmi.fi/timeseries?format=debug&area=Turku&param=name,time,min(temperature) as mintemp,max(temperature) as maxtemp ,mean(temperature) as meantemp  </code></pre>
+The following query gets the minimum, maximum and mean temperature of a given
+area. Note that the query returns the temperature at the grid points of the area
+as well as  the min, max and mean of the temperature of a given area.
+
+```text
+http://opendata.fmi.fi/timeseries?format=debug&area=Turku&param=name,time,min(temperature) as mintemp,max(temperature) as maxtemp ,mean(temperature) as meantemp
+```
 
 The response of this query can be as follows.
-
 
 |name |time|temperature|mintemp |maxtemp|meantemp|
 |-----|----|-----------|--------|-------|--------|
@@ -418,12 +630,18 @@ The response of this query can be as follows.
 |Turku |20160913T170000 |[19 19 19 19] | 19 |19 |19 |
 |Turku  | 20160913T180000 |[18 19 18 18] |18 |19 |18 |
 
+#### Aggregate functions over a time interval
 
-
-### Aggregate functions over a time interval
-Aggregate functions over a time interval help to apply a function on  a field over a time interval.
-The following aggregate  functions can be used in order to calculate aggregate values over the given time interval. The 'btime' and 'atime' parameters define the time range around the time steps. The 'btime' indicates the time before the time step and 'atime' indicates the time after the time step. These before and after times are usually expressed in minutes (e.g. "30m"), hours (e.g. "3h") or days (e.g. "1d"). Calculating the aggregate values over a time interval means that in the calculation we use all the values that we can be obtained  in the given time interval but all these values are not necessary returned to the user. 
-
+Aggregate functions over a time interval help to apply a function on  a field
+over a time interval. The following aggregate  functions can be used in order to
+calculate aggregate values over the given time interval. The 'btime' and 'atime'
+parameters define the time range around the time steps. The 'btime' indicates
+the time before the time step and 'atime' indicates the time after the time
+step. These before and after times are usually expressed in minutes (e.g.
+"30m"), hours (e.g. "3h") or days (e.g. "1d"). Calculating the aggregate values
+over a time interval means that in the calculation we use all the values that we
+can be obtained  in the given time interval but all these values are not
+necessary returned to the user.
 
 |Function|Description|
 |---------|-----------|
@@ -440,12 +658,16 @@ The following aggregate  functions can be used in order to calculate aggregate v
 |change_t(field:btime:atime)|The change of the field values calculated over the given time interval. |
 |count_t\[min:max](field:btime:atime)|The number of the field values in the given range (min..max) calculated  over the given time interval. The function returns the total number of the field values if no range is given .|
 |percentage_\[min:max](field) | The percentage of the field values in the given range (min..max) calculated over the given time interval.|
- 
-<b> Example  </b>
 
-When requesting the temperature values in 1 hour time steps, we can calculate min, max and mean value by using temperature values in the time range [timestep-30minutes .. timestep+30minutes].
+Example
 
-<pre><code> http://data.fmi.fi/timeseries?format=debug&place=Turku&timestep=1h&param=name,time,mean_t(temperature:30m:30m)as meantemperature</code></pre>
+When requesting the temperature values in 1 hour time steps, we can calculate
+min, max and mean value by using temperature values in the time range
+[timestep-30minutes .. timestep+30minutes].
+
+```text
+http://data.fmi.fi/timeseries?format=debug&place=Turku&timestep=1h&param=name,time,mean_t(temperature:30m:30m)as meantemperature
+```
 
 The response of the query is as follows.
 
@@ -455,17 +677,25 @@ The response of the query is as follows.
 |Turku | 20160913T170000 |19 |
 | Turku |20160913T180000 |18 |
 
+Please note that here we get the min, max and mean temperatures over the time
+interval but the query will not return the actual values of the temperatures
+during that interval which are used in calculating the min, max and mean
+temperatures.
 
-Please note that here we get the min, max and mean temperatures over the time interval but the query will not return the actual values of the temperatures during that interval which are used in calculating the min, max and mean temperatures.
+#### Aggregate functions over an area and time
 
-### Aggregate functions over an area and time
-Time and area based aggregation functions can be used together in the same request. 
+Time and area based aggregation functions can be used together in the same
+request.
 
-<b> Example  </b>
+Example
 
-We can request the mean temperature value so that first the temperature values are aggregated over the given time interval and after that the result values are aggregated over the area. 
+We can request the mean temperature value so that first the temperature values
+are aggregated over the given time interval and after that the result values are
+aggregated over the area.
 
-<pre><code>http://data.fmi.fi/timeseries?format=debug&area=Turku&param=name,time,temperature,mean(mean_t(temperature:1h:1h) as meantemperature</code></pre>
+```text
+http://data.fmi.fi/timeseries?format=debug&area=Turku&param=name,time,temperature,mean(mean_t(temperature:1h:1h) as meantemperature
+```
 
 | name | time | temperature |meantemperature|
 |------|------|----------------|------------|
@@ -473,31 +703,40 @@ We can request the mean temperature value so that first the temperature values a
 |Turku | 20160913T170000 | [19 19 19 19] |19 |
 |Turku | 20160913T180000 | [18 19 18 18] |18 |
 
-### Filtering data
-Sometimes there may be need to filter out some data before applying aggregate function. This can be done by adding filtering range in brackets just after the function name. For example 
+#### Filtering data
 
-<pre><code>mean_t[0:15](temperature:1h:1h)</code></pre> 
+Sometimes there may be need to filter out some data before applying aggregate
+function. This can be done by adding filtering range in brackets just after the
+function name. For example
 
-would calculate mean temperature for values between 0...15 degrees, values outside the interval will be ignored. Or if you want to include only temperatures equal or over zero degrees, you would write 
+```text
+mean_t[0:15](temperature:1h:1h)
+```
 
-<pre><code>mean_t[0:](temperature:1h:1h)</code></pre>
+would calculate mean temperature for values between 0...15 degrees, values
+outside the interval will be ignored. Or if you want to include only
+temperatures equal or over zero degrees, you would write
 
-Filtering can be done for all aggregate functions except count- and percentage-function.
+```text
+mean_t[0:](temperature:1h:1h)
+```
 
-# Response
+Filtering can be done for all aggregate functions except count- and
+percentage-function.
 
-Before the response is delivered to the user it is formatted according
-to the parameters given in the TimeSeries request. In practice this
-means that the user is able to define which format (xml, html, json,
-php, etc.) is used in the response and how the fields inside these
-responses are formatted.
+## Response Formatting
 
-## Response format
-The response format is defined with the "format" parameter in the query. It can have one of the values listed in the following table.
- 
+Before the response is delivered to the user it is formatted according to the
+parameters given in the TimeSeries request. In practice this means that the user
+is able to define which format (xml, html, json, php, etc.) is used in the
+response and how the fields inside these responses are formatted.
+
+The response format is defined with the `format` parameter in the query. It can
+have one of the values listed in the following table.
+
 |Format | Description |
 |-------|-------------|
-|ascii | The response data is returned in the text format (*** this not actually ASCII format ***), i.e. text line that contain requested fields. The field separator used in these lines can be defined by the "separator" parameter.|
+|ascii | **Not actual ASCII format!** The response data is returned as text, i.e. text line that contain requested fields. The field separator used in these lines can be defined by the "separator" parameter.|
 |xml| The response data is returned in the XML format. The style of the XML format can be defined by the  "xmlstyle" parameter, which can have one of the following values: "attributes", "tags", "mixed". When using the "mixed" mode, the "attributes" parameter can be used to define which fields are expressed as attributes while the rest of the fields are expressed as elements.|
 |php| The response data is returned in the PHP format (= PHP array). This can be used in PHP scripts. The "attributes" parameter can be used in order to define the field for which the values are used as attribute names in the output.|
 |html |The response data is returned in the HTML format. |
@@ -506,30 +745,35 @@ The response format is defined with the "format" parameter in the query. It can 
 |json |The response data is returned in the JSON format (JavaScript Object Notation). The "attributes" parameter can be used  to define the field for which the values are used as attribute names. |
 |wxml |The response data is returned in the WXML format (Weather XML). The "version" parameter can be used  to define the WXML format version (for example "2.0") |
 
-<b> Example </b>
+Example
 
-The response is delivered in the XML format so that the "time" field is expressed as an XML attribute value, meanwhile the "temperature" field is an XML element. The name of the outermost element ("areaforecast") can be defined in the TimeSeries plugin configuration file.
+The response is delivered in the XML format so that the "time" field is
+expressed as an XML attribute value, meanwhile the "temperature" field is an XML
+element. The name of the outermost element ("areaforecast") can be defined in
+the TimeSeries plugin configuration file.
 
-<pre><code>http://data.fmi.fi/timeseries?place=Turku&param=time,temperature&format=xml&xmlstyle=mixed&attributes=time</code></pre>
+```text
+http://data.fmi.fi/timeseries?place=Turku&param=time,temperature&format=xml&xmlstyle=mixed&attributes=time
+```
 
 The response will be in the following XML format.
 
-
-````
+```text
 RESULT
 <areaforecast>
-	<row time="20141124T120000">
-   		<Temperature>3.2</Temperature>
-	</row>
-   	...
+<row time="20141124T120000">
+<Temperature>3.2</Temperature>
+</row>
+...
 </areaforecast>
+```
 
-````
+### Field formats for the response
 
-
-
-## Field formats for the response 
-Field formats allow the user to define the formats of different fields in the response.  The following table gives the parameters for formatting the fields. However, one cannot define the format separately for each field as these definitions are applied according to the field type.
+Field formats allow the user to define the formats of different fields in the
+response.  The following table gives the parameters for formatting the fields.
+However, one cannot define the format separately for each field as these
+definitions are applied according to the field type.
 
 |Parameter | Description |
 |---------|--------------|
@@ -544,9 +788,9 @@ Field formats allow the user to define the formats of different fields in the re
 |floatfield | This parameter defines the format of the floating point fields used in the response. It can have the following values : "none", "fixed", "scientific". The default value is "fixed". |
 |precision |This parameter defines the precision of the floating point numbers used. The precision names and their decimals are defined in the configuration file. Usually the following precision names are defined: "normal", "double", and "full". |
 
-# Observations
+## Observations
 
-## Available observation producers
+### Available observation producers
 
 |Producer name|Database producer id's|Station groups|Database view|
 |-------------|----------------------|--------------|-------------|
@@ -555,96 +799,156 @@ Field formats allow the user to define the formats of different fields in the re
 |foreign|1|"EXTSYNOP"|weather_data_qc|
 |flash|-|-|flashdata|
 
-## Sensor number and quality flag
-
-Normally when user defines a parameter she/he gets value from default sensor. However there can be several sensors available and sometimes there is a need to get value from specified sensor. This can be done by defining sensor number along with parameter name. For example if you want temperature from sensor #11 you define parameter as t2m(:11). 
-
-Quality flag of the value of specified sensor can be obtained by adding ':qc' suffix to sensor number, for example: t2m(:11:qc).
-
-## Examples
-
-### Basic query for surface weather observations in a point
-
-http://smartmet.fmi.fi/timeseries?precision=double&timestep=data&param=utctime,fmisid,stationname,stationlat,stationlon,distance,TA_PT1H_AVG&producer=observations_fmi&latlon=60.1757,24.9336&starttime=2018-05-14T00:00:00&endtime=2018-05-15T00:00:00&tz=UTC&format=debug
-
-### Solar observations
-
-http://smartmet.fmi.fi/timeseries?producer=observations_fmi&place=kumpula&param=utctime,fmisid,stationname,GLOB_PT1H_SUM&format=debug&tz=utc&starttime=2018-07-07T00:00:00
-
-### Sensor number
-
-http://smartmet.fmi.fi/timeseries?param=time,name,t2m(:1),t2m(:11)&fmisid=101004&producer=opendata&format=ascii&timeformat=sql&timestep=data&precision=double&starttime=202002200800&endtime=202002200810
-
 ### Sensor number and quality flag
 
-http://smartmet.fmi.fi/timeseries?param=time,name,t2m(:1),t2m(:11),t2m(:1:qc),t2m(:11:qc)&fmisid=101004&producer=opendata&format=ascii&timeformat=sql&timestep=data&precision=double&starttime=202002200800&endtime=202002200810
+Normally when user defines a parameter she/he gets value from default sensor.
+However there can be several sensors available and sometimes there is a need to
+get value from specified sensor. This can be done by defining sensor number
+along with parameter name. For example if you want temperature from sensor #11
+you define parameter as t2m(:11).
 
-### Station information
+Quality flag of the value of specified sensor can be obtained by adding ':qc'
+suffix to sensor number, for example: t2m(:11:qc).
+
+### Examples
+
+#### Basic query for surface weather observations in a point
+
+```text
+http://smartmet.fmi.fi/timeseries?precision=double&timestep=data&param=utctime,fmisid,stationname,stationlat,stationlon,distance,TA_PT1H_AVG&producer=observations_fmi&latlon=60.1757,24.9336&starttime=2018-05-14T00:00:00&endtime=2018-05-15T00:00:00&tz=UTC&format=debug
+```
+
+#### Solar observations
+
+```text
+http://smartmet.fmi.fi/timeseries?producer=observations_fmi&place=kumpula&param=utctime,fmisid,stationname,GLOB_PT1H_SUM&format=debug&tz=utc&starttime=2018-07-07T00:00:00
+```
+
+#### Sensor number
+
+```text
+http://smartmet.fmi.fi/timeseries?param=time,name,t2m(:1),t2m(:11)&fmisid=101004&producer=opendata&format=ascii&timeformat=sql&timestep=data&precision=double&starttime=202002200800&endtime=202002200810
+```
+
+#### Sensor number and quality flag
+
+```text
+http://smartmet.fmi.fi/timeseries?param=time,name,t2m(:1),t2m(:11),t2m(:1:qc),t2m(:11:qc)&fmisid=101004&producer=opendata&format=ascii&timeformat=sql&timestep=data&precision=double&starttime=202002200800&endtime=202002200810
+```
+
+#### Station information
 
 Suomeksi:
 
+```text
 http://smartmet.fmi.fi/timeseries?producer=observations_fmi&latlon=60.20,24.96&param=utctime,TA_PT1H_AVG,fmisid,wmo,region,country,stationname,elevation,stationlatitude,stationlongitude,distance&format=debug&timesteps=1&lang=fi
+```
 
 På svenska:
 
+```text
 http://smartmet.fmi.fi/timeseries?producer=observations_fmi&latlon=60.20,24.96&param=utctime,TA_PT1H_AVG,fmisid,wmo,region,country,stationname,elevation,stationlatitude,stationlongitude,distance&format=debug&timesteps=1&lang=sv
+```
 
 In English
 
+```text
 http://smartmet.fmi.fi/timeseries?producer=observations_fmi&latlon=60.20,24.96&param=utctime,TA_PT1H_AVG,fmisid,wmo,region,country,stationname,elevation,stationlatitude,stationlongitude,distance&format=debug&timesteps=1&lang=en
+```
 
-### Foreign observations
+#### Foreign observations
 
 In Finnish:
 
+```text
 http://smartmet.fmi.fi/timeseries?producer=foreign&place=Tokyo&param=utctime,temperature,elevation,country,region,latitude,longitude&format=debug&lang=fi
+```
 
 In English:
 
+```text
 http://smartmet.fmi.fi/timeseries?producer=foreign&place=Tokyo&param=utctime,temperature,elevation,country,region,latitude,longitude&format=debug&lang=en
+```
 
 In Swedish:
 
+```text
 http://smartmet.fmi.fi/timeseries?producer=foreign&place=Tokyo&param=utctime,temperature,elevation,country,region,latitude,longitude&format=debug&lang=sv
+```
 
-### Time aggregation
+#### Time aggregation
 
+```text
 http://smartmet.fmi.fi/timeseries?producer=observations_fmi&latlon=60.20,24.96&param=fmisid,stationname,utctime,TA_PT1H_AVG,mean_t(TA_PT1H_AVG:3h)&format=debug&starttime=2018-08-08T00:00:00&timesteps=24&tz=utc
+```
 
-### Area aggregation
+#### Area aggregation
 
+```text
 http://smartmet.fmi.fi/timeseries?format=debug&area=Helsinki&param=fmisid,name,time,min(TA_PT1H_AVG)%20as%20mintemp,max(TA_PT1H_AVG)%20as%20maxtemp%20,mean(TA_PT1H_AVG)%20as%20meantemp&producer=observations_fmi&numberofstations=50
+```
 
-### Flash data
+#### Flash data
 
+```text
 http://smartmet.fmi.fi/timeseries?producer=flash&starttime=2018-08-01T00:00:00&endtime=2018-08-01T01:00:00&param=utctime,flash_id,peak_current,latitude,longitude&bbox=6,51.3,49,70.2&format=json
+```
 
-# Configuration
+## Configuration of Plugin for SmartMet Server
 
-In order to use the TimeSeries plugin the user needs to edit two configuration files, namely, the  main configuration file of the SmartMet Server environment and the specific configuration file for the TimeSeries plugin.
+See more indepth instructions in
+[TimeSeries-Plugin-Configuration-Tutorial-(Docker)](TimeSeries-Plugin-Configuration-Tutorial-(Docker).md)
 
-## Main configuration file
-The main configuration file is named as "smartmet.conf". The  purpose of this configuration file is to define which plugins and engines are to be loaded when the server starts. Besides, it also defines the configuration files these plugins and engines are using. So, in order to use the TimeSeries plugin you need to do the following steps:
+In order to use the TimeSeries plugin the user needs to edit two configuration
+files, namely, the  main configuration file of the SmartMet Server environment
+and the specific configuration file for the TimeSeries plugin.
 
-1. Check that there is a "timeseries" entry listed in the "plugins" attribute. If not, add it.
-<pre><code> plugins = ["timeseries"]</code></pre>
-2. Check that the "engines" attribute contains all the required engines such as QEngine, GeoEngine, ObsEngine, and GIS. Notice that the "geoengine" entry must precede the "obsengine" entry as the ObsEngine uses the GeoEngine's functions.
-<pre><code> engines = ["qengine","geoengine","obsengine","gis"]</code></pre>
-3.Check that there is a dedicated configuration entry for the TimeSeries plugin. In this entry you can disable or enable the usage of the TimeSeries plugin. You can also  define the name and path of the configuration file for the TimeSeries plugin.
-<pre><code>timeseries:
+### Main configuration file
+
+The main configuration file is named as "smartmet.conf". The  purpose of this
+configuration file is to define which plugins and engines are to be loaded when
+the server starts. Besides, it also defines the configuration files these
+plugins and engines are using. So, in order to use the TimeSeries plugin you
+need to do the following steps:
+
+First check that there is a "timeseries" entry listed in the "plugins" attribute. If
+not, add it.
+
+```text
+plugins = ["timeseries"]
+```
+
+Second check that the "engines" attribute contains all the required engines such as
+QEngine, GeoEngine, ObsEngine, and GIS. Notice that the "geoengine" entry must
+precede the "obsengine" entry as the ObsEngine uses the GeoEngine's functions.
+
+```text
+engines = ["qengine","geoengine","obsengine","gis"]
+```
+
+Third check that there is a dedicated configuration entry for the TimeSeries plugin.
+In this entry you can disable or enable the usage of the TimeSeries plugin. You
+can also  define the name and path of the configuration file for the TimeSeries
+plugin.
+
+```text
+timeseries:
 {
      disabled = false;
      configfile = "/etc/smartmet/plugins/timeseries.conf"
 }
-</code></pre>
+```
 
-##  Plugin configuration file
+### Plugin configuration file
 
-As described earlier, the user can define the filename and the location of the TimeSeries plugin configuration file in the main configuration file. The table below describes the configuration attributes that  can be defined in the Plugin configuration file.
+As described earlier, the user can define the filename and the location of the
+TimeSeries plugin configuration file in the main configuration file. The table
+below describes the configuration attributes that  can be defined in the Plugin
+configuration file.
 
 <table>
 <tr>
-<th colspan="2"> Attribute </th> 
+<th colspan="2"> Attribute </th>
 <th> Description </th>
 </tr>
 <tr><td colspan="2"> url </td> <td>The URL (or actually the URL path) of the plugin (e.g. "/timeseries") </td> </tr>
@@ -660,7 +964,7 @@ As described earlier, the user can define the filename and the location of the T
 <tr><td> version</td><td>The default WXML version (e.g. "2.00")</td></tr>
 <tr><td> schema</td><td>The default XSD-schema used with the WXML response </td></tr>
 <tr><td> xml </td> <td> tag </td> <td>The default tag name used in the XML response</td></tr>
-<tr><td> precision </td> <td> enabled </td> <td>A list of precision names that can be used with the "precision" parameter when requesting the data. Typically the following precision names are defined:  "normal", "double", and "full". 
+<tr><td> precision </td> <td> enabled </td> <td>A list of precision names that can be used with the "precision" parameter when requesting the data. Typically the following precision names are defined:  "normal", "double", and "full".
 In addition to this, the meaning of these attributes are also defined on the parameter level later in this configuration file. In other words, the "normal" precision for the parameter X might be 2 decimals while the "normal" precision for the parameter Z might be 5 decimals. All the precision attributes are  defined in the configuration file</td></tr>
 <tr><td rowspan="9">postgis </td> <td>host</td> <td>The hostname of the PostGIS database. </td></tr>
 <tr><td> port </td><td>The TCP port number used by the PostGIS database.</td></tr>
