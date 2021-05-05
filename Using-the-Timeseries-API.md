@@ -20,6 +20,7 @@
     - [Filtering data](#filtering-data)
 - [Response Formatting](#response-formatting)
   - [Field formats for the response](#field-formats-for-the-response)
+  - [Formatting Response Data for Areas](#formatting-response-data-for-areas)
 - [Observations](#observations)
   - [Available observation producers](#available-observation-producers)
   - [Sensor number and quality flag](#sensor-number-and-quality-flag)
@@ -215,7 +216,7 @@ borders, lakes, state borders, etc.), so the area is usually defined as a
 polygon with several coordinate points.
 
 At the moment, the TimeSeries plugin does not directly support polygon
-coordinates in the request. So one has to give the  area name and  the
+coordinates in the request. So one has to give the  area name and the
 TimeSeries plugin  fetches the area coordinates from the PostGIS database that
 are  used for querying data from the QEngine/ObsEngine module.
 
@@ -227,11 +228,11 @@ When querying data for a geographical area, we may get the  fields as a
 value-array as shown in the table below instead of a single value and these
 values correspond to the values at the actual grid points.
 
-|name |time|temperature|
-|-----|----|------------|
-|Turku |20160913T140000 |[19 20 20 20] |
-|Turku |20160913T150000 |[20 20 20 20] |
-|Turku | 20160913T160000 |[20 20 20 20] |
+| name  | time            | temperature   |
+|-------|-----------------|---------------|
+| Turku | 20160913T140000 | [19 20 20 20] |
+| Turku | 20160913T150000 | [20 20 20 20] |
+| Turku | 20160913T160000 | [20 20 20 20] |
 
 If we want to get just one value per field, we have to use aggregate functions
 such as min. max. mean, etc. to calculate the value we want. The usage of these
@@ -787,6 +788,23 @@ definitions are applied according to the field type.
 |uppercase |This parameter can be used  to define the format of the ‘e’ - the character used to express the “scientific” floating point numbers (like 1.3e+02). It can have the following values : "0" (off), "1" (on) |
 |floatfield | This parameter defines the format of the floating point fields used in the response. It can have the following values : "none", "fixed", "scientific". The default value is "fixed". |
 |precision |This parameter defines the precision of the floating point numbers used. The precision names and their decimals are defined in the configuration file. Usually the following precision names are defined: "normal", "double", and "full". |
+
+### Formatting Response Data for Areas
+
+When requesting data to an area, the default is to return the results as a
+group. It is possible to fetch the data ungrouped using `groupareas=0`.
+
+In example observations have been requested for area named Turku and the results
+are returned for three weather stations in the area. For two locations hourly
+observations are availble, and for one location observations are made more
+often. The same data times are by default grouped together (see left side of
+image). Adding `groupareas=0` to querystring will return each location as a
+separate list. In this case the name in the returning values then refers to the
+weather station and not the area. Grouping the results is the default and it is
+not necessary to use `groupareas=1` in the querystring.
+
+![Result of groupareas example](img/groupareas.png)
+
 
 ## Observations
 
