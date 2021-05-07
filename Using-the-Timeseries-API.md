@@ -1,5 +1,8 @@
 
-# Using the Timeseries API <!-- omit in toc -->
+# How To Use the Timeseries API <!-- omit in toc -->
+
+This page describes more indepth the different quesrystring fields and how they
+work. For example queries see the [Examples-page](Examples).
 
 - [Introduction](#introduction)
 - [Request and Response](#request-and-response)
@@ -24,16 +27,6 @@
 - [Observations](#observations)
   - [Available observation producers](#available-observation-producers)
   - [Sensor number and quality flag](#sensor-number-and-quality-flag)
-  - [Examples](#examples)
-    - [Basic query for surface weather observations in a point](#basic-query-for-surface-weather-observations-in-a-point)
-    - [Solar observations](#solar-observations)
-    - [Sensor number](#sensor-number)
-    - [Sensor number and quality flag](#sensor-number-and-quality-flag-1)
-    - [Station information](#station-information)
-    - [Foreign observations](#foreign-observations)
-    - [Time aggregation](#time-aggregation)
-    - [Area aggregation](#area-aggregation)
-    - [Flash data](#flash-data)
 - [Configuration of Plugin for SmartMet Server](#configuration-of-plugin-for-smartmet-server)
   - [Main configuration file](#main-configuration-file)
   - [Plugin configuration file](#plugin-configuration-file)
@@ -827,90 +820,6 @@ you define parameter as t2m(:11).
 
 Quality flag of the value of specified sensor can be obtained by adding ':qc'
 suffix to sensor number, for example: t2m(:11:qc).
-
-### Examples
-
-#### Basic query for surface weather observations in a point
-
-```text
-http://smartmet.fmi.fi/timeseries?precision=double&timestep=data&param=utctime,fmisid,stationname,stationlat,stationlon,distance,TA_PT1H_AVG&producer=observations_fmi&latlon=60.1757,24.9336&starttime=2018-05-14T00:00:00&endtime=2018-05-15T00:00:00&tz=UTC&format=debug
-```
-
-#### Solar observations
-
-```text
-http://smartmet.fmi.fi/timeseries?producer=observations_fmi&place=kumpula&param=utctime,fmisid,stationname,GLOB_PT1H_SUM&format=debug&tz=utc&starttime=2018-07-07T00:00:00
-```
-
-#### Sensor number
-
-```text
-http://smartmet.fmi.fi/timeseries?param=time,name,t2m(:1),t2m(:11)&fmisid=101004&producer=opendata&format=ascii&timeformat=sql&timestep=data&precision=double&starttime=202002200800&endtime=202002200810
-```
-
-#### Sensor number and quality flag
-
-```text
-http://smartmet.fmi.fi/timeseries?param=time,name,t2m(:1),t2m(:11),t2m(:1:qc),t2m(:11:qc)&fmisid=101004&producer=opendata&format=ascii&timeformat=sql&timestep=data&precision=double&starttime=202002200800&endtime=202002200810
-```
-
-#### Station information
-
-Suomeksi:
-
-```text
-http://smartmet.fmi.fi/timeseries?producer=observations_fmi&latlon=60.20,24.96&param=utctime,TA_PT1H_AVG,fmisid,wmo,region,country,stationname,elevation,stationlatitude,stationlongitude,distance&format=debug&timesteps=1&lang=fi
-```
-
-På svenska:
-
-```text
-http://smartmet.fmi.fi/timeseries?producer=observations_fmi&latlon=60.20,24.96&param=utctime,TA_PT1H_AVG,fmisid,wmo,region,country,stationname,elevation,stationlatitude,stationlongitude,distance&format=debug&timesteps=1&lang=sv
-```
-
-In English
-
-```text
-http://smartmet.fmi.fi/timeseries?producer=observations_fmi&latlon=60.20,24.96&param=utctime,TA_PT1H_AVG,fmisid,wmo,region,country,stationname,elevation,stationlatitude,stationlongitude,distance&format=debug&timesteps=1&lang=en
-```
-
-#### Foreign observations
-
-In Finnish:
-
-```text
-http://smartmet.fmi.fi/timeseries?producer=foreign&place=Tokyo&param=utctime,temperature,elevation,country,region,latitude,longitude&format=debug&lang=fi
-```
-
-In English:
-
-```text
-http://smartmet.fmi.fi/timeseries?producer=foreign&place=Tokyo&param=utctime,temperature,elevation,country,region,latitude,longitude&format=debug&lang=en
-```
-
-In Swedish:
-
-```text
-http://smartmet.fmi.fi/timeseries?producer=foreign&place=Tokyo&param=utctime,temperature,elevation,country,region,latitude,longitude&format=debug&lang=sv
-```
-
-#### Time aggregation
-
-```text
-http://smartmet.fmi.fi/timeseries?producer=observations_fmi&latlon=60.20,24.96&param=fmisid,stationname,utctime,TA_PT1H_AVG,mean_t(TA_PT1H_AVG:3h)&format=debug&starttime=2018-08-08T00:00:00&timesteps=24&tz=utc
-```
-
-#### Area aggregation
-
-```text
-http://smartmet.fmi.fi/timeseries?format=debug&area=Helsinki&param=fmisid,name,time,min(TA_PT1H_AVG)%20as%20mintemp,max(TA_PT1H_AVG)%20as%20maxtemp%20,mean(TA_PT1H_AVG)%20as%20meantemp&producer=observations_fmi&numberofstations=50
-```
-
-#### Flash data
-
-```text
-http://smartmet.fmi.fi/timeseries?producer=flash&starttime=2018-08-01T00:00:00&endtime=2018-08-01T01:00:00&param=utctime,flash_id,peak_current,latitude,longitude&bbox=6,51.3,49,70.2&format=json
-```
 
 ## Configuration of Plugin for SmartMet Server
 
