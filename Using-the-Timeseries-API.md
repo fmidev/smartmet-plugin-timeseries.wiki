@@ -586,9 +586,10 @@ interval and the area.
 
 ### Aggregates With Missing Values
 
-All functions have variants which allow missing/nan values to exist in the
-aggregation. These variants can be accessed by adding `nan` prefix to the
-function name. 
+When the data contains missing values, the aggregate functions fail to produce
+any results. To fix this all functions have variants which allow missing/nan
+values to exist in the aggregated data. These variants can be used by adding
+`nan` prefix to the function name.
 
 For example
 
@@ -604,8 +605,6 @@ nanmean(temperature)
 
 Using the nan-functions is especially needed when aggregating obseravations
 which often contain missing values.
-
-
 
 ### Aggregate functions over an area
 
