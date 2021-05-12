@@ -3,11 +3,9 @@
 This page has example queries. For more indepth instructions on how to make them
 see [Using the Timeseries API -page](Using-the-Timeseries-API).
 
-Most examples here format the output as styled HTML for testing purposes. Use
-Json or other machine readable formats for any real use.
-
 Feel free to contribute your own examples on this page!
 
+- [How to Use the Examples](#how-to-use-the-examples)
 - [Observations](#observations)
   - [Basic query for surface weather observations in a point](#basic-query-for-surface-weather-observations-in-a-point)
   - [Temperatures on All Weather Stations in Finland](#temperatures-on-all-weather-stations-in-finland)
@@ -21,6 +19,18 @@ Feel free to contribute your own examples on this page!
   - [Lightning data](#lightning-data)
   - [Heating Requirement Number](#heating-requirement-number)
 - [Forecast](#forecast)
+
+## How to Use the Examples
+
+For FMI Open Data replace the host part in the example URLs with 
+`opendata.fmi.fi`. 
+
+For commercial use replace the host part with `data.fmi.fi`
+and add your personal apikey with `/apikey/WriteApiKeyHere/timeseries` before the 
+querystring.
+
+Most examples here format the output as styled HTML for testing purposes. Use
+Json or other machine readable formats for any real use.
 
 ## Observations
 
