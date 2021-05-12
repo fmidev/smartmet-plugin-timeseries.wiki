@@ -22,8 +22,11 @@ Feel free to contribute your own examples on this page!
 
 ## How to Use the Examples
 
+Please note that some data in the examples are only only available for
+commercial use and are therefore not found in the FMI Open Data.
+
 For FMI Open Data replace the host part in the example URLs with 
-`opendata.fmi.fi`. 
+`opendata.fmi.fi`.
 
 For commercial use replace the host part with `data.fmi.fi`
 and add your personal apikey with `/apikey/WriteApiKeyHere/timeseries` before the 
