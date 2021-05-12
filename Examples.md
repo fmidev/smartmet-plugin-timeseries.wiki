@@ -19,6 +19,7 @@ Feel free to contribute your own examples on this page!
   - [Time aggregation](#time-aggregation)
   - [Area aggregation](#area-aggregation)
   - [Lightning data](#lightning-data)
+  - [Heating Requirement Number](#heating-requirement-number)
 - [Forecast](#forecast)
 
 ## Observations
@@ -130,6 +131,25 @@ http://smartmet.fmi.fi/timeseries?format=debug&area=Helsinki&param=fmisid,name,t
 
 ```text
 http://smartmet.fmi.fi/timeseries?producer=flash&starttime=2018-08-01T00:00:00&endtime=2018-08-01T01:00:00&param=utctime,flash_id,peak_current,latitude,longitude&bbox=6,51.3,49,70.2&format=json
+```
+
+### Heating Requirement Number
+
+_These calculated values are not available in the opendata._
+
+The parameter `HDD_P1D_AVG` aka. "lämmitystarveluku" or "astepäiväluku" in 
+Finnish.
+
+Example to get a single values for all availble weather startions for given time
+
+```text
+http://smartmet.fmi.fi/timeseries?producer=observations_fmi&param=stationname,utctime,HDD_P1D_AVG&precision=double&keyword=synop_fi&starttime=2021-05-01T00:00:00Z&timestep=data&timesteps=1&format=json
+```
+
+For any particular location use use for example `fmisid` instead of keyword.
+
+```text
+http://smartmet.fmi.fi/timeseries?producer=observations_fmi&param=stationname,utctime,HDD_P1D_AVG&precision=double&fmisid=151049&starttime=2021-05-01T00:00:00Z&timestep=data&timesteps=1&format=json
 ```
 
 ## Forecast
