@@ -16,11 +16,12 @@ work. For example queries see the [Examples-page](Examples).
 - [Requested Data Values (param)](#requested-data-values-param)
   - [Independent Parameters](#independent-parameters)
   - [Computed Parameters](#computed-parameters)
-  - [Functions](#functions)
-    - [Aggregate functions over an area](#aggregate-functions-over-an-area)
-    - [Aggregate functions over a time interval](#aggregate-functions-over-a-time-interval)
-    - [Aggregate functions over an area and time](#aggregate-functions-over-an-area-and-time)
-    - [Filtering data](#filtering-data)
+- [Functions](#functions)
+  - [Aggregates With Missing Values](#aggregates-with-missing-values)
+  - [Aggregate functions over an area](#aggregate-functions-over-an-area)
+  - [Aggregate functions over a time interval](#aggregate-functions-over-a-time-interval)
+  - [Aggregate functions over an area and time](#aggregate-functions-over-an-area-and-time)
+  - [Filtering Data Before Aggregate](#filtering-data-before-aggregate)
 - [Response Formatting](#response-formatting)
   - [Field formats for the response](#field-formats-for-the-response)
   - [Formatting Response Data for Areas](#formatting-response-data-for-areas)
@@ -571,7 +572,7 @@ WindCompass8.
 http://opendata.fmi.fi/timeseries?producer=opedatadata&place=Turku&param=name,time,temperature,WindCompass8
 ```
 
-### Functions
+## Functions
 
 TimeSeries plugin supports some aggregate  functions that can be  applied to
 specific data fields of the queried data. As we have seen in the section on
@@ -583,11 +584,30 @@ temperature over the specified geographical area. The requested data fields can
 be aggregated 1) over an area, 2) over a time interval, or 3) over both the time
 interval and the area.
 
-All functions have variants which allow missing/nan values to exist in the
-aggregation. These variants can be accessed by adding _nan_ prefix to the
-function name (i.e. mean(temperature) --> nanmean(temperature).
+### Aggregates With Missing Values
 
-#### Aggregate functions over an area
+All functions have variants which allow missing/nan values to exist in the
+aggregation. These variants can be accessed by adding `nan` prefix to the
+function name. 
+
+For example
+
+```text
+mean(temperature)
+```
+
+would become
+
+```text
+nanmean(temperature)
+```
+
+Using the nan-functions is especially needed when aggregating obseravations
+which often contain missing values.
+
+
+
+### Aggregate functions over an area
 
 The following aggregate functions can be used to calculate the aggregate values
 over a given geographical area
@@ -624,7 +644,7 @@ The response of this query can be as follows.
 |Turku |20160913T170000 |[19 19 19 19] | 19 |19 |19 |
 |Turku  | 20160913T180000 |[18 19 18 18] |18 |19 |18 |
 
-#### Aggregate functions over a time interval
+### Aggregate functions over a time interval
 
 Aggregate functions over a time interval help to apply a function on  a field
 over a time interval. The following aggregate  functions can be used in order to
@@ -676,7 +696,7 @@ interval but the query will not return the actual values of the temperatures
 during that interval which are used in calculating the min, max and mean
 temperatures.
 
-#### Aggregate functions over an area and time
+### Aggregate functions over an area and time
 
 Time and area based aggregation functions can be used together in the same
 request.
@@ -697,7 +717,7 @@ http://data.fmi.fi/timeseries?format=debug&area=Turku&param=name,time,temperatur
 |Turku | 20160913T170000 | [19 19 19 19] |19 |
 |Turku | 20160913T180000 | [18 19 18 18] |18 |
 
-#### Filtering data
+### Filtering Data Before Aggregate
 
 Sometimes there may be need to filter out some data before applying aggregate
 function. This can be done by adding filtering range in brackets just after the
