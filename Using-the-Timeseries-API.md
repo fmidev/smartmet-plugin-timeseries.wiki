@@ -799,7 +799,7 @@ definitions are applied according to the field type.
 |showpos | This parameter can be used to enable the usage of plus (“+”) sign in the numeric fields. It can have the following values : "0" (off), "1" (on) |
 |uppercase |This parameter can be used  to define the format of the ‘e’ - the character used to express the “scientific” floating point numbers (like 1.3e+02). It can have the following values : "0" (off), "1" (on) |
 |floatfield | This parameter defines the format of the floating point fields used in the response. It can have the following values : "none", "fixed", "scientific". The default value is "fixed". |
-|precision |This parameter defines the precision of the floating point numbers used. The precision names and their decimals are defined in the configuration file. Usually the following precision names are defined: "normal", "double", and "full". |
+|precision |This parameter defines the precision of the floating point numbers used. The precision names and their decimals are defined in the configuration file. Usually the following precision names are defined: "normal", "double", "full" and "auto", where the last one detects the number of decimals automatically. |
 
 ### Formatting Response Data for Areas
 
