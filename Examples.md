@@ -167,4 +167,14 @@ http://smartmet.fmi.fi/timeseries?producer=observations_fmi&param=stationname,ut
 
 ## Forecast
 
-Tba
+### ECMWF Calibrated Fractiles
+
+Availabe only available for
+commercial use and are therefore not found in the FMI Open Data.
+
+Example returns latest forecast for Helsinki
+
+```text
+/timeseries?producer=ecmwf_eurooppa_calibrated_fractiles&format=json&param=TemperatureF10,TemperatureF90,TemperatureDeviation,WindSpeedF90,WindSpeedF10,TotalPrecipitationF90,TotalPrecipitationF10&place=Helsinki
+```
+
