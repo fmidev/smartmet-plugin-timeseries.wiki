@@ -19,6 +19,8 @@ Feel free to contribute your own examples on this page!
   - [Lightning data](#lightning-data)
   - [Heating Requirement Number](#heating-requirement-number)
 - [Forecast](#forecast)
+  - [ECMWF Calibrated Fractiles](#ecmwf-calibrated-fractiles)
+  - [MetCoOp NowCasting](#metcoop-nowcasting)
 
 ## How to Use the Examples
 
@@ -178,3 +180,10 @@ Example returns latest forecast for Helsinki
 /timeseries?producer=ecmwf_eurooppa_calibrated_fractiles&format=json&param=TemperatureF10,TemperatureF90,TemperatureDeviation,WindSpeedF90,WindSpeedF10,TotalPrecipitationF90,TotalPrecipitationF10&place=Helsinki
 ```
 
+### MetCoOp NowCasting
+
+Example returns latest forecast for Helsinki:
+
+```text
+/timeseries?producer=metcoop_scandinavia_nowcast_surface&format=json&param=utctime,Pressure,Temperature,WindDirection,WindSpeedMS&place=Helsinki
+```
