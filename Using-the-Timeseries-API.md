@@ -790,7 +790,7 @@ definitions are applied according to the field type.
 
 |Parameter | Description |
 |---------|--------------|
-|missing text |This parameter defines an alternative value for the data fields for which the values are missing or cannot be calculated. If the parameter is not given, then the “NaN" (not a number) is used as the default value.|
+|missingtext |This parameter defines an alternative value for the data fields for which the values are missing or cannot be calculated. If the parameter is not given, then the “NaN" (not a number) is used as the default value.|
 |lang|This parameter defines the language that is used when fetching geographical names like cities, countries, etc. (e.g. “FI”) |
 |timeformat |This parameter defines the format of the time fields used in the response. It can have the following values: "iso" (YYYYMMDDTHHMISS), "timestamp" (YYYYMMDDHHMI), "sql" (YYYY-MM-DD HH:MI:SS), "xml" (YYYY-MM-DDTHH:MI:SS) |
 |width| This parameter can be used to define the size of the numeric fields (e.g. “width=12”) |
