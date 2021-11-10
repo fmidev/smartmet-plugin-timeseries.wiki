@@ -793,11 +793,11 @@ definitions are applied according to the field type.
 |missingtext |This parameter defines an alternative value for the data fields for which the values are missing or cannot be calculated. If the parameter is not given, then the “NaN" (not a number) is used as the default value.|
 |lang|This parameter defines the language that is used when fetching geographical names like cities, countries, etc. (e.g. “FI”) |
 |timeformat |This parameter defines the format of the time fields used in the response. It can have the following values: "iso" (YYYYMMDDTHHMISS), "timestamp" (YYYYMMDDHHMI), "sql" (YYYY-MM-DD HH:MI:SS), "xml" (YYYY-MM-DDTHH:MI:SS) |
-|width| This parameter can be used to define the size of the numeric fields (e.g. “width=12”) |
-|fill | This parameter can be used  to define the fill character that is used to fill the rest of the space allocated for the fields. The default fill character is the space character (“ “)|
-|adjustfield |This parameter can be used to define the alignment of the numeric fields. It can have the following values : right, left, internal. |
-|showpos | This parameter can be used to enable the usage of plus (“+”) sign in the numeric fields. It can have the following values : "0" (off), "1" (on) |
-|uppercase |This parameter can be used  to define the format of the ‘e’ - the character used to express the “scientific” floating point numbers (like 1.3e+02). It can have the following values : "0" (off), "1" (on) |
+|width| <s>This parameter can be used to define the size of the numeric fields (e.g. “width=12”)</s> |
+|fill | <s>This parameter can be used  to define the fill character that is used to fill the rest of the space allocated for the fields. The default fill character is the space character (“ “)</s>|
+|adjustfield |<s>This parameter can be used to define the alignment of the numeric fields. It can have the following values : right, left, internal.</s> |
+|showpos | <s>This parameter can be used to enable the usage of plus (“+”) sign in the numeric fields. It can have the following values : "0" (off), "1" (on)</s> |
+|uppercase |<s>This parameter can be used  to define the format of the ‘e’ - the character used to express the “scientific” floating point numbers (like 1.3e+02). It can have the following values : "0" (off), "1" (on)</s> |
 |floatfield | This parameter defines the format of the floating point fields used in the response. It can have the following values : "none", "fixed", "scientific". The default value is "fixed". |
 |precision |This parameter defines the precision of the floating point numbers used. The precision names and their decimals are defined in the configuration file. Usually the following precision names are defined: "normal", "double", "full" and "auto", where the last one detects the number of decimals automatically. |
 
