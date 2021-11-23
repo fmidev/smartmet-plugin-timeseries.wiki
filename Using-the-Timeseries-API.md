@@ -159,6 +159,7 @@ requesting data from the TimeSeries plugin. Examples are in parentheses.
 |place |The requested geographical location expressed by the location name (`place=Helsinki`)|
 |places| The list of the requested geographical locations expressed by the location names (`places=Helsinki,Turku,Tampere`.|
 |lonlat| The requested geographical location expressed by the longitude and the latitude coordinates (`lonlat= 24.94,60.17`)|
+|x,y,crs| The requested geographical location expressed by x-coordinate,y-coordinate,crs (&x=3386583.4&y=6679159.1&crs=EPSG:2393)|
 |lonlats| The requested geographical location expressed by the longitude and the latitude coordinates (`lonlats=24.94,60.17,22.27,60.45,23.76,61.50`)|
 |latlon|The requested geographical location expressed by the latitude and the longitude coordinates (`latlon=60.17,24.94`)|
 |latlons|The list of requested geographical locations expressed by the latitude and the longitude coordinates (`latlons=60.17,24.94,60.45,22.27,61.50,23.76`)|
