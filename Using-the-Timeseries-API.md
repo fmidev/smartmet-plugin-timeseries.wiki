@@ -488,8 +488,8 @@ second table contains parameters that have to be computed either from the data
 or by using other parameters. So we name the parameter of the first table as
 "independent parameter" and that of the second table as "computed parameter".
 
-|Independent Parameter|Description|Forecast|Observation|
-|---------------------|------------|-------|-----------|
+|Independent Parameter|Description|Forecast|Observation|Note!|
+|---------------------|------------|-------|-----------|---|
 | level |The level value of the requested fields.|X|-|
 | latitude | The latitude of the geographical location.|X|X|
 | longitude | The longitude of the geographical location. |X|X|
