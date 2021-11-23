@@ -493,6 +493,8 @@ or by using other parameters. So we name the parameter of the first table as
 | level |The level value of the requested fields.|X|-|
 | latitude | The latitude of the geographical location.|X|X|
 | longitude | The longitude of the geographical location. |X|X|
+| y+crs | The y-coordinate of the geographical location, expressed in requested Coordinate Reference System.|X|X|
+| x+crs | The yxcoordinate of the geographical location, expressed in requested Coordinate Reference System.|X|X|
 | lonlat | The longitude and the latitude of the geographical location. |X|X|
 | latlon | The latitude and the longitude of the geographical location. |X|X|
 | nearlatitude | Last used latitude. |X|X|
