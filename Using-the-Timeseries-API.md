@@ -378,6 +378,24 @@ Minimum, maximum, mean temperature for a path.
 http://data.fmi.fi/timeseries?producer=pal&wkt=LINESTRING(27.005862495386964+61.52202816304436,26.599368354761964+61.506308658387724,26.522464057886964+61.28539963729424,26.775149604761964+61.02170117554813,27.752932807886964+61.192892526551304,27.005862495386964+61.52202816304436)&param=time,min_a(temperature),max_a(temperature),mean_a(temperature)
 ```
 
+### Maxdistance
+
+Maxdistance parameter can be used in querydata requests to indicate how far away from the given location the data can be fetched. In observation requests it indicates how far away from the given location the observation station can be.
+
+Maxdistance is either plain number or number+units, e.g 10km. 
+Valid units are:
+km = kilometer
+m = meter
+cm = centimeter
+mm = millimeter
+mi = mile
+nmi = nautical mile
+yd = jard
+ft = foot
+in = inch
+
+If maxdistance is plain number it is interpreted as kilometers in querydata requests (e.g. maxdistance=10) and as meters in observation requests (e.g maxdistance=10000)
+
 ## Time Period
 
 Meteorological data whether it is observations or forecasts made over a certain
