@@ -12,6 +12,7 @@ work. For example queries see the [Examples-page](Examples).
   - [Areas](#areas)
   - [Paths](#paths)
   - [WKT (Well Known Text)](#wkt-well-known-text)
+  - [Maxdistance](#maxdistance)
 - [Time Period](#time-period)
 - [Requested Data Values (param)](#requested-data-values-param)
   - [Independent Parameters](#independent-parameters)
@@ -382,17 +383,19 @@ http://data.fmi.fi/timeseries?producer=pal&wkt=LINESTRING(27.005862495386964+61.
 
 Maxdistance parameter can be used in querydata requests to indicate how far away from the given location the data can be fetched. In observation requests it indicates how far away from the given location the observation station can be.
 
-Maxdistance is either plain number or number+units, e.g 10km. 
-Valid units are:
-km = kilometer
-m = meter
-cm = centimeter
-mm = millimeter
-mi = mile
-nmi = nautical mile
-yd = jard
-ft = foot
-in = inch
+Maxdistance is either plain number or number+units, e.g 10km. Valid units are:
+
+|Unit|Description|Example|
+|---------|-----------|-----------|
+|km|kilometer|10km|
+|m|meter|10000m|
+|cm|centimeter|1000000cm|
+|mm|millimeter|10000000mm|
+|mi|mile|10mi|
+|nmi|nautical mile|10nmi|
+|yd|jard|17600yd|
+|ft|foot|52800ft|
+|in|inch|633600in|
 
 If maxdistance is plain number it is interpreted as kilometers in querydata requests (e.g. maxdistance=10) and as meters in observation requests (e.g maxdistance=10000)
 
