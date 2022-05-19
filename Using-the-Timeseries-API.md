@@ -87,7 +87,9 @@ A typical  response could be  the following:
 The TimeSeries plugin uses these parameters to call the QEngine or the ObsEngine
 that provides the actual query interface needed to access the meteorological
 time series data.  Please note that if the 'service location' is `data.fmi.fi`,
-then you have to provide your `fmi_apikey` to get the data requested.
+then you have to provide your `fmi_apikey` to get the data requested. There is also
+the `opendata.fmi.fi` service that can be used without an apikey. Most data is also
+available from this open service.
 
 The TimeSeries plugin returns a  HTTP error message such as "Bad Request",
 "Wrong parameters" etc. to the client if the request process fails.
